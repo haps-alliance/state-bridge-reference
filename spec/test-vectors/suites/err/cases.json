@@ -1,0 +1,1717 @@
+{
+  "about": "TEST-ONLY. The errors suite’s cases: fault reports (SB-0931, SB-0934 to SB-0936) and relied_on in the signed errors of section 9 (SB-0907). Hand-written from the requirements, never from the verifier’s output. Each case’s basis names the requirement behind each expected value. make regen builds TV-ERR-nnn.json from each case; make vectors runs the verifier on every vector and compares.",
+  "suite": "err",
+  "prefix": "TV-ERR",
+  "contexts": {
+    "ois": {
+      "ois": "urn:sb:test:ois-x",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "replay": [],
+      "last_fault_report": {},
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7"
+    },
+    "client": {
+      "client": "urn:sb:test:client-v",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "replay": [],
+      "last_fault_report": {},
+      "address_over_limit": false,
+      "remote_address": "203.0.113.9"
+    },
+    "query": {
+      "ois": "urn:sb:test:ois-x",
+      "fleet": "base",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12",
+        "authority-a-revocations-31",
+        "entity-e-revocations-4",
+        "authority-b-clients-3",
+        "authority-b-revocations-9"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "receipts": {
+        "urn:sb:test:client-v": [
+          "urn:sb:test:operator-a",
+          "urn:sb:test:operator-b"
+        ]
+      },
+      "replay": [],
+      "last_accepted": {},
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7",
+      "receipt_times": {
+        "urn:sb:test:client-v": "$T-3600"
+      }
+    },
+    "check-in": {
+      "client": "urn:sb:test:client-v",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "manifest": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ],
+      "replay": [],
+      "last_check_in": {},
+      "check_ins_held": [],
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7"
+    }
+  },
+  "requests": {
+    "fr-client-v": {
+      "signer": "client-v",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "message": {
+          "jti": "5b500fe5-64a7-4573-8ff7-9a08c840067f",
+          "sha256": "dnkIaGR_MQG9lAS3G5tB7xAylA2qNjoBGkdhhzuxJ9Y"
+        },
+        "code": "content-invalid",
+        "detail": "One flight lies outside the area applied, beyond the 0.25 NM tolerance."
+      }
+    },
+    "fr-ois-x": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "message": {
+          "jti": "5b500fe5-64a7-4573-8ff7-9a08c840067f",
+          "sha256": "dnkIaGR_MQG9lAS3G5tB7xAylA2qNjoBGkdhhzuxJ9Y"
+        },
+        "code": "signature-invalid",
+        "detail": "The receipt’s signature does not verify."
+      }
+    },
+    "q-xaaa": {
+      "signer": "client-v",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T",
+        "exp": "$T+30",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "authorizations": [
+          "$jws:C1",
+          "$jws:D1"
+        ],
+        "query": {
+          "areas": [
+            {
+              "region": "XAAA"
+            }
+          ],
+          "boundary_map": "bm-1",
+          "content": {
+            "positions": true,
+            "cooperative_zones": true
+          }
+        }
+      }
+    },
+    "ci-ois-x": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "lease_until": "$T+86400",
+        "endpoints": [
+          "https://ois-x.example.test",
+          "https://ois-x-backup.example.test"
+        ],
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ],
+        "credentials": [
+          "$jws:CC1"
+        ],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a"
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "freshness_s": 120
+          }
+        ],
+        "contacts": {
+          "operations": "mailto:operations@ois-x.example.test",
+          "security": "mailto:security@ois-x.example.test"
+        }
+      }
+    }
+  },
+  "derived": {
+    "err-c1-for-client-v": {
+      "from": "C1",
+      "set": {
+        "sub": "urn:sb:test:client-v"
+      },
+      "signer": "authority-a"
+    },
+    "err-a-required": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 21,
+        "ois_policy": {
+          "compliance": "required",
+          "blocked": []
+        }
+      }
+    },
+    "err-tl-revoked": {
+      "signer": "tester-t",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 2,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [
+          "$jti:CC1"
+        ],
+        "series": []
+      }
+    },
+    "err-tl-empty": {
+      "signer": "tester-t",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 1,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "err-a-blocked": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 23,
+        "ois_policy": {
+          "compliance": "none",
+          "blocked": [
+            "urn:sb:test:ois-x"
+          ]
+        }
+      }
+    },
+    "err-a-raw": {
+      "raw": "abc.def.ghi"
+    }
+  },
+  "cases": [
+    {
+      "title": "A fault report over 256 kB is refused at gate 1, before parsing, unsigned",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0900"
+      ],
+      "basis": "SB-0934: the receiver checks a fault report as it checks a query up to its signature, size first; SB-0625 sets the figure and 413 request-too-large, unsigned (SB-0900); class Fix (section 9).",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "set": {
+          "detail": {
+            "$repeat_string": {
+              "text": "x",
+              "count": 260000
+            }
+          }
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 413,
+        "code": "request-too-large",
+        "signed": false,
+        "class": "fix",
+        "gate": 1
+      },
+      "id": "TV-ERR-001"
+    },
+    {
+      "title": "A fault report from an address over the per-address rate is refused at gate 1, unsigned, with a Retry-After",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0908"
+      ],
+      "basis": "SB-0934: the receiver checks a fault report as it checks a query up to its signature, per-address rate at gate 1; SB-0626 and SB-0908: 429 rate-limited, unsigned, Retry-After due; class Wait.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 429,
+        "code": "rate-limited",
+        "signed": false,
+        "class": "wait",
+        "gate": 1,
+        "retry_after": true
+      },
+      "context_set": {
+        "address_over_limit": true
+      },
+      "id": "TV-ERR-002"
+    },
+    {
+      "title": "A fault report of another typ is malformed at gate 2, unsigned",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0931"
+      ],
+      "basis": "SB-0931: the typ is sb-fault-report+jwt; SB-0934 format check at gate 2; SB-0629 by analogy and section 9’s table: wrong typ is 400 malformed, unsigned (SB-0900), class Fix.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "typ": "sb-check-in+jwt"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      },
+      "id": "TV-ERR-003"
+    },
+    {
+      "title": "A fault report with a code the receiver does not know, from a later minor, is accepted and answered with a receipt",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0931",
+        "SB-0934",
+        "SB-0942"
+      ],
+      "basis": "SB-0942: a receiver accepts a fault report whose code is of the form section 9 gives but is not one of its six, and logs it as given (decision 0064); SB-0931: its claims are valid against the fault-report schema, which checks the code by its form; it names a later minor of core 0 (sb_ver 0.1), accepted as every minor of core 0 (SB-1304), so it passes gates 1 to 5 and is answered as a valid report is: 202 and a receipt bound to it (SB-0936).",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "set": {
+          "code": "payload-stale",
+          "sb_ver": {
+            "core": "0.1"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 202,
+        "receipt": {
+          "iss": "urn:sb:test:ois-x",
+          "aud": "urn:sb:test:client-v",
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          }
+        }
+      },
+      "id": "TV-ERR-004"
+    },
+    {
+      "title": "A fault report in a core version the receiver does not know is refused at gate 2, unsigned, listing its versions",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0901"
+      ],
+      "basis": "SB-0934: the version check at gate 2; section 9’s table: unsupported-version is 400, unsigned for a version the receiver does not know, listing its versions (SB-0901), class Fix.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "set": {
+          "sb_ver": {
+            "core": "1.0"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": false,
+        "class": "fix",
+        "gate": 2,
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ]
+      },
+      "id": "TV-ERR-005"
+    },
+    {
+      "title": "A fault report addressed to another OIS is unauthenticated at gate 2",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0902"
+      ],
+      "basis": "SB-0934: the audience check at gate 2; SB-0902: a wrong audience is unauthenticated without saying why (SB-0900: unsigned), class Stop.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "set": {
+          "aud": "urn:sb:test:ois-y"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 2
+      },
+      "id": "TV-ERR-006"
+    },
+    {
+      "title": "A fault report issued 31 s before the receiver’s time gets clock-skew with its time",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0901"
+      ],
+      "basis": "SB-0934: the time check at gate 2; P-01 is 30 s, so 31 s is out; section 9’s table: 401 clock-skew, unsigned, giving the receiver’s time (SB-0901), class Fix.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "set": {
+          "iat": "$T-31"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "clock-skew",
+        "signed": false,
+        "class": "fix",
+        "gate": 2,
+        "time": 1793628000
+      },
+      "id": "TV-ERR-007"
+    },
+    {
+      "title": "A fault report whose ID the receiver recorded 40 s ago is a replay, and unauthenticated",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0151",
+        "SB-0902"
+      ],
+      "basis": "SB-0151: a receiver keeps the jti of every fault report for 65 s and refuses a repeat; SB-0934: the replay check at gate 2; SB-0902: a replay is unauthenticated, unsigned, class Stop.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 2
+      },
+      "context_set": {
+        "replay": [
+          {
+            "jti": "$request_jti",
+            "at": "$T-40"
+          }
+        ]
+      },
+      "id": "TV-ERR-008"
+    },
+    {
+      "title": "A fault report from a participant on no list is unauthenticated at gate 3",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0640"
+      ],
+      "basis": "SB-0934: for an OIS, gate 3 as for a query; SB-0640: an issuer on no data-client list or entity client list is 401 unauthenticated, unsigned, class Stop.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "signer": "client-u",
+        "set": {
+          "iss": "urn:sb:test:client-u"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 3
+      },
+      "id": "TV-ERR-009"
+    },
+    {
+      "title": "A fault report signed with an expired certificate is unauthenticated at gate 4",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0641"
+      ],
+      "basis": "SB-0934: the sender’s certificate at gate 4; SB-0641: an out-of-date certificate is 401 unauthenticated, unsigned (SB-0900), class Stop.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "signer": "client-v-expired"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      },
+      "id": "TV-ERR-010"
+    },
+    {
+      "title": "A fault report whose signature does not verify is unauthenticated at gate 5",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0642"
+      ],
+      "basis": "SB-0934: the signature at gate 5; SB-0642: a signature that does not verify is 401 unauthenticated, unsigned, class Stop.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "tamper": "flip-signature"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 5
+      },
+      "id": "TV-ERR-011"
+    },
+    {
+      "title": "A fault report with a wrong audience and a bad signature is refused at gate 2, not gate 5",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0620",
+        "SB-0902"
+      ],
+      "basis": "Order case: SB-0934 checks a fault report as a query, SB-0620 in gate order; the audience (gate 2) fails before the signature (gate 5), so gate 2; unauthenticated, unsigned (SB-0902).",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "tamper": "flip-signature",
+        "set": {
+          "aud": "urn:sb:test:ois-y"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 2
+      },
+      "id": "TV-ERR-012"
+    },
+    {
+      "title": "A fault report 59 s after the sender’s last accepted one is refused, unsigned, with a Retry-After",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0935",
+        "SB-0908"
+      ],
+      "basis": "SB-0935: less than a minute (P-41) after the last accepted from the same sender is 429 rate-limited, unsigned, Retry-After due, class Wait (section 9); the sender is known after gate 5, so the limit is gate 6’s (section 6’s figure: rate at gate 6).",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 429,
+        "code": "rate-limited",
+        "signed": false,
+        "class": "wait",
+        "gate": 6,
+        "retry_after": true,
+        "retry_after_s": 1
+      },
+      "context_set": {
+        "last_fault_report": {
+          "urn:sb:test:client-v": "$T-59"
+        }
+      },
+      "id": "TV-ERR-013"
+    },
+    {
+      "title": "A fault report 60 s after the sender’s last accepted one is accepted with a receipt bound to it",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0935",
+        "SB-0936"
+      ],
+      "basis": "SB-0935: a minute exactly is not less than a minute, so accepted; SB-0936: 202 and a receipt from the receiver (iss) to the sender (aud) bound by the report’s jti and the SHA-256 of its compact JWS.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 202,
+        "receipt": {
+          "iss": "urn:sb:test:ois-x",
+          "aud": "urn:sb:test:client-v",
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          }
+        }
+      },
+      "context_set": {
+        "last_fault_report": {
+          "urn:sb:test:client-v": "$T-60"
+        }
+      },
+      "id": "TV-ERR-014"
+    },
+    {
+      "title": "A valid fault report to an OIS is accepted: 202 with a receipt bound to it",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0936"
+      ],
+      "basis": "SB-0934: it passes gates 1 to 5, gate 3 included for an OIS; SB-0936: 202 and a receipt (iss the OIS, aud the sender) bound by the report’s jti and SHA-256.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 202,
+        "receipt": {
+          "iss": "urn:sb:test:ois-x",
+          "aud": "urn:sb:test:client-v",
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          }
+        }
+      },
+      "id": "TV-ERR-015"
+    },
+    {
+      "title": "A valid fault report from an OIS to a data client is accepted: 202 with a receipt bound to it",
+      "role": "client",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0936"
+      ],
+      "basis": "SB-0934: a client checks a report up to its signature and takes it only from an OIS it holds a check-in from (decision 0049, point 8), and the client holds OIS X’s; SB-0936: 202 and a receipt (iss the client, aud the sender) bound by the report’s jti and SHA-256.",
+      "context": "client",
+      "request": {
+        "base": "fr-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 202,
+        "receipt": {
+          "iss": "urn:sb:test:client-v",
+          "aud": "urn:sb:test:ois-x",
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          }
+        }
+      },
+      "id": "TV-ERR-016",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x.example.test"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "A fault report to a data client whose signature does not verify is unauthenticated at gate 5",
+      "role": "client",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0642"
+      ],
+      "basis": "SB-0934: a client checks the signature as a query is checked (gate 5); SB-0642: 401 unauthenticated, unsigned (SB-0900), class Stop.",
+      "context": "client",
+      "request": {
+        "base": "fr-ois-x",
+        "tamper": "flip-signature"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 5
+      },
+      "id": "TV-ERR-017",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x.example.test"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "A too-complex refusal at gate 6 carries the lists and CRLs relied on",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0907",
+        "SB-0647"
+      ],
+      "basis": "SB-0647: 51 named regions is a signed 413 too-complex, class Fix; SB-0907: it carries relied_on. Gate 6 comes after gate 3 (the client lists naming the issuer) and gate 4 (the CRLs of the client’s chain) and before any authorization is read, so relied_on holds no statement and no revocation list (SB-0682, SB-0907).",
+      "context": "query",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "query.areas": {
+            "$repeat_item": {
+              "item": {
+                "region": "XAAA"
+              },
+              "count": 51
+            }
+          }
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 413,
+        "code": "too-complex",
+        "signed": true,
+        "class": "fix",
+        "gate": 6,
+        "relied_on": {
+          "authority_statements": [],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 12
+            }
+          ],
+          "revocation_lists": [],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 118
+            }
+          ]
+        }
+      },
+      "id": "TV-ERR-018"
+    },
+    {
+      "title": "A signed malformed refusal for crossing polygon edges carries the lists and CRLs relied on",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0907",
+        "SB-0649"
+      ],
+      "basis": "SB-0649: crossing edges, once gate 6 has passed, is a signed 400 malformed, class Fix (TV-AQ-062’s input); SB-0907: it carries relied_on. Gate 6 comes after gate 3 (the client lists naming the issuer) and gate 4 (the CRLs of the client’s chain) and before any authorization is read, so relied_on holds no statement and no revocation list (SB-0682, SB-0907).",
+      "context": "query",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "query.areas": [
+            {
+              "polygon": {
+                "vertices": [
+                  {
+                    "lat": 0.2,
+                    "lng": 0.2
+                  },
+                  {
+                    "lat": 1.0,
+                    "lng": 1.0
+                  },
+                  {
+                    "lat": 1.0,
+                    "lng": 0.2
+                  },
+                  {
+                    "lat": 0.2,
+                    "lng": 1.0
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": true,
+        "class": "fix",
+        "gate": 6,
+        "relied_on": {
+          "authority_statements": [],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 12
+            }
+          ],
+          "revocation_lists": [],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 118
+            }
+          ]
+        }
+      },
+      "id": "TV-ERR-019"
+    },
+    {
+      "title": "A credential-invalid refusal carries the statement, lists, revocation list and CRLs relied on",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0907",
+        "SB-0653",
+        "SB-0334"
+      ],
+      "basis": "It breaks one check: the credential, derived from C1 with its subject set to Client V and signed again by Authority A, is in a valid chain and passes its own checks, so only its revocation counts. SB-0653: no valid chain is a signed 403 credential-invalid listing each authorization, class Stop; the credential, its `jti` on revocation list 32, is revoked (SB-0334; Authority A’s certificate is on no CRL, so not SB-0253). SB-0907 and SB-0682: relied_on holds State A’s statement 7 consulted for the credential, the client list 12 that names Client V, the revocation list 32 checked and the CRLs of the chain; Entity E’s list is not checked, since no delegation is carried.",
+      "context": "query",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:err-c1-for-client-v"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "relied_on": {
+          "authority_statements": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 7
+            }
+          ],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 12
+            }
+          ],
+          "revocation_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 32
+            }
+          ],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 118
+            }
+          ]
+        },
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "revoked"
+          }
+        ]
+      },
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "authority-a-revocations-32",
+          "entity-e-revocations-4",
+          "authority-b-clients-3",
+          "authority-b-revocations-9"
+        ]
+      },
+      "id": "TV-ERR-020"
+    },
+    {
+      "title": "A scope-not-granted refusal carries the lists and CRLs relied on",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0907",
+        "SB-0656"
+      ],
+      "basis": "SB-0656: the only chain, C1 and D3, grants identification, not positions: a signed 403 scope-not-granted, class Stop (TV-AQ-019’s input). The area applied comes only after gate 7 passes (SB-0620; section 6’s errors table), so it carries no gate. SB-0907 and SB-0682: the chain was checked, so relied_on holds statement 7, client list 12, revocation lists 31 and Entity E’s 4, and the CRLs.",
+      "context": "query",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1",
+            "$jws:D3"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "scope-not-granted",
+        "signed": true,
+        "class": "stop",
+        "relied_on": {
+          "authority_statements": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 7
+            }
+          ],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 12
+            }
+          ],
+          "revocation_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 31
+            },
+            {
+              "issuer": "urn:sb:test:entity-e",
+              "seq": 4
+            }
+          ],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 118
+            }
+          ]
+        }
+      },
+      "id": "TV-ERR-021"
+    },
+    {
+      "title": "An area-outside-scope refusal carries the lists and CRLs relied on",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0907",
+        "SB-0661"
+      ],
+      "basis": "SB-0661: nothing asked for lies within what the chain allows: a signed 403 area-outside-scope, class Fix (TV-AQ-020’s input). It comes after gate 7, so it carries no gate (SB-0620). SB-0907 and SB-0682: relied_on holds statement 7, client list 12, revocation lists 31 and 4, and the CRLs.",
+      "context": "query",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "query.areas": [
+            {
+              "region": "XAAC"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "area-outside-scope",
+        "signed": true,
+        "class": "fix",
+        "relied_on": {
+          "authority_statements": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 7
+            }
+          ],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 12
+            }
+          ],
+          "revocation_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 31
+            },
+            {
+              "issuer": "urn:sb:test:entity-e",
+              "seq": 4
+            }
+          ],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 118
+            }
+          ]
+        }
+      },
+      "id": "TV-ERR-022"
+    },
+    {
+      "title": "An ois-not-authorized refusal at step 6 carries the statement, lists and CRLs relied on",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0907",
+        "SB-0432"
+      ],
+      "basis": "SB-0432: the only list naming Client V requires a compliance certificate, and the one the check-in carries is on Tester T’s revocation list (SB-0424): no valid certificate, so no list allows it (SB-0401, SB-0405), 403 ois-not-authorized, signed, step 6, class Stop. Section 4 lets a statement’s testers and the testers’ revocation lists decide a required list, so relied_on holds State A’s statement 7, the client list that names Client V, the revocation list of Tester T and the CRLs of the certificate paths checked (SB-0432, SB-0907, SB-0682). SB-0682: the CRLs relied on are those of every CA on a certificate path checked, the signer’s and that of each list named: State A’s CRL 118 behind the signers of the statement and of the client list, the trial CA’s 21 behind OIS X and Tester T, and the root’s 3.",
+      "context": "check-in",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6,
+        "relied_on": {
+          "authority_statements": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 7
+            }
+          ],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 21
+            }
+          ],
+          "revocation_lists": [
+            {
+              "issuer": "urn:sb:test:tester-t",
+              "seq": 2
+            }
+          ],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 118
+            },
+            {
+              "issuer": "$subject:trial-ca",
+              "number": 21
+            }
+          ]
+        }
+      },
+      "context_set": {
+        "lists": [
+          "err-a-required"
+        ],
+        "tester_lists": {
+          "urn:sb:test:tester-t": "$path:derived:err-tl-revoked"
+        }
+      },
+      "id": "TV-ERR-023"
+    },
+    {
+      "title": "An ois-blocked refusal at step 6 is signed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0907",
+        "SB-0432"
+      ],
+      "basis": "SB-0432: every list naming Client V blocks OIS X: a signed 403 ois-blocked at step 6, class Stop (SB-0404). SB-0907: relied_on holds the lists and CRLs the client read for the decision: the client list that names Client V (State A’s, sequence 23) and the CRLs of the certificate paths checked; the client checked no compliance certificate, so it lists no authority statement (decision 0049, point 6), and no tester’s revocation list was read. SB-0682: the CRLs relied on are those of every CA on a certificate path checked, the signer’s and that of each list named: State A’s CRL 118 behind the signer of the client list, the trial CA’s 21 behind OIS X, and the root’s 3.",
+      "context": "check-in",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-blocked",
+        "signed": true,
+        "class": "stop",
+        "step": 6,
+        "relied_on": {
+          "authority_statements": [],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 23
+            }
+          ],
+          "revocation_lists": [],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 118
+            },
+            {
+              "issuer": "$subject:trial-ca",
+              "number": 21
+            }
+          ]
+        }
+      },
+      "context_set": {
+        "lists": [
+          "err-a-blocked"
+        ]
+      },
+      "id": "TV-ERR-024"
+    },
+    {
+      "title": "A signed unsupported-version refusal at step 7 carries the statement, lists and CRLs relied on",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0907",
+        "SB-0561"
+      ],
+      "basis": "SB-0561: versions hold none the manifest accepts: a signed 400 unsupported-version listing the manifest, step 7, class Fix (TV-CI-074’s input). The list requires a compliance certificate, and CC1 is valid on Tester T’s empty list, so the list allows the check-in and the refusal comes at step 7 (SB-0401, SB-0550). Section 4 lets a statement’s testers and the testers’ revocation lists decide a required list, so relied_on holds State A’s statement 7, the client list that names Client V, the revocation list of Tester T and the CRLs of the certificate paths checked (SB-0432, SB-0907, SB-0682). SB-0682: the CRLs relied on are those of every CA on a certificate path checked, the signer’s and that of each list named: State A’s CRL 118 behind the signers of the statement and of the client list, the trial CA’s 21 behind OIS X and Tester T, and the root’s 3.",
+      "context": "check-in",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "versions": [
+            {
+              "core": "1.0"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": true,
+        "class": "fix",
+        "step": 7,
+        "versions": [
+          {
+            "core": "0.0",
+            "status": "preferred"
+          }
+        ],
+        "relied_on": {
+          "authority_statements": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 7
+            }
+          ],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 21
+            }
+          ],
+          "revocation_lists": [
+            {
+              "issuer": "urn:sb:test:tester-t",
+              "seq": 1
+            }
+          ],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 118
+            },
+            {
+              "issuer": "$subject:trial-ca",
+              "number": 21
+            }
+          ]
+        }
+      },
+      "context_set": {
+        "lists": [
+          "err-a-required"
+        ],
+        "tester_lists": {
+          "urn:sb:test:tester-t": "$path:derived:err-tl-empty"
+        }
+      },
+      "id": "TV-ERR-025"
+    },
+    {
+      "id": "TV-ERR-026",
+      "title": "A fault report to a data client from an OIS it holds no check-in from is unauthenticated at gate 3",
+      "role": "client",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0941"
+      ],
+      "basis": "SB-0934: a data client takes a fault report only from an OIS it holds a check-in from (decision 0049, point 8), and refuses any other sender with 401 unauthenticated, unsigned (SB-0902), at the gate where an OIS looks the sender up on its lists, gate 3; the client holds a check-in from OIS Y only. The signature and certificate of OIS X are good: it is the sender that is refused.",
+      "context": "client",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-y",
+            "endpoints": [
+              "https://ois-y.example.test"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "base": "fr-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 3
+      }
+    },
+    {
+      "id": "TV-ERR-027",
+      "title": "A fault report with the code malformed is accepted: 202 with a receipt bound to it",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0931",
+        "SB-0934",
+        "SB-0936"
+      ],
+      "basis": "SB-0931: the fault-report schema lists six codes, `malformed` among them (decision 0049, point 1); SB-0936: 202 and a receipt bound by the report’s jti and SHA-256.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "set": {
+          "code": "malformed",
+          "detail": "The answer’s header carries a jku member."
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 202,
+        "receipt": {
+          "iss": "urn:sb:test:ois-x",
+          "aud": "urn:sb:test:client-v",
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          }
+        }
+      }
+    },
+    {
+      "id": "TV-ERR-028",
+      "title": "A fault report with a bad signature 59 s after the sender’s last accepted one is refused at gate 5, not rate-limited",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0935",
+        "SB-0642"
+      ],
+      "basis": "SB-0935: the one-a-minute limit is counted once the sender’s signature has validated, as the per-client rate of gate 6 is (SB-0646); a report whose signature does not verify is 401 unauthenticated at gate 5, unsigned, though the sender is inside its minute (compare TV-ERR-013).",
+      "context": "ois",
+      "context_set": {
+        "last_fault_report": {
+          "urn:sb:test:client-v": "$T-59"
+        }
+      },
+      "request": {
+        "base": "fr-client-v",
+        "tamper": "flip-signature"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 5
+      }
+    },
+    {
+      "id": "TV-ERR-029",
+      "title": "A fault report whose sb_ver names a major the receiver does not support is refused for its version, though its claims also fail the schema",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0901"
+      ],
+      "basis": "SB-0934 with SB-0631: a fault report is checked as a query is: an sb_ver that is well formed and names a core major the receiver does not support is 400 unsupported-version, unsigned, whatever else fails (decision 0048, point 2); the report has no `message`, which the schema requires; gate 2, listing the versions it supports (SB-0901).",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "set": {
+          "sb_ver": {
+            "core": "1.0"
+          }
+        },
+        "delete": [
+          "message"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": false,
+        "class": "fix",
+        "gate": 2,
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-ERR-030",
+      "title": "A fault report whose sb_ver is a string is malformed, at gate 2",
+      "role": "ois",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934"
+      ],
+      "basis": "SB-0934 with SB-0637: an sb_ver that fails its own schema, a string for instance, is 400 malformed, unsigned (decision 0048, point 2); gate 2.",
+      "context": "ois",
+      "request": {
+        "base": "fr-client-v",
+        "set": {
+          "sb_ver": "0.0"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ERR-031",
+      "title": "A fault report issued 31 s early to a data client from an OIS it holds no check-in from is refused for its time, at gate 2, not for its sender at gate 3",
+      "role": "client",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0941",
+        "SB-0934"
+      ],
+      "basis": "SB-0941: a data client tests that the sender is an OIS it holds a check-in from where gate 3 tests a request’s sender, after the replay check and before the certificate; SB-0934: the time check (SB-0150, 30 s, P-01) comes before it, at gate 2; the report is 31 s early and its sender, OIS X, is one the client holds no check-in from (it holds OIS Y’s): the first failure is the time, 401 clock-skew giving the client’s time, unsigned, class Fix, gate 2, not unauthenticated.",
+      "context": "client",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-y",
+            "endpoints": [
+              "https://ois-y.example.test"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "base": "fr-ois-x",
+        "set": {
+          "iat": "$T-31"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "clock-skew",
+        "signed": false,
+        "class": "fix",
+        "gate": 2,
+        "time": 1793628000
+      }
+    },
+    {
+      "id": "TV-ERR-032",
+      "title": "A data client accepts a fault report from an OIS whose certificate is below the minimum level of its list: a fault report is held to the anchors alone",
+      "role": "client",
+      "kind": "fault-report",
+      "covers": [
+        "SB-0934",
+        "SB-0245"
+      ],
+      "basis": "SB-0934: a data client holds an OIS’s certificate to the anchors of the OIS’s state alone, at no minimum level, and SB-0245: no level is applied to a fault report an OIS sends; the client’s list names it at MediumDevice and the report is signed with `ois-x-low`, LowDevice: it passes gates 1 to 5 and is accepted, 202, with its receipt bound to it (SB-0936). The client holds OIS X’s check-in, from which it takes a fault report (SB-0941).",
+      "context": "client",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-13"
+        ],
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x.example.test"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "base": "fr-ois-x",
+        "signer": "ois-x-low"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 202,
+        "receipt": {
+          "iss": "urn:sb:test:client-v",
+          "aud": "urn:sb:test:ois-x",
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          }
+        }
+      }
+    },
+    {
+      "id": "TV-ERR-033",
+      "title": "A refusal where the compliance certificate fails on its form names no statement among those relied on",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0907",
+        "SB-0432"
+      ],
+      "basis": "SB-0907: a data client that refuses a check-in lists an authority statement only when it looked up a tester in it: the only list naming Client V requires a compliance certificate and the check-in carries one that is three base64url parts whose header is not JSON, which fails on its form before any tester is looked up: no list allows OIS X, 403 ois-not-authorized, signed, step 6 (SB-0432), and `relied_on` holds no statement, the client list that names Client V (State A’s 21), no revocation list (no tester was looked up) and the CRLs of the certificate paths checked (SB-0682).",
+      "context": "check-in",
+      "context_set": {
+        "lists": [
+          "err-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:err-a-raw"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6,
+        "relied_on": {
+          "authority_statements": [],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 21
+            }
+          ],
+          "revocation_lists": [],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:trial-ca",
+              "number": 21
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 118
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authorization claims (typ sb-authorization+jwt): a credential or a delegation",
+  "description": "One schema for both kinds of authorization (design 3.15). The airspace names regions and polygons only and no boundary-map version (decision 0060). A credential is issued by a state authority to a state entity and carries delegable and retention; a delegation is issued by that entity to a third-party data client and carries parent, the series of its credential. The schema checks shape only; the chain check is the OIS's. A claim this schema does not name is refused (design 3.13), so the schema is closed.",
+  "type": "object",
+  "required": ["iss", "sub", "jti", "sb_ver", "series", "purpose", "iat", "nbf", "exp", "airspace", "scopes"],
+  "properties": {
+    "iss": {"$ref": "../common/participant-id.json"},
+    "sub": {"$ref": "../common/participant-id.json"},
+    "jti": {"$ref": "../common/uuid.json"},
+    "sb_ver": {"$ref": "../common/sb-ver.json"},
+    "series": {"$ref": "../common/uuid.json"},
+    "parent": {"$ref": "../common/uuid.json"},
+    "purpose": {"const": "state-bridge"},
+    "iat": {"$ref": "../common/numeric-date.json"},
+    "nbf": {"$ref": "../common/numeric-date.json"},
+    "exp": {"$ref": "../common/numeric-date.json"},
+    "airspace": {
+      "type": "object",
+      "anyOf": [{"required": ["regions"]}, {"required": ["polygons"]}],
+      "properties": {
+        "regions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "../payloads/region-ref.json"}},
+        "polygons": {"type": "array", "minItems": 1, "items": {"$ref": "../payloads/geometry.json#/$defs/polygon"}}
+      },
+      "additionalProperties": false
+    },
+    "scopes": {"$ref": "../common/scopes.json"},
+    "delegable": {"type": "boolean"},
+    "retention": {"type": "string", "minLength": 1},
+    "vertical": {"$ref": "../payloads/geometry.json#/$defs/vertical_limits"},
+    "operators": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "../common/participant-id.json"}},
+    "use": {"type": "string", "minLength": 1},
+    "legal_basis": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false,
+  "if": {"required": ["parent"]},
+  "then": {"not": {"required": ["delegable"]}},
+  "else": {"required": ["delegable", "retention"]}
+}

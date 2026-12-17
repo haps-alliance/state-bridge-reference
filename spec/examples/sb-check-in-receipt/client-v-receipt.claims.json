@@ -1,0 +1,29 @@
+{
+  "iss": "urn:sb:test:client-v",
+  "aud": "urn:sb:test:ois-x",
+  "iat": 1793626801,
+  "jti": "cd57e7c0-eead-4ef1-9894-c3bfee5046ec",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "request": {
+    "jti": "28cc4b19-bcc1-40ea-8c1f-ba6e29827ad1",
+    "sha256": "ClQe103qMHcgnVnizNPShJbKz_58aDAkeZl67S87cdA"
+  },
+  "lease_until": 1793713200,
+  "operators": [
+    {
+      "id": "urn:sb:test:operator-a"
+    },
+    {
+      "id": "urn:sb:test:operator-b",
+      "freshness_s": 120
+    }
+  ],
+  "versions": [
+    {
+      "core": "0.0",
+      "status": "preferred"
+    }
+  ]
+}

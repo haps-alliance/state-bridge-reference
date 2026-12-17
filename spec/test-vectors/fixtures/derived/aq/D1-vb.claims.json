@@ -1,0 +1,35 @@
+{
+  "iss": "urn:sb:test:entity-e",
+  "sub": "urn:sb:test:client-v",
+  "jti": "ab689e0d-31b0-4304-9ebf-27a76ccfd887",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "series": "43777a84-df30-450c-9ef6-21e3aea778b0",
+  "parent": "624a2267-1f91-4f13-9e3c-7522923a22ff",
+  "purpose": "state-bridge",
+  "iat": 1792540800,
+  "nbf": 1792540800,
+  "exp": 1795132800,
+  "airspace": {
+    "regions": [
+      "XAAA",
+      "XAAB"
+    ]
+  },
+  "scopes": [
+    "positions"
+  ],
+  "vertical": {
+    "lower": {
+      "value": 16800,
+      "reference": "barometric",
+      "units": "M"
+    },
+    "upper": {
+      "value": 17900,
+      "reference": "barometric",
+      "units": "M"
+    }
+  }
+}

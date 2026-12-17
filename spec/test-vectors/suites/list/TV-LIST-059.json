@@ -1,0 +1,87 @@
+{
+  "id": "TV-LIST-059",
+  "title": "State A’s CA is revoked for CA compromise: the copy held, fetched before the revocation, is dropped",
+  "role": "ois",
+  "kind": "list",
+  "covers": [
+    "SB-1023",
+    "SB-0533"
+  ],
+  "basis": "SB-1023 and SB-0533: the root’s CRL 4 revokes State A’s CA for CA compromise, with no invalidity date: everything signed under it is refused, the copies held included, though this one was fetched at 07:00Z, before the revocation: `signer-revoked`; nothing is held. The list under test is the authority’s statement, so SB-0522 (no statement, no lists) plays no part.",
+  "time": 1793628000,
+  "input": {
+    "fetched_from": "https://state-a.example.test/statement.jws",
+    "as": {
+      "issuer": "urn:sb:test:authority-a",
+      "list": "authority-statement"
+    },
+    "body": null
+  },
+  "context": {
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-12.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca-4.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "held_copies": [
+      {
+        "list": "fixtures/lists/state-a-statement-7.jws",
+        "fetched_at": 1793602800
+      }
+    ],
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "absent",
+    "reason": "signer-revoked",
+    "held": null
+  }
+}

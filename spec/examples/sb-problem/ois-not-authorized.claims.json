@@ -1,0 +1,39 @@
+{
+  "iss": "urn:sb:test:client-v",
+  "aud": "urn:sb:test:ois-y",
+  "iat": 1793627401,
+  "jti": "0be31562-a0ff-4863-b853-92a61945cad8",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "request": {
+    "jti": "81339d75-9620-4db2-a3ed-ea91709a6b5b",
+    "sha256": "oBH5NmA2neVmSdblOpViVuVlkUrD9DuJ_DxphL3rm0Q"
+  },
+  "relied_on": {
+    "authority_statements": [],
+    "client_lists": [
+      {
+        "issuer": "urn:sb:test:authority-a",
+        "seq": 14
+      }
+    ],
+    "revocation_lists": [],
+    "crls": [
+      {
+        "issuer": "CN=TEST-ONLY State Bridge Root CA,O=State Bridge TEST,C=XX",
+        "number": 3
+      },
+      {
+        "issuer": "CN=TEST-ONLY Trial Issuing CA,O=State Bridge TEST,C=XX",
+        "number": 21
+      }
+    ]
+  },
+  "problem": {
+    "type": "urn:sb:problem:ois-not-authorized",
+    "status": 403,
+    "title": "No valid compliance certificate",
+    "detail": "State A requires a compliance certificate, and the check-in carries none."
+  }
+}

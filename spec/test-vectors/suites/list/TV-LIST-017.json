@@ -1,0 +1,91 @@
+{
+  "id": "TV-LIST-017",
+  "title": "The signer’s certificate is revoked for key compromise, and the copy held was fetched before the compromise date the CRL entry gives: it is kept",
+  "role": "ois",
+  "kind": "list",
+  "covers": [
+    "SB-0533",
+    "SB-1022"
+  ],
+  "basis": "SB-0533 and SB-1022: a copy fetched before the invalidity date of the CRL entry, 08:00Z, is kept; it was fetched at 07:00Z, and the fetch now fails, so its own expiry decides (SB-0529).",
+  "time": 1793628000,
+  "input": {
+    "fetched_from": "https://state-a.example.test/revocations.jws",
+    "as": {
+      "issuer": "urn:sb:test:authority-a",
+      "list": "revocations"
+    },
+    "body": null
+  },
+  "context": {
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-12.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca-119.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "held_copies": [
+      {
+        "list": "fixtures/derived/list/revocations-31-compromised-key.jws",
+        "fetched_at": 1793602800
+      }
+    ],
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "kept",
+    "reason": "fetch-failed",
+    "held": {
+      "issuer": "urn:sb:test:authority-a",
+      "list": "revocations",
+      "seq": 31
+    }
+  }
+}

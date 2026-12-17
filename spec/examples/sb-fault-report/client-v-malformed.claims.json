@@ -1,0 +1,15 @@
+{
+  "iss": "urn:sb:test:client-v",
+  "aud": "urn:sb:test:ois-x",
+  "iat": 1793628002,
+  "jti": "71b25cd2-a29b-4b45-93e2-4555228aca37",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "message": {
+    "jti": "5b500fe5-64a7-4573-8ff7-9a08c840067f",
+    "sha256": "TK-1nPIvbixCuqs5Z3UnmMOtQYCFCwmz6ejyS0mG1hk"
+  },
+  "code": "malformed",
+  "detail": "The answer’s header carries a jku member, which no signed object may have; the answer was discarded."
+}

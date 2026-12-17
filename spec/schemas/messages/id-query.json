@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Identification query claims (typ sb-id-query+jwt)",
+  "description": "A data client's signed request for the identification behind given flights or cooperative zones (section 7; design 7.10). The envelope is the area query's, with the optional cycle ID (decision 0014). The OIS caps the IDs at 500 in all at gate 6, with a signed too-complex, so the schema sets no cap of its own. Fields a receiver does not know are ignored (design 13.3).",
+  "type": "object",
+  "required": ["iss", "aud", "iat", "exp", "jti", "sb_ver", "authorizations", "query"],
+  "properties": {
+    "iss": {"$ref": "../common/participant-id.json"},
+    "aud": {"$ref": "../common/participant-id.json"},
+    "iat": {"$ref": "../common/numeric-date.json"},
+    "exp": {"$ref": "../common/numeric-date.json"},
+    "jti": {"$ref": "../common/uuid.json"},
+    "sb_ver": {"$ref": "../common/sb-ver.json"},
+    "cycle_id": {"$ref": "../common/uuid.json"},
+    "authorizations": {"$ref": "area-query.json#/properties/authorizations"},
+    "query": {
+      "type": "object",
+      "anyOf": [{"required": ["flight_ids"]}, {"required": ["zone_ids"]}],
+      "properties": {
+        "flight_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "../common/uuid.json"}},
+        "zone_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "../common/uuid.json"}},
+        "label": {"type": "string", "minLength": 1, "description": "Free text, for audit only."}
+      }
+    }
+  }
+}

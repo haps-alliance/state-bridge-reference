@@ -1,0 +1,108 @@
+{
+  "id": "TV-AUTH-001",
+  "title": "An authorization that is not a JWS at all, three base64url parts whose header is not UTF-8 JSON, is malformed and has no jti to report",
+  "role": "ois",
+  "kind": "area-query",
+  "covers": [
+    "SB-0341",
+    "SB-0129"
+  ],
+  "basis": "SB-0129 and SB-0341: not a compact JWS whose JSON is UTF-8 is malformed; the text passes the query schema, so the refusal is gate 7’s (SB-0653); the entry carries index and no jti (common/rejected-authorization.json). relied_on left out (W2-ERR, SB-0907).",
+  "time": 1793628000,
+  "input": {
+    "method": "POST",
+    "path": "/statebridge/v0/area-queries",
+    "content_type": "application/jose",
+    "remote_address": "198.51.100.7",
+    "body": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWFyZWEtcXVlcnkrand0IiwieDVjIjpbIk1JSUNxVENDQWsrZ0F3SUJBZ0lDQU1zd0NnWUlLb1pJemowRUF3SXdTekVMTUFrR0ExVUVCaE1DV0VFeEZUQVRCZ05WQkFvTURGTjBZWFJsSUVFZ1ZFVlRWREVsTUNNR0ExVUVBd3djVkVWVFZDMVBUa3haSUZOMFlYUmxJRUVnU1hOemRXbHVaeUJEUVRBZUZ3MHlOakV3TURFd01EQXdNREJhRncweU5qRXlNekF3TURBd01EQmFNR0V4Q3pBSkJnTlZCQVlUQWxoQk1SVXdFd1lEVlFRS0RBeFRkR0YwWlNCQklGUkZVMVF4R3pBWkJnTlZCQXNNRWxSRlUxUXRUMDVNV1NCRGJHbGxiblFnVmpFZU1Cd0dBMVVFQXd3VlkyeHBaVzUwTFhZdVpYaGhiWEJzWlM1MFpYTjBNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVDRmt5ZENVN2dRK2NiY2JOR1lZSFB1cm8wdk81MGpnZENHdERuRnh2VEIvcG41MVdrV2JHYkhrVlYwV2k3cXd5WGpXV25ialI2cWRGZVNxZEFya2NnNk9DQVFzd2dnRUhNQXdHQTFVZEV3RUIvd1FDTUFBd0RnWURWUjBQQVFIL0JBUURBZ2VBTUJVR0ExVWRKUVFPTUF3R0Npc0dBUVFCMTJzVUFRRXdOZ1lEVlIwUkJDOHdMWVlVZFhKdU9uTmlPblJsYzNRNlkyeHBaVzUwTFhhQ0ZXTnNhV1Z1ZEMxMkxtVjRZVzF3YkdVdWRHVnpkREFmQmdOVkhTQUVHREFXTUFrR0J5c2JFQUVCQUFJd0NRWUhLeHNRQVFFQUJUQTNCZ05WSFI4RU1EQXVNQ3lnS3FBb2hpWm9kSFJ3T2k4dmNHdHBMbVY0WVcxd2JHVXVkR1Z6ZEM5emRHRjBaUzFoTFdOaExtTnliREFkQmdOVkhRNEVGZ1FVM1p2dmQxSzFYS0hJeWZCWDZvL3RTZlNCTGNjd0h3WURWUjBqQkJnd0ZvQVVLRVFXaUUrWVNhMDZlMDZDT1J6U3ZhVzVyc1V3Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUloQUpxeXhtZlZhdmV6cXhqWFZYNnByOHVuRklqVlkxbjJ0azFwZDljYmxrQlVBaUIyekQvbFVFN2ZEelpHRzAxelM0TzFFZWNERjMxQ2U4V1ozZ0tQYTZSVm5RPT0iLCJNSUlDUERDQ0FlT2dBd0lCQWdJQkFqQUtCZ2dxaGtqT1BRUURBakJTTVFzd0NRWURWUVFHRXdKWVdERWFNQmdHQTFVRUNnd1JVM1JoZEdVZ1FuSnBaR2RsSUZSRlUxUXhKekFsQmdOVkJBTU1IbFJGVTFRdFQwNU1XU0JUZEdGMFpTQkNjbWxrWjJVZ1VtOXZkQ0JEUVRBZUZ3MHlOakF4TURFd01EQXdNREJhRncweU9UQXhNREV3TURBd01EQmFNRXN4Q3pBSkJnTlZCQVlUQWxoQk1SVXdFd1lEVlFRS0RBeFRkR0YwWlNCQklGUkZVMVF4SlRBakJnTlZCQU1NSEZSRlUxUXRUMDVNV1NCVGRHRjBaU0JCSUVsemMzVnBibWNnUTBFd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFTVWdxQmxMV0gvTEJYRnF2VlNkNGw4SzdzZHg1YVEzUmpPYm9pRzVlcFNqOS9sN0RRbzRBclk1SVVCaVJGTkdBb2dNL1RtK2Jjb1FFUnFwbDZOZFl0SW80R3dNSUd0TUJJR0ExVWRFd0VCL3dRSU1BWUJBZjhDQVFBd0RnWURWUjBQQVFIL0JBUURBZ0VHTUJFR0ExVWRJQVFLTUFnd0JnWUVWUjBnQURBZEJnTlZIUTRFRmdRVUtFUVdpRStZU2EwNmUwNkNPUnpTdmFXNXJzVXdId1lEVlIwakJCZ3dGb0FVRTZueWRtbEhRWGpZcDgyRWpGRGFxL3o2K1JBd05BWURWUjBmQkMwd0t6QXBvQ2VnSllZamFIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2Y205dmRDMWpZUzVqY213d0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ0NKdEpDK3F6bXY5QVRaY3ZYMnZXZzR4MGFxY1VEa3VRdFZ2N0daemxmcVFDSURHUkpBTEljdmNGbm5DZklzZ21tdC83YTRITTJFQStVWkFpQ25hekNvTFciXSwieDV0I1MyNTYiOiI5Y294SXJINXVpODU0NWttb0JKcGctLXdTYkh1M3FVaVhYTlQ5bkFmQS0wIn0.eyJpc3MiOiJ1cm46c2I6dGVzdDpjbGllbnQtdiIsImF1ZCI6InVybjpzYjp0ZXN0Om9pcy14IiwiaWF0IjoxNzkzNjI4MDAwLCJleHAiOjE3OTM2MjgwMzAsImp0aSI6IjViYzVlNjA4LWZlMDAtNGU3NC04MDM4LTRlNWIxMTNlNzc2MCIsInNiX3ZlciI6eyJjb3JlIjoiMC4wIn0sImF1dGhvcml6YXRpb25zIjpbImFiYy5kZWYuZ2hpIl0sInF1ZXJ5Ijp7ImFyZWFzIjpbeyJyZWdpb24iOiJYQUFBIn1dLCJib3VuZGFyeV9tYXAiOiJibS0xIiwiY29udGVudCI6eyJwb3NpdGlvbnMiOnRydWUsImNvb3BlcmF0aXZlX3pvbmVzIjp0cnVlfX19.kAGuwdNm7xiexsoRYZLqLMDVkvYWzv5uWtvLaaUSYioB-t6oHAQc3Bc_ZbWq86EJZud4iq_gxKuBFhItgrHWHQ"
+  },
+  "context": {
+    "ois": "urn:sb:test:ois-x",
+    "fleet": "fixtures/fleets/base.json",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-12.jws",
+      "fixtures/lists/authority-a-revocations-31.jws",
+      "fixtures/lists/entity-e-revocations-4.jws",
+      "fixtures/lists/authority-b-clients-3.jws",
+      "fixtures/lists/authority-b-revocations-9.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "receipts": {
+      "urn:sb:test:client-v": [
+        "urn:sb:test:operator-a",
+        "urn:sb:test:operator-b"
+      ]
+    },
+    "replay": [],
+    "last_accepted": {},
+    "address_over_limit": false,
+    "remote_address": "198.51.100.7",
+    "receipt_times": {
+      "urn:sb:test:client-v": 1793624400
+    },
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "refused",
+    "status": 403,
+    "code": "credential-invalid",
+    "signed": true,
+    "class": "stop",
+    "gate": 7,
+    "rejected": [
+      {
+        "index": 0,
+        "reason": "malformed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "TV-CI-092",
+  "title": "A cooperative zone that intersects a client’s region owes it a check-in though no flight is there, the flight itself being outside",
+  "role": "ois",
+  "kind": "check-in-plan",
+  "covers": [
+    "SB-0540",
+    "SB-0542"
+  ],
+  "basis": "SB-0540: a cooperative zone of an operator OIS X answers for intersecting XAAC, 3.3 to 3.8 N, owes Client W (region XAAC) a check-in, though the area’s only flight is far away, outside every region (decision 0056 keeps this route); Client V’s regions XAAA and XAAB are out of the area’s reach. SB-0542: the check-in names the operators OIS X answers for there.",
+  "time": 1793628000,
+  "input": {},
+  "context": {
+    "ois": "urn:sb:test:ois-x",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/derived/ci/ci-a-split.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "fleet": "fixtures/derived/ci/ci-fleet-area.fleet.json",
+    "checked_in": [],
+    "compliance": [
+      "fixtures/compliance/CC1.jws"
+    ],
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "plan",
+    "check_ins": [
+      {
+        "client": "urn:sb:test:client-w",
+        "addresses": [
+          "https://client-w.example.test/statebridge/v0/check-ins"
+        ],
+        "operators": [
+          "urn:sb:test:operator-a"
+        ],
+        "compliance": false,
+        "version": {
+          "core": "0.0"
+        }
+      }
+    ],
+    "check_outs": []
+  }
+}

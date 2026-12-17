@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Check-in receipt claims (typ sb-check-in-receipt+jwt)",
+  "description": "A data client's signed answer to a check-in or a check-out it accepts (section 5; design 5.39): bound to it by its ID and hash, with the lease end, the operators recorded and the client's version manifest. A check-out's receipt gives a lease end equal to its own iat, and no operators (decision 0011). Fields a receiver does not know are ignored (design 13.3).",
+  "type": "object",
+  "required": ["iss", "aud", "iat", "jti", "sb_ver", "request", "lease_until", "versions"],
+  "properties": {
+    "iss": {"$ref": "../common/participant-id.json", "description": "The data client."},
+    "aud": {"$ref": "../common/participant-id.json", "description": "The OIS."},
+    "iat": {"$ref": "../common/numeric-date.json"},
+    "jti": {"$ref": "../common/uuid.json"},
+    "sb_ver": {"$ref": "../common/sb-ver.json"},
+    "request": {"$ref": "area-response.json#/properties/request", "description": "The check-in or check-out answered: its jti and the SHA-256 of its compact JWS."},
+    "lease_until": {"$ref": "../common/numeric-date.json"},
+    "operators": {
+      "type": "array",
+      "items": {"$ref": "check-in.json#/properties/operators/items"},
+      "description": "The operators recorded, which the OIS answers for until the next receipt (decision 0017). A check-in’s receipt carries them and only a check-out’s leaves them out; the schema cannot tell the two apart, so the OIS checks them against its check-in (SB-0564)."
+    },
+    "versions": {"$ref": "../common/version-manifest.json", "description": "The client's version manifest, which replaces any copy the OIS held."}
+  }
+}

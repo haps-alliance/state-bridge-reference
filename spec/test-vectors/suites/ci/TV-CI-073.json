@@ -1,0 +1,129 @@
+{
+  "id": "TV-CI-073",
+  "title": "A check-in in a deprecated version whose sunset has not passed is accepted, and the receipt carries the manifest with its sunset",
+  "role": "client",
+  "kind": "check-in",
+  "covers": [
+    "SB-0926",
+    "SB-1320"
+  ],
+  "basis": "SB-0926: refused only once the sunset has passed; SB-1320: the manifest lists the deprecated version with its sunset, newest first, and the receipt gives it (SB-0565). The client supports core 0 and core 1, so the version its manifest prefers, 1.0, is one it supports.",
+  "time": 1793628000,
+  "input": {
+    "method": "POST",
+    "path": "/statebridge/v0/check-ins",
+    "content_type": "application/jose",
+    "remote_address": "198.51.100.7",
+    "body": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWNoZWNrLWluK2p3dCIsIng1YyI6WyJNSUlDb3pDQ0FraWdBd0lCQWdJQ0FaRXdDZ1lJS29aSXpqMEVBd0l3VGpFTE1Ba0dBMVVFQmhNQ1dGZ3hHakFZQmdOVkJBb01FVk4wWVhSbElFSnlhV1JuWlNCVVJWTlVNU013SVFZRFZRUUREQnBVUlZOVUxVOU9URmtnVkhKcFlXd2dTWE56ZFdsdVp5QkRRVEFlRncweU5qRXdNREV3TURBd01EQmFGdzB5TmpFeU16QXdNREF3TURCYU1HQXhDekFKQmdOVkJBWVRBbGhZTVJvd0dBWURWUVFLREJGVGRHRjBaU0JDY21sa1oyVWdWRVZUVkRFWU1CWUdBMVVFQ3d3UFZFVlRWQzFQVGt4WklFOUpVeUJZTVJzd0dRWURWUVFEREJKdmFYTXRlQzVsZUdGdGNHeGxMblJsYzNRd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFTdzhHaWhQSzBGN3hIRzE0RjI4VThTcmpxeG1lVnM3b1lCSUxpNUV3a3laWHNxdUdybUhVVGlMZXd5akNBT2Vjd3Z0eDFQa3NCYm1KbjFndE1TajRuSW80SUJBakNCL3pBTUJnTlZIUk1CQWY4RUFqQUFNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFkZHJGQUVCTURBR0ExVWRFUVFwTUNlR0VYVnlianB6WWpwMFpYTjBPbTlwY3kxNGdoSnZhWE10ZUM1bGVHRnRjR3hsTG5SbGMzUXdId1lEVlIwZ0JCZ3dGakFKQmdjckd4QUJBUUFDTUFrR0J5c2JFQUVCQUFVd05RWURWUjBmQkM0d0xEQXFvQ2lnSm9Za2FIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2ZEhKcFlXd3RZMkV1WTNKc01CMEdBMVVkRGdRV0JCUkRWazlQTUZrVDZuakxoUEI2YWhQWlJtZjEyREFmQmdOVkhTTUVHREFXZ0JSU2phdGdMdnRaMUk2eVR2bHRNbDlZTk8wSmdUQUtCZ2dxaGtqT1BRUURBZ05KQURCR0FpRUFxQWt0U2ZzKzY1ZHlzYll0VFc3VlJuTHVEVlpuT2FpMGNGS2RTb0tDdk5JQ0lRQ0FBOUhoNVpLTVNuWTJJbm9CTTRoZDVubUxnMHhvdTE3RnVudFBMbUc1ZVE9PSIsIk1JSUNRRENDQWVhZ0F3SUJBZ0lCQkRBS0JnZ3Foa2pPUFFRREFqQlNNUXN3Q1FZRFZRUUdFd0pZV0RFYU1CZ0dBMVVFQ2d3UlUzUmhkR1VnUW5KcFpHZGxJRlJGVTFReEp6QWxCZ05WQkFNTUhsUkZVMVF0VDA1TVdTQlRkR0YwWlNCQ2NtbGtaMlVnVW05dmRDQkRRVEFlRncweU5qQXhNREV3TURBd01EQmFGdzB5T1RBeE1ERXdNREF3TURCYU1FNHhDekFKQmdOVkJBWVRBbGhZTVJvd0dBWURWUVFLREJGVGRHRjBaU0JDY21sa1oyVWdWRVZUVkRFak1DRUdBMVVFQXd3YVZFVlRWQzFQVGt4WklGUnlhV0ZzSUVsemMzVnBibWNnUTBFd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFSbGlZcUdUQkd5WXQrUlV2aCtUc2pvc0ZoL3UvYzVGSG1aZGt0cEViTDFxYnh2SDFrZmY2Z1pPQ29aWEFWWGUxVlpja1lFWHJRcm1oUDhJay8rVmkwc280R3dNSUd0TUJJR0ExVWRFd0VCL3dRSU1BWUJBZjhDQVFBd0RnWURWUjBQQVFIL0JBUURBZ0VHTUJFR0ExVWRJQVFLTUFnd0JnWUVWUjBnQURBZEJnTlZIUTRFRmdRVVVvMnJZQzc3V2RTT3NrNzViVEpmV0RUdENZRXdId1lEVlIwakJCZ3dGb0FVRTZueWRtbEhRWGpZcDgyRWpGRGFxL3o2K1JBd05BWURWUjBmQkMwd0t6QXBvQ2VnSllZamFIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2Y205dmRDMWpZUzVqY213d0NnWUlLb1pJemowRUF3SURTQUF3UlFJZ2VIMTNLU0FYMWk5VEZ6b2hKQmF6QVFDZ1Z0L2U5Zk1Dc0lDeTd5VzZzNVlDSVFDVFBOajRlangrNWU4WFdWM1NZd3FybEpSSCtCRUtQelpJOTlCc0NxZDg0dz09Il0sIng1dCNTMjU2IjoiT0JjSXpJZk5jREJkZ3lQaDVnd055dWR0NkxEMnU4RDNucm5vaFlrWWc0YyJ9.eyJpc3MiOiJ1cm46c2I6dGVzdDpvaXMteCIsImF1ZCI6InVybjpzYjp0ZXN0OmNsaWVudC12IiwiaWF0IjoxNzkzNjI4MDAwLCJqdGkiOiJhOWQzYjIyNC1lODZhLTRiNjUtOWE2ZS0xMGI3NmUxOTFkMGYiLCJzYl92ZXIiOnsiY29yZSI6IjAuMCJ9LCJsZWFzZV91bnRpbCI6MTc5MzcxNDQwMCwiZW5kcG9pbnRzIjpbImh0dHBzOi8vb2lzLXguZXhhbXBsZS50ZXN0IiwiaHR0cHM6Ly9vaXMteC1iYWNrdXAuZXhhbXBsZS50ZXN0Il0sInZlcnNpb25zIjpbeyJjb3JlIjoiMC4wIn1dLCJjcmVkZW50aWFscyI6WyJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SW5OaUxXTnZiWEJzYVdGdVkyVXJhbmQwSWl3aWVEVmpJanBiSWsxSlNVTnlha05EUVd4WFowRjNTVUpCWjBsRFFXWlZkME5uV1VsTGIxcEplbW93UlVGM1NYZFVha1ZNVFVGclIwRXhWVVZDYUUxRFYwWm5lRWRxUVZsQ1owNVdRa0Z2VFVWV1RqQlpXRkpzU1VWS2VXRlhVbTVhVTBKVlVsWk9WVTFUVFhkSlVWbEVWbEZSUkVSQ2NGVlNWazVWVEZVNVQxUkdhMmRXU0Vwd1dWZDNaMU5ZVG5wa1YyeDFXbmxDUkZGVVFXVkdkekI1VG1wRmQwMUVSWGROUkVGM1RVUkNZVVozTUhsT2FrVjVUWHBCZDAxRVFYZE5SRUpoVFVkWmVFTjZRVXBDWjA1V1FrRlpWRUZzYUZsTlVtOTNSMEZaUkZaUlVVdEVRa1pVWkVkR01GcFRRa05qYld4cldqSlZaMVpGVmxSV1JFVmlUVUpyUjBFeFZVVkRkM2RUVmtWV1ZGWkRNVkJVYTNoYVNVWlNiR016VW14amFVSlZUVkkwZDBoQldVUldVVkZFUkVKV01GcFlUakJhV0VsMFpFTTFiR1ZIUm5SalIzaHNURzVTYkdNelVYZFhWRUZVUW1kamNXaHJhazlRVVVsQ1FtZG5jV2hyYWs5UVVVMUNRbmRPUTBGQlVVNUtXbHB1ZGtOaFpIbEhRazFQUTBFeWR6WldjalV2V0ZaelMweHJWVEZJVDJOM1JVMWFNR3hsZEc1RmVYbFpWMVJKU0dOTVlYTmtVVXh2YjJsVWEzZGFXSFVyZDFwblQycE5Oa3BwTURkcmFHZ3pjbE52TkVsQ1ExUkRRMEZSVlhkRVFWbEVWbEl3VkVGUlNDOUNRVWwzUVVSQlQwSm5UbFpJVVRoQ1FXWTRSVUpCVFVOQ05FRjNSbEZaUkZaU01HeENRVFIzUkVGWlMwdDNXVUpDUVVoWVlYaFJRa0ZVUVRKQ1owNVdTRkpGUlV4NlFYUm9hRkl4WTIwME5tTXlTVFprUjFaNlpFUndNRnBZVGpCYVdFbDBaRWxKVm1SSFZucGtSMVo1VEZoUmRWcFlhR2hpV0VKeldsTTFNRnBZVGpCTlFqaEhRVEZWWkVsQlVWbE5RbGwzUTFGWlNFdDRjMUZCVVVWQlFXcEJTa0puWTNKSGVFRkNRVkZCUmsxRVZVZEJNVlZrU0hkUmRVMURkM2RMY1VGdmIwTmhSMHBIYURCa1NFRTJUSGs1ZDJFeWEzVmFXR2hvWWxoQ2MxcFROVEJhV0U0d1RETlNlV0ZYUm5OTVYwNW9URzFPZVdKRVFXUkNaMDVXU0ZFMFJVWm5VVlY1UkZKUmFGSlNUbTl1TWpWTE5IVXJOV0Z2TTBoRlowTkNUR2QzU0hkWlJGWlNNR3BDUW1kM1JtOUJWVlZ2TW5KWlF6YzNWMlJUVDNOck56VmlWRXBtVjBSVWRFTlpSWGREWjFsSlMyOWFTWHBxTUVWQmQwbEVVbmRCZDFKQlNXZEdSSGR0T0dGTFlVRXpMMUZrZDA5Q1EzSm9ZMmhWTkdaeVkzazBkM2xQZUZwcldHcEZVVWxzYkdoalEwbENSR2d3VEhCSFVsTjVZblZ3TkZaVFNqSkpkVEJIVG5KRVlYUkpLM2tyWVRFeWVqZEZSM0o2U3pSaUlpd2lUVWxKUTFGRVEwTkJaV0ZuUVhkSlFrRm5TVUpDUkVGTFFtZG5jV2hyYWs5UVVWRkVRV3BDVTAxUmMzZERVVmxFVmxGUlIwVjNTbGxYUkVWaFRVSm5SMEV4VlVWRFozZFNWVE5TYUdSSFZXZFJia3B3V2tka2JFbEdVa1pWTVZGNFNucEJiRUpuVGxaQ1FVMU5TR3hTUmxVeFVYUlVNRFZOVjFOQ1ZHUkhSakJhVTBKRFkyMXNhMW95VldkVmJUbDJaRU5DUkZGVVFXVkdkekI1VG1wQmVFMUVSWGROUkVGM1RVUkNZVVozTUhsUFZFRjRUVVJGZDAxRVFYZE5SRUpoVFVVMGVFTjZRVXBDWjA1V1FrRlpWRUZzYUZsTlVtOTNSMEZaUkZaUlVVdEVRa1pVWkVkR01GcFRRa05qYld4cldqSlZaMVpGVmxSV1JFVnFUVU5GUjBFeFZVVkJkM2RoVmtWV1ZGWkRNVkJVYTNoYVNVWlNlV0ZYUm5OSlJXeDZZek5XY0dKdFkyZFJNRVYzVjFSQlZFSm5ZM0ZvYTJwUFVGRkpRa0puWjNGb2EycFBVRkZOUWtKM1RrTkJRVkpzYVZseFIxUkNSM2xaZEN0U1ZYWm9LMVJ6YW05elJtZ3ZkUzlqTlVaSWJWcGthM1J3UldKTU1YRmllSFpJTVd0bVpqWm5XazlEYjFwWVFWWllaVEZXV21OcldVVlljbEZ5YldoUU9FbHJMeXRXYVRCemJ6UkhkMDFKUjNSTlFrbEhRVEZWWkVWM1JVSXZkMUZKVFVGWlFrRm1PRU5CVVVGM1JHZFpSRlpTTUZCQlVVZ3ZRa0ZSUkVGblJVZE5Ra1ZIUVRGVlpFbEJVVXROUVdkM1FtZFpSVlpTTUdkQlJFRmtRbWRPVmtoUk5FVkdaMUZWVlc4eWNsbEROemRYWkZOUGMyczNOV0pVU21aWFJGUjBRMWxGZDBoM1dVUldVakJxUWtKbmQwWnZRVlZGTm01NVpHMXNTRkZZYWxsd09ESkZha1pFWVhFdmVqWXJVa0YzVGtGWlJGWlNNR1pDUXpCM1MzcEJjRzlEWldkS1dWbHFZVWhTTUdORWIzWk1NMEp5WVZNMWJHVkhSblJqUjNoc1RHNVNiR016VVhaamJUbDJaRU14YWxsVE5XcGpiWGQzUTJkWlNVdHZXa2w2YWpCRlFYZEpSRk5CUVhkU1VVbG5aVWd4TTB0VFFWZ3hhVGxVUm5wdmFFcENZWHBCVVVOblZuUXZaVGxtVFVOelNVTjVOM2xYTm5NMVdVTkpVVU5VVUU1cU5HVnFlQ3MxWlRoWVYxWXpVMWwzY1hKc1NsSklLMEpGUzFCNldrazVPVUp6UTNGa09EUjNQVDBpWFN3aWVEVjBJMU15TlRZaU9pSXdZVEZEZVVaU1NWWm1lVkowWmpGd1YyeFNTbnBJWlcxRE1qWmxiR3BPUWpGMlYwWkdiamgxTUZaSkluMC5leUpwYzNNaU9pSjFjbTQ2YzJJNmRHVnpkRHAwWlhOMFpYSXRkQ0lzSW5OMVlpSTZJblZ5YmpwellqcDBaWE4wT205cGN5MTRJaXdpYW5ScElqb2lNemN6TVRWbE9HTXRaVFUzWkMwMFlUWTVMVGxrTnpVdE9HVm1ZalU1WkdVd05HSTVJaXdpYVdGMElqb3hOemt5T0RnMk5EQXdMQ0p1WW1ZaU9qRTNPVEk0T0RZME1EQXNJbVY0Y0NJNk1UYzVOVGs1Tmpnd01Dd2ljMkpmZG1WeUlqcDdJbU52Y21VaU9pSXdMakFpZlN3aWRtVnljMmx2Ym5NaU9sdDdJbU52Y21VaU9pSXdMakFpZlYwc0ltTmhJanBiSWtOT1BWUkZVMVF0VDA1TVdTQlVjbWxoYkNCSmMzTjFhVzVuSUVOQkxFODlVM1JoZEdVZ1FuSnBaR2RsSUZSRlUxUXNRejFZV0NKZGZRLmpIdmJ2c0F6VFhSTXFYWkpZS0FUUjRYT2NSYVJ4WFlucWdfQjFBb3ZjTTNKUGxLUWRIOEp6Zl9OY2pHT0llVjN5OXk3VE5HemlEMkRCMFpVRWJOQzlRIl0sIm9wZXJhdG9ycyI6W3siaWQiOiJ1cm46c2I6dGVzdDpvcGVyYXRvci1hIn0seyJpZCI6InVybjpzYjp0ZXN0Om9wZXJhdG9yLWIiLCJmcmVzaG5lc3NfcyI6MTIwfV0sImNvbnRhY3RzIjp7Im9wZXJhdGlvbnMiOiJtYWlsdG86b3BlcmF0aW9uc0BvaXMteC5leGFtcGxlLnRlc3QiLCJzZWN1cml0eSI6Im1haWx0bzpzZWN1cml0eUBvaXMteC5leGFtcGxlLnRlc3QifX0.1UBKsA5BJ5B_u6YttwgHnWc6G2N5dSvs3QIJ8PSh5iGwpPimjsV5fplItLi3PX8od8C5V7P7bevYP2fXpFVAtw"
+  },
+  "context": {
+    "client": "urn:sb:test:client-v",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-12.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "manifest": [
+      {
+        "core": "1.0",
+        "status": "preferred"
+      },
+      {
+        "core": "0.0",
+        "status": "deprecated",
+        "sunset": 1793631600
+      }
+    ],
+    "tester_lists": {
+      "urn:sb:test:tester-t": "fixtures/derived/ci/ci-tl-empty.jws"
+    },
+    "replay": [],
+    "last_check_in": {},
+    "check_ins_held": [],
+    "address_over_limit": false,
+    "remote_address": "198.51.100.7",
+    "supported_versions": [
+      {
+        "core": "0.0"
+      },
+      {
+        "core": "1.0"
+      }
+    ],
+    "time": 1793628000
+  },
+  "expected": {
+    "outcome": "accepted",
+    "status": 200,
+    "check_out": false,
+    "receipt": {
+      "lease_until": 1793714400,
+      "operators": [
+        "urn:sb:test:operator-a",
+        "urn:sb:test:operator-b"
+      ],
+      "versions": [
+        {
+          "core": "1.0",
+          "status": "preferred"
+        },
+        {
+          "core": "0.0",
+          "status": "deprecated",
+          "sunset": 1793631600
+        }
+      ]
+    },
+    "allowed_by": [
+      {
+        "issuer": "urn:sb:test:authority-a",
+        "seq": 12
+      }
+    ],
+    "unauthorized": [],
+    "fault_reports": []
+  }
+}

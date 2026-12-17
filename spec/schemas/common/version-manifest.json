@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Version manifest",
+  "description": "The versions a data client accepts, newest first, each with its status; a deprecated version carries its sunset date (design 13.17).",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["core", "status"],
+    "properties": {
+      "core": {"$ref": "sb-ver.json#/$defs/major_minor"},
+      "profiles": {"$ref": "sb-ver.json#/properties/profiles"},
+      "status": {"enum": ["preferred", "deprecated"]},
+      "sunset": {"$ref": "numeric-date.json"}
+    },
+    "if": {"properties": {"status": {"const": "deprecated"}}},
+    "then": {"required": ["sunset"]},
+    "else": {"not": {"required": ["sunset"]}}
+  }
+}

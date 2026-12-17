@@ -1,0 +1,89 @@
+{
+  "operators": [
+    {
+      "id": "urn:sb:test:operator-a",
+      "complete": true
+    },
+    {
+      "id": "urn:sb:test:operator-b",
+      "complete": false,
+      "since": 1793627280
+    }
+  ],
+  "flights": [
+    {
+      "name": "N1",
+      "flight_id": "0b5f29fa-c198-48db-8b6e-ddf7def166c2",
+      "operator_id": "urn:sb:test:operator-a",
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-N1"
+        }
+      }
+    }
+  ],
+  "cooperative_zones": [
+    {
+      "name": "CN1",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "31d74a0e-e9c6-48a2-9ee2-50bdffa044d4",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "0b5f29fa-c198-48db-8b6e-ddf7def166c2"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 0.5,
+                "lng": 0.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 1.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 1.5,
+                "lng": 0.5
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    }
+  ]
+}

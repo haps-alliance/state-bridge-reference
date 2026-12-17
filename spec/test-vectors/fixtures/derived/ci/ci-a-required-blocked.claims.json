@@ -1,0 +1,69 @@
+{
+  "iss": "urn:sb:test:authority-a",
+  "list": "data-clients",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "seq": 28,
+  "iat": 1793491200,
+  "next_update": 1794096000,
+  "ca": [
+    "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+  ],
+  "ois_policy": {
+    "compliance": "required",
+    "blocked": [
+      "urn:sb:test:ois-x"
+    ]
+  },
+  "entities": [
+    {
+      "id": "urn:sb:test:entity-e",
+      "revocation_list": "https://entity-e.example.test/revocations.jws"
+    }
+  ],
+  "clients": [
+    {
+      "id": "urn:sb:test:client-v",
+      "serves": [
+        "urn:sb:test:entity-e"
+      ],
+      "regions": [
+        "XAAA",
+        "XAAB",
+        "XAAC"
+      ],
+      "check_in": "https://client-v.example.test/statebridge/v0/check-ins",
+      "versions": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ],
+      "contacts": {
+        "operations": "mailto:operations@client-v.example.test",
+        "security": "mailto:security@client-v.example.test"
+      }
+    },
+    {
+      "id": "urn:sb:test:client-w",
+      "serves": [
+        "urn:sb:test:entity-e"
+      ],
+      "regions": [
+        "XAAA"
+      ],
+      "check_in": "https://client-w.example.test/statebridge/v0/check-ins",
+      "versions": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ],
+      "contacts": {
+        "operations": "mailto:operations@client-w.example.test",
+        "security": "mailto:security@client-w.example.test"
+      }
+    }
+  ]
+}

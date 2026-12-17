@@ -1,0 +1,1012 @@
+{
+  "operators": [
+    {
+      "id": "urn:sb:test:operator-a",
+      "complete": true
+    },
+    {
+      "id": "urn:sb:test:operator-b",
+      "complete": false,
+      "since": 1793627280
+    }
+  ],
+  "flights": [
+    {
+      "name": "F1",
+      "flight_id": "148e5008-b74e-4ae6-b8a8-56e8d1c18cd4",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "148e5008-b74e-4ae6-b8a8-56e8d1c18cd4",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 1.0,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F1"
+        }
+      }
+    },
+    {
+      "name": "F2",
+      "flight_id": "b69bf6ce-3521-4b32-89c8-7257b4961cdc",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "b69bf6ce-3521-4b32-89c8-7257b4961cdc",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 2.5,
+          "lng": 1.0,
+          "alt": 18500,
+          "pressure_altitude": 18350,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F2"
+        }
+      }
+    },
+    {
+      "name": "F3",
+      "flight_id": "ecf0fc91-2a3d-402c-bbc7-21aac352e974",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "ecf0fc91-2a3d-402c-bbc7-21aac352e974",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 3.7,
+          "lng": 1.0,
+          "alt": 19000,
+          "pressure_altitude": 18850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F3"
+        }
+      }
+    },
+    {
+      "name": "F4",
+      "flight_id": "b6462b94-2e58-486a-8004-6e8674eeaedc",
+      "operator_id": "urn:sb:test:operator-b",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "b6462b94-2e58-486a-8004-6e8674eeaedc",
+        "operator_id": "urn:sb:test:operator-b",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:48:00Z",
+        "freshness_s": 120,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 1.0,
+          "lng": 2.4,
+          "alt": 17000,
+          "pressure_altitude": 16850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-b",
+          "name": "Operator B",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-b.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F4"
+        }
+      }
+    },
+    {
+      "name": "F5",
+      "flight_id": "aa7430f9-82c9-4019-a664-2330853ebf96",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "aa7430f9-82c9-4019-a664-2330853ebf96",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 3.9,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F5"
+        }
+      }
+    },
+    {
+      "name": "F6",
+      "flight_id": "1d7a45a2-4064-4d9d-8d06-55324657caba",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "1d7a45a2-4064-4d9d-8d06-55324657caba",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 1.0,
+          "lng": 0.5,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F6"
+        }
+      }
+    },
+    {
+      "name": "F7",
+      "flight_id": "4b16611c-e587-4baf-be8c-cbdeeb8649e5",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "4b16611c-e587-4baf-be8c-cbdeeb8649e5",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 4.6,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F7"
+        }
+      }
+    },
+    {
+      "name": "H",
+      "flight_id": "4aaaf169-26a2-4e66-a10f-b025cd62837c",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "4aaaf169-26a2-4e66-a10f-b025cd62837c",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 1.0,
+          "lng": 3.5,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-H"
+        }
+      }
+    },
+    {
+      "name": "F8",
+      "flight_id": "18b75218-2304-4dab-b320-a3384ddead7b",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "18b75218-2304-4dab-b320-a3384ddead7b",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": -0.5,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F8"
+        }
+      }
+    },
+    {
+      "name": "F9",
+      "flight_id": "0f9ca4dd-7809-4a14-b2be-7137e7e49f3c",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "0f9ca4dd-7809-4a14-b2be-7137e7e49f3c",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": -0.5,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F9"
+        }
+      }
+    },
+    {
+      "name": "F30",
+      "flight_id": "6fd3c275-6fdd-4996-9829-e91499e08b31",
+      "operator_id": "urn:sb:test:operator-a",
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F30"
+        }
+      }
+    },
+    {
+      "name": "F31",
+      "flight_id": "65cf3e8d-6186-4038-92b5-142aa4187fc3",
+      "operator_id": "urn:sb:test:operator-a",
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-F31"
+        }
+      }
+    },
+    {
+      "name": "F32",
+      "flight_id": "86bc0d05-696a-4415-8205-4f3d64613151",
+      "operator_id": "urn:sb:test:operator-a",
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "cooperative_zones": [
+    {
+      "name": "CA1",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "fcf69b8c-5fab-41e7-af65-469e7c0e456e",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "148e5008-b74e-4ae6-b8a8-56e8d1c18cd4"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 0.5,
+                "lng": -0.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.2,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.2,
+                "lng": -0.5
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    },
+    {
+      "name": "CA2",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "b84b1974-6972-4d34-946e-bdb209023e70",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "ecf0fc91-2a3d-402c-bbc7-21aac352e974"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 1.5,
+                "lng": 0.8
+              },
+              {
+                "lat": 1.5,
+                "lng": 1.2
+              },
+              {
+                "lat": 3.9,
+                "lng": 1.2
+              },
+              {
+                "lat": 3.9,
+                "lng": 0.8
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    },
+    {
+      "name": "CA5",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "2bef13d7-e8ab-4c7f-b6d6-ca947647ca02",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "aa7430f9-82c9-4019-a664-2330853ebf96"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 1.5,
+                "lng": 0.8
+              },
+              {
+                "lat": 1.5,
+                "lng": 1.2
+              },
+              {
+                "lat": 3.9,
+                "lng": 1.2
+              },
+              {
+                "lat": 3.9,
+                "lng": 0.8
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T10:00:00Z",
+          "time_end": "2026-11-02T13:00:00Z"
+        },
+        "issued_at": "2026-11-02T09:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T11:30:00Z"
+      }
+    },
+    {
+      "name": "CA6",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "d30d084b-d99d-4daa-87be-62bea07d169e",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "148e5008-b74e-4ae6-b8a8-56e8d1c18cd4",
+          "b69bf6ce-3521-4b32-89c8-7257b4961cdc"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 0.5,
+                "lng": 0.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.0,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.0,
+                "lng": 0.5
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    },
+    {
+      "name": "CA7",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "a4c309eb-5985-47b2-a0d0-572dc5048469",
+        "operator_id": "urn:sb:test:operator-b",
+        "flight_ids": [
+          "b6462b94-2e58-486a-8004-6e8674eeaedc"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 0.5,
+                "lng": 2.0
+              },
+              {
+                "lat": 0.5,
+                "lng": 2.8
+              },
+              {
+                "lat": 1.5,
+                "lng": 2.8
+              },
+              {
+                "lat": 1.5,
+                "lng": 2.0
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    },
+    {
+      "name": "CA8",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "77cc781b-18a0-4fd5-9e18-19955929c4d6",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "6fd3c275-6fdd-4996-9829-e91499e08b31"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 0.5,
+                "lng": 0.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.2,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.2,
+                "lng": 0.5
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "superseded",
+        "superseded_at": "2026-11-02T13:30:00Z",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    },
+    {
+      "name": "CA9",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "b3f79440-4215-41de-bf83-71410e58e2a2",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "65cf3e8d-6186-4038-92b5-142aa4187fc3"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 0.5,
+                "lng": 0.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.2,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.2,
+                "lng": 0.5
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T16:00:00Z",
+          "time_end": "2026-11-02T20:00:00Z"
+        },
+        "issued_at": "2026-11-02T15:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T18:00:00Z"
+      }
+    },
+    {
+      "name": "CA21",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "34659a52-041e-47ae-9232-4a1c06805252",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "1d7a45a2-4064-4d9d-8d06-55324657caba"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 0.5,
+                "lng": -0.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 0.8
+              },
+              {
+                "lat": 1.5,
+                "lng": 0.8
+              },
+              {
+                "lat": 1.5,
+                "lng": -0.5
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    },
+    {
+      "name": "CA20",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "d51c02a2-f5d3-4b19-b289-c267f0963727",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "0f9ca4dd-7809-4a14-b2be-7137e7e49f3c"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": -0.6,
+                "lng": 0.5
+              },
+              {
+                "lat": -0.6,
+                "lng": 1.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 0.5
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    },
+    {
+      "name": "CA10",
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "796152ed-6378-4516-8a76-cf7862076130",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "86bc0d05-696a-4415-8205-4f3d64613151"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 0.5,
+                "lng": 0.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 1.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 1.5,
+                "lng": 0.5
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    }
+  ]
+}

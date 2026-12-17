@@ -1,0 +1,25 @@
+{
+  "iss": "urn:sb:test:authority-a",
+  "list": "data-clients",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "seq": 20,
+  "iat": 1793491200,
+  "next_update": 1794096000,
+  "ca": [
+    "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+  ],
+  "ois_policy": {
+    "compliance": "none",
+    "blocked": []
+  },
+  "entities": [
+    {
+      "id": "urn:sb:test:entity-e",
+      "revocation_list": "https://entity-e.example.test/revocations.jws",
+      "client_list": "https://entity-e.example.test/clients.jws"
+    }
+  ],
+  "clients": []
+}

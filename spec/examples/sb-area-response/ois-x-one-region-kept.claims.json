@@ -1,0 +1,186 @@
+{
+  "iss": "urn:sb:test:ois-x",
+  "aud": "urn:sb:test:client-v",
+  "iat": 1793628001,
+  "jti": "5b500fe5-64a7-4573-8ff7-9a08c840067f",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "request": {
+    "jti": "a92bbdea-a684-468d-bb71-8f5d73f69926",
+    "sha256": "EzI_6l-pteOxo2nrf3kD5SNjdmSHrx5te-iXB2eY320"
+  },
+  "boundary_map": "bm-1",
+  "relied_on": {
+    "authority_statements": [
+      {
+        "issuer": "urn:sb:test:authority-a",
+        "seq": 7
+      }
+    ],
+    "client_lists": [
+      {
+        "issuer": "urn:sb:test:authority-a",
+        "seq": 12
+      }
+    ],
+    "revocation_lists": [
+      {
+        "issuer": "urn:sb:test:authority-a",
+        "seq": 31
+      },
+      {
+        "issuer": "urn:sb:test:entity-e",
+        "seq": 4
+      }
+    ],
+    "crls": [
+      {
+        "issuer": "CN=TEST-ONLY State Bridge Root CA,O=State Bridge TEST,C=XX",
+        "number": 3
+      },
+      {
+        "issuer": "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA",
+        "number": 118
+      }
+    ]
+  },
+  "area_applied": {
+    "items": [
+      {
+        "index": 0,
+        "status": "kept"
+      },
+      {
+        "index": 1,
+        "status": "dropped",
+        "reason": "outside-authorization"
+      }
+    ],
+    "chains": [
+      {
+        "authorizations": [
+          "994d0bfd-40b3-445b-ba09-2547740d9535",
+          "a05254f8-cf5e-44f2-9050-073961ea2c94"
+        ],
+        "regions": [
+          "XAAA",
+          "XAAB"
+        ],
+        "capped": [],
+        "boundary_map": "bm-1"
+      }
+    ]
+  },
+  "accepted": [
+    {
+      "jti": "994d0bfd-40b3-445b-ba09-2547740d9535",
+      "exp": 1793923200
+    },
+    {
+      "jti": "a05254f8-cf5e-44f2-9050-073961ea2c94",
+      "exp": 1795132800
+    }
+  ],
+  "warnings": [
+    {
+      "code": "region-dropped",
+      "reason": "outside-authorization",
+      "index": 1,
+      "region": "XAAC"
+    }
+  ],
+  "operators": [
+    {
+      "id": "urn:sb:test:operator-a",
+      "complete": true
+    },
+    {
+      "id": "urn:sb:test:operator-b",
+      "complete": false,
+      "since": 1793627280
+    }
+  ],
+  "truncated": false,
+  "next_poll_s": 10,
+  "flights": [
+    {
+      "credentials": [
+        "994d0bfd-40b3-445b-ba09-2547740d9535"
+      ],
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "148e5008-b74e-4ae6-b8a8-56e8d1c18cd4",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 1.0,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      }
+    }
+  ],
+  "cooperative_zones": [
+    {
+      "extends_beyond": true,
+      "zone": {
+        "schema_version": "0.4",
+        "zone_id": "fcf69b8c-5fab-41e7-af65-469e7c0e456e",
+        "operator_id": "urn:sb:test:operator-a",
+        "flight_ids": [
+          "148e5008-b74e-4ae6-b8a8-56e8d1c18cd4"
+        ],
+        "simulated": false,
+        "volume": {
+          "outline_polygon": {
+            "vertices": [
+              {
+                "lat": 0.5,
+                "lng": 0.5
+              },
+              {
+                "lat": 0.5,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.2,
+                "lng": 1.5
+              },
+              {
+                "lat": 3.2,
+                "lng": 0.5
+              }
+            ]
+          },
+          "altitude_lower": {
+            "value": 15000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "altitude_upper": {
+            "value": 22000,
+            "reference": "barometric",
+            "units": "M"
+          },
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        },
+        "issued_at": "2026-11-02T11:00:00Z",
+        "approval_status": "declared",
+        "state": "current",
+        "next_recompute_at": "2026-11-02T15:00:00Z"
+      }
+    }
+  ]
+}

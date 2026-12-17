@@ -1,0 +1,27 @@
+{
+  "iss": "urn:sb:test:authority-a",
+  "sub": "urn:sb:test:entity-e",
+  "jti": "d7bb043c-6d9b-4936-ac62-fdbccea7f5c7",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "series": "428232a4-909e-43b2-9c0d-7d7337217448",
+  "purpose": "state-bridge",
+  "iat": 1793318400,
+  "nbf": 1793318400,
+  "exp": 1793923200,
+  "airspace": {
+    "regions": [
+      "XAAA",
+      "XAAB",
+      "XAAC"
+    ]
+  },
+  "scopes": [
+    "positions",
+    "identification"
+  ],
+  "delegable": true,
+  "retention": "https://state-a.example.test/rules/retention",
+  "use": "air traffic services"
+}

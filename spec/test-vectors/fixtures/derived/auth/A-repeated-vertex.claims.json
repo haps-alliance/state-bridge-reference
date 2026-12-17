@@ -1,0 +1,48 @@
+{
+  "iss": "urn:sb:test:authority-a",
+  "sub": "urn:sb:test:client-v",
+  "jti": "994d0bfd-40b3-445b-ba09-2547740d9535",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "series": "624a2267-1f91-4f13-9e3c-7522923a22ff",
+  "purpose": "state-bridge",
+  "iat": 1793318400,
+  "nbf": 1793318400,
+  "exp": 1793923200,
+  "airspace": {
+    "polygons": [
+      {
+        "vertices": [
+          {
+            "lat": 0.0,
+            "lng": 0.0
+          },
+          {
+            "lat": 0.0,
+            "lng": 2.0
+          },
+          {
+            "lat": 0.0,
+            "lng": 2.0
+          },
+          {
+            "lat": 2.0,
+            "lng": 2.0
+          },
+          {
+            "lat": 2.0,
+            "lng": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "scopes": [
+    "positions",
+    "identification"
+  ],
+  "delegable": true,
+  "retention": "https://state-a.example.test/rules/retention",
+  "use": "air traffic services"
+}

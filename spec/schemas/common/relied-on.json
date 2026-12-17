@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lists relied on",
+  "description": "The lists the signer's decision rested on, so what it knew at the time is provable (design 6.65; decisions 0028, 0042, 0043): each authority statement relied on; each data-client list and entity client list that names the participant concerned or was read to check a chain, and each revocation list checked, by issuer and sequence number; each CRL, by its issuer's name and CRL number.",
+  "type": "object",
+  "required": [
+    "authority_statements",
+    "client_lists",
+    "revocation_lists",
+    "crls"
+  ],
+  "properties": {
+    "authority_statements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/list_ref"
+      }
+    },
+    "client_lists": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/list_ref"
+      }
+    },
+    "revocation_lists": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/list_ref"
+      }
+    },
+    "crls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "issuer",
+          "number"
+        ],
+        "properties": {
+          "issuer": {
+            "$ref": "ca-name.json"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "list_ref": {
+      "type": "object",
+      "required": [
+        "issuer",
+        "seq"
+      ],
+      "properties": {
+        "issuer": {
+          "$ref": "participant-id.json"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

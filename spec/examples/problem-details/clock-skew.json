@@ -1,0 +1,6 @@
+{
+  "type": "urn:sb:problem:clock-skew",
+  "status": 401,
+  "title": "Issued-at too far from the receiver’s clock",
+  "time": 1793628000
+}

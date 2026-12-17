@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unsigned error",
+  "description": "The body of an unsigned error, application/problem+json (RFC 9457): a refusal before the sender is known, or a 429 or a 503 at any gate. It carries its code as type, its HTTP status and a title, plus the receiver's versions for unsupported-version and its time for clock-skew, and nothing more (section 9; design 9.3, 9.4). Its code is checked by its form; the seven codes of V0 that are sent unsigned are those of section 9 (decision 0064).",
+  "allOf": [{"$ref": "problem-details.json"}],
+  "properties": {
+    "type": {"$ref": "code.json#/$defs/problem_type"},
+    "status": {},
+    "title": {},
+    "versions": {},
+    "time": {}
+  },
+  "additionalProperties": false
+}

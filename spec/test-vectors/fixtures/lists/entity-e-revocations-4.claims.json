@@ -1,0 +1,12 @@
+{
+  "iss": "urn:sb:test:entity-e",
+  "list": "revocations",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "seq": 4,
+  "iat": 1793404800,
+  "exp": 1794009600,
+  "jtis": [],
+  "series": []
+}

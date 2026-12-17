@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CooperativeZone",
+  "description": "An operator’s statement of where a flight, or a group of flights, will stay in the near term (section 16, decision 0068). Areas are immutable: a change creates a new area, and the old one is superseded (decision 0047). A receiver ignores a field it does not know (SB-1303).",
+  "type": "object",
+  "required": ["schema_version", "zone_id", "operator_id", "flight_ids", "simulated", "volume", "issued_at", "approval_status", "state", "next_recompute_at"],
+  "properties": {
+    "schema_version": {"$ref": "common.json#/$defs/schema_version"},
+    "zone_id": {"$ref": "../common/uuid.json"},
+    "operator_id": {"$ref": "../common/participant-id.json"},
+    "flight_ids": {"type": "array", "minItems": 1, "maxItems": 500, "uniqueItems": true, "items": {"$ref": "../common/uuid.json"}, "description": "The flights the area covers, at most 500 (P-49)."},
+    "simulated": {"type": "boolean", "description": "True when the flights the area covers are simulated; an area never mixes simulated flights with others (SB-1632)."},
+    "volume": {
+      "description": "The volume of the Geometry payload, narrowed: the floor and the ceiling are barometric altitudes (decision 0061), and the outline has at most 100 vertices (P-50).",
+      "allOf": [
+        {"$ref": "geometry.json#/$defs/volume"},
+        {"properties": {
+          "outline_polygon": {"properties": {"vertices": {"maxItems": 100}}},
+          "altitude_lower": {"properties": {"reference": {"const": "barometric"}}},
+          "altitude_upper": {"properties": {"reference": {"const": "barometric"}}}
+        }}
+      ]
+    },
+    "issued_at": {"$ref": "common.json#/$defs/time", "description": "When the operator issued the area (SB-1640)."},
+    "approval_status": {"type": "string", "minLength": 1, "maxLength": 64, "description": "declared in V0: the area is its operator’s statement, never an approval (SB-1643, SB-1500). The schema does not close the list, so that a later version can add values."},
+    "state": {"enum": ["current", "superseded"], "description": "Current, or superseded by its operator; an area query returns both until the area’s end time (decision 0047)."},
+    "superseded_at": {"$ref": "common.json#/$defs/time", "description": "When the operator superseded the area; present exactly when the state is superseded (decision 0047)."},
+    "next_recompute_at": {"$ref": "common.json#/$defs/time", "description": "When the operator’s next computation that may change the area will run (SB-1641). A client shows an area still current after this time as unverified (SB-1642)."}
+  },
+  "if": {"properties": {"state": {"const": "superseded"}}, "required": ["state"]},
+  "then": {"required": ["superseded_at"]},
+  "else": {"not": {"required": ["superseded_at"]}}
+}

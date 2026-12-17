@@ -1,0 +1,49 @@
+{
+  "iss": "urn:sb:test:authority-a",
+  "list": "authority-statement",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "seq": 8,
+  "iat": 1793581200,
+  "next_update": 1794182400,
+  "ca": [
+    "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+  ],
+  "purpose": "civil",
+  "regions": [
+    {
+      "region": "XAAA",
+      "basis": "ats"
+    },
+    {
+      "region": "XAAB",
+      "basis": "ats"
+    },
+    {
+      "region": "XAAC",
+      "basis": "ats"
+    }
+  ],
+  "client_list": "https://state-a.example.test/clients.jws",
+  "revocation_list": "https://state-a.example.test/revocations.jws",
+  "boundary_maps": [
+    {
+      "version": "bm-1",
+      "url": "https://maps.example.test/boundary-maps/bm-1.json",
+      "sha256": "XRHaQ77yTgdW3TfbUxYldBItFqZcSeP4soB-GuK9M-I"
+    },
+    {
+      "version": "bm-0",
+      "url": "https://maps.example.test/boundary-maps/bm-0.json",
+      "sha256": "v-KwMV-ZZbvyx7_dKiiijLpP_8N0tNT0SRofOYzv2B4"
+    }
+  ],
+  "policy_levels": [
+    {
+      "ca": "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA",
+      "policy": "1.3.6.1.4.1.32473.1.1",
+      "level": "MediumDevice"
+    }
+  ]
+}

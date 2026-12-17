@@ -1,0 +1,6555 @@
+{
+  "about": "TEST-ONLY. The check-in suite’s cases: how each vector’s input is built, and the outcome the requirements of sections 4 and 5 expect. Hand-written from the requirements, never from the verifier’s output. Each case’s basis names the requirement behind each expected value. make regen builds TV-CI-nnn.json from each case; make vectors runs the verifier on every vector and compares.",
+  "suite": "ci",
+  "prefix": "TV-CI",
+  "contexts": {
+    "base": {
+      "client": "urn:sb:test:client-v",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "manifest": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ],
+      "tester_lists": {
+        "urn:sb:test:tester-t": "$path:derived:ci-tl-empty"
+      },
+      "replay": [],
+      "last_check_in": {},
+      "check_ins_held": [],
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7"
+    },
+    "receipt": {
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "remote_address": "198.51.100.7"
+    },
+    "plan": {
+      "ois": "urn:sb:test:ois-x",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12",
+        "authority-b-clients-3"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "fleet": "ci-fleet-one",
+      "checked_in": [],
+      "compliance": [
+        "$path:compliance:CC1"
+      ]
+    }
+  },
+  "requests": {
+    "ci-ois-x": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "lease_until": "$T+86400",
+        "endpoints": [
+          "https://ois-x.example.test",
+          "https://ois-x-backup.example.test"
+        ],
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ],
+        "credentials": [
+          "$jws:CC1"
+        ],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a"
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "freshness_s": 120
+          }
+        ],
+        "contacts": {
+          "operations": "mailto:operations@ois-x.example.test",
+          "security": "mailto:security@ois-x.example.test"
+        }
+      }
+    },
+    "ci-ois-x-out": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "check_out": true
+      }
+    }
+  },
+  "responses": {
+    "ci-receipt": {
+      "signer": "client-v",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T+1",
+        "jti": "$uuid:ci-receipt",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "request": {
+          "jti": "$request_jti",
+          "sha256": "$sha256:request"
+        },
+        "lease_until": "$T+86400",
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a"
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "freshness_s": 120
+          }
+        ],
+        "versions": [
+          {
+            "core": "0.0",
+            "status": "preferred"
+          }
+        ]
+      }
+    }
+  },
+  "derived": {
+    "ci-a-required": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 21,
+        "ois_policy": {
+          "compliance": "required",
+          "blocked": []
+        }
+      }
+    },
+    "ci-a-warn": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 22,
+        "ois_policy": {
+          "compliance": "warn",
+          "blocked": []
+        }
+      }
+    },
+    "ci-a-none-blocked": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 23,
+        "ois_policy": {
+          "compliance": "none",
+          "blocked": [
+            "urn:sb:test:ois-x"
+          ]
+        }
+      }
+    },
+    "ci-a-warn-blocked": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 24,
+        "ois_policy": {
+          "compliance": "warn",
+          "blocked": [
+            "urn:sb:test:ois-x"
+          ]
+        }
+      }
+    },
+    "ci-a-no-policy": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 25
+      },
+      "delete": [
+        "ois_policy"
+      ]
+    },
+    "ci-a-lvl-hw": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 26,
+        "min_level": "MediumDeviceHardware"
+      }
+    },
+    "ci-a-warn-hw": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 27,
+        "min_level": "MediumDeviceHardware",
+        "ois_policy": {
+          "compliance": "warn",
+          "blocked": []
+        }
+      }
+    },
+    "ci-a-required-blocked": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 28,
+        "ois_policy": {
+          "compliance": "required",
+          "blocked": [
+            "urn:sb:test:ois-x"
+          ]
+        }
+      }
+    },
+    "ci-b-blocked": {
+      "from": "authority-b-clients-5",
+      "set": {
+        "seq": 41,
+        "ois_policy": {
+          "compliance": "none",
+          "blocked": [
+            "urn:sb:test:ois-x"
+          ]
+        }
+      }
+    },
+    "ci-b-required": {
+      "from": "authority-b-clients-5",
+      "set": {
+        "seq": 42,
+        "ois_policy": {
+          "compliance": "required",
+          "blocked": []
+        }
+      }
+    },
+    "ci-b-lvl-hw": {
+      "from": "authority-b-clients-5",
+      "set": {
+        "seq": 43,
+        "min_level": "MediumDeviceHardware"
+      }
+    },
+    "ci-b-ent-blocked": {
+      "from": "authority-b-clients-6",
+      "set": {
+        "seq": 51,
+        "ois_policy": {
+          "compliance": "none",
+          "blocked": [
+            "urn:sb:test:ois-x"
+          ]
+        }
+      }
+    },
+    "ci-b-ent-warn": {
+      "from": "authority-b-clients-6",
+      "set": {
+        "seq": 52,
+        "ois_policy": {
+          "compliance": "warn",
+          "blocked": []
+        }
+      }
+    },
+    "ci-b-ent-lvl-hw": {
+      "from": "authority-b-clients-6",
+      "set": {
+        "seq": 53,
+        "min_level": "MediumDeviceHardware"
+      }
+    },
+    "ci-b-ent-required": {
+      "from": "authority-b-clients-6",
+      "set": {
+        "seq": 54,
+        "ois_policy": {
+          "compliance": "required",
+          "blocked": []
+        }
+      }
+    },
+    "ci-b-statement-testers": {
+      "from": "state-b-statement-3",
+      "set": {
+        "seq": 5,
+        "testers": [
+          {
+            "id": "urn:sb:test:tester-t",
+            "ca": [
+              "$subject:trial-ca"
+            ],
+            "revocation_list": "https://tester-t.example.test/revocations.jws"
+          }
+        ]
+      }
+    },
+    "ci-a-split": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 60,
+        "clients.0.regions": [
+          "XAAA",
+          "XAAB"
+        ],
+        "clients.1.regions": [
+          "XAAC"
+        ]
+      }
+    },
+    "ci-a-w-only": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 61
+      },
+      "delete": [
+        "clients.0"
+      ]
+    },
+    "ci-b-claims-xaaa": {
+      "from": "authority-b-clients-5",
+      "set": {
+        "seq": 62,
+        "clients.0.regions": [
+          "XAAA"
+        ]
+      }
+    },
+    "ci-b-other-address": {
+      "from": "authority-b-clients-5",
+      "set": {
+        "seq": 63,
+        "clients.0.check_in": "https://client-v-b.example.test/statebridge/v0/check-ins"
+      }
+    },
+    "ci-a-newer-core": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 64,
+        "clients.0.versions": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T+86400"
+          }
+        ]
+      }
+    },
+    "ci-cc-tester-u": {
+      "from": "CC1",
+      "set": {
+        "iss": "urn:sb:test:tester-u"
+      },
+      "signer": "tester-u"
+    },
+    "ci-cc-under-a": {
+      "from": "CC1",
+      "signer": "tester-t-under-a"
+    },
+    "ci-cc-typ": {
+      "from": "CC1",
+      "typ": "sb-authorization+jwt"
+    },
+    "ci-cc-extra": {
+      "from": "CC1",
+      "set": {
+        "extra": true
+      }
+    },
+    "ci-cc-bad-sig": {
+      "from": "CC1",
+      "tamper": "flip-signature"
+    },
+    "ci-cc-wrong-sub": {
+      "from": "CC1",
+      "set": {
+        "sub": "urn:sb:test:ois-y"
+      }
+    },
+    "ci-cc-other-ca": {
+      "from": "CC1",
+      "set": {
+        "ca": [
+          "$subject:state-b-ca"
+        ]
+      }
+    },
+    "ci-cc-exp-31": {
+      "from": "CC1",
+      "set": {
+        "exp": "$T-31"
+      }
+    },
+    "ci-cc-exp-30": {
+      "from": "CC1",
+      "set": {
+        "exp": "$T-30"
+      }
+    },
+    "ci-cc-nbf-31": {
+      "from": "CC1",
+      "set": {
+        "nbf": "$T+31"
+      }
+    },
+    "ci-cc-nbf-30": {
+      "from": "CC1",
+      "set": {
+        "nbf": "$T+30"
+      }
+    },
+    "ci-cc-versions": {
+      "from": "CC1",
+      "set": {
+        "versions": [
+          {
+            "core": "0.1"
+          }
+        ]
+      }
+    },
+    "ci-tl-empty": {
+      "signer": "tester-t",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 1,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "ci-tl-revoked": {
+      "signer": "tester-t",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 2,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [
+          "$jti:CC1"
+        ],
+        "series": []
+      }
+    },
+    "ci-tl-expired": {
+      "signer": "tester-t",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 3,
+        "iat": "$T-90000",
+        "exp": "$T-3600",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "ci-a-v-under-b": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 65,
+        "clients.0.ca": [
+          "$subject:state-b-ca"
+        ]
+      }
+    },
+    "ci-b-statement-tester-u": {
+      "from": "state-b-statement-3",
+      "set": {
+        "seq": 6,
+        "testers": [
+          {
+            "id": "urn:sb:test:tester-u",
+            "ca": [
+              "$subject:trial-ca"
+            ],
+            "revocation_list": "https://tester-u.example.test/revocations.jws"
+          }
+        ]
+      }
+    },
+    "ci-tl-empty-u": {
+      "signer": "tester-u",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-u",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 1,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "ci-a-versions": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "clients.0.versions": [
+          {
+            "core": "0.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.1",
+            "status": "preferred"
+          }
+        ]
+      }
+    }
+  },
+  "fleets": {
+    "ci-fleet-one": {
+      "operators": [
+        {
+          "id": "urn:sb:test:operator-a",
+          "complete": true
+        }
+      ],
+      "flights": [
+        {
+          "name": "P1",
+          "operator": "urn:sb:test:operator-a",
+          "lat": 0.5,
+          "lng": 0.5,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        }
+      ],
+      "cooperative_zones": []
+    },
+    "ci-fleet-none": {
+      "operators": [
+        {
+          "id": "urn:sb:test:operator-a",
+          "complete": true
+        }
+      ],
+      "flights": [
+        {
+          "name": "P1",
+          "operator": "urn:sb:test:operator-a",
+          "lat": 10.0,
+          "lng": 10.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        }
+      ],
+      "cooperative_zones": []
+    },
+    "ci-fleet-ops": {
+      "operators": [
+        {
+          "id": "urn:sb:test:operator-a",
+          "complete": true
+        },
+        {
+          "id": "urn:sb:test:operator-b",
+          "complete": true
+        },
+        {
+          "id": "urn:sb:test:operator-c",
+          "complete": true
+        }
+      ],
+      "flights": [
+        {
+          "name": "P1",
+          "operator": "urn:sb:test:operator-a",
+          "lat": 0.5,
+          "lng": 0.5,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        },
+        {
+          "name": "P2",
+          "operator": "urn:sb:test:operator-b",
+          "lat": 10.0,
+          "lng": 10.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        },
+        {
+          "name": "P3",
+          "operator": "urn:sb:test:operator-d",
+          "lat": 0.6,
+          "lng": 0.6,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        }
+      ],
+      "cooperative_zones": []
+    },
+    "ci-fleet-two-regions": {
+      "operators": [
+        {
+          "id": "urn:sb:test:operator-a",
+          "complete": true
+        },
+        {
+          "id": "urn:sb:test:operator-b",
+          "complete": true
+        }
+      ],
+      "flights": [
+        {
+          "name": "P1",
+          "operator": "urn:sb:test:operator-a",
+          "lat": 1.0,
+          "lng": 1.5,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        },
+        {
+          "name": "P2",
+          "operator": "urn:sb:test:operator-b",
+          "lat": 1.0,
+          "lng": -1.5,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        }
+      ],
+      "cooperative_zones": []
+    },
+    "ci-fleet-area": {
+      "operators": [
+        {
+          "id": "urn:sb:test:operator-a",
+          "complete": true
+        }
+      ],
+      "flights": [
+        {
+          "name": "P1",
+          "operator": "urn:sb:test:operator-a",
+          "lat": 10.0,
+          "lng": 10.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        }
+      ],
+      "cooperative_zones": [
+        {
+          "name": "A1",
+          "operator": "urn:sb:test:operator-a",
+          "flights": [
+            "P1"
+          ],
+          "polygon": [
+            [
+              3.3,
+              0.5
+            ],
+            [
+              3.3,
+              1.5
+            ],
+            [
+              3.8,
+              1.5
+            ],
+            [
+              3.8,
+              0.5
+            ]
+          ],
+          "altitude_lower": 15000,
+          "altitude_upper": 22000,
+          "reference": "barometric",
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z"
+        }
+      ]
+    },
+    "ci-fleet-superseded": {
+      "operators": [
+        {
+          "id": "urn:sb:test:operator-a",
+          "complete": true
+        }
+      ],
+      "flights": [
+        {
+          "name": "P1",
+          "operator": "urn:sb:test:operator-a",
+          "lat": 10.0,
+          "lng": 10.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        }
+      ],
+      "cooperative_zones": [
+        {
+          "name": "A1",
+          "operator": "urn:sb:test:operator-a",
+          "flights": [
+            "P1"
+          ],
+          "polygon": [
+            [
+              3.3,
+              0.5
+            ],
+            [
+              3.3,
+              1.5
+            ],
+            [
+              3.8,
+              1.5
+            ],
+            [
+              3.8,
+              0.5
+            ]
+          ],
+          "altitude_lower": 15000,
+          "altitude_upper": 22000,
+          "reference": "barometric",
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T18:00:00Z",
+          "state": "superseded",
+          "superseded_at": "2026-11-02T13:30:00Z"
+        }
+      ]
+    },
+    "ci-fleet-superseded-ended": {
+      "operators": [
+        {
+          "id": "urn:sb:test:operator-a",
+          "complete": true
+        }
+      ],
+      "flights": [
+        {
+          "name": "P1",
+          "operator": "urn:sb:test:operator-a",
+          "lat": 10.0,
+          "lng": 10.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        }
+      ],
+      "cooperative_zones": [
+        {
+          "name": "A1",
+          "operator": "urn:sb:test:operator-a",
+          "flights": [
+            "P1"
+          ],
+          "polygon": [
+            [
+              3.3,
+              0.5
+            ],
+            [
+              3.3,
+              1.5
+            ],
+            [
+              3.8,
+              1.5
+            ],
+            [
+              3.8,
+              0.5
+            ]
+          ],
+          "altitude_lower": 15000,
+          "altitude_upper": 22000,
+          "reference": "barometric",
+          "time_start": "2026-11-02T12:00:00Z",
+          "time_end": "2026-11-02T13:00:00Z",
+          "state": "superseded",
+          "superseded_at": "2026-11-02T12:30:00Z"
+        }
+      ]
+    },
+    "ci-fleet-near": {
+      "operators": [
+        {
+          "id": "urn:sb:test:operator-a",
+          "complete": true
+        },
+        {
+          "id": "urn:sb:test:operator-b",
+          "complete": true
+        }
+      ],
+      "flights": [
+        {
+          "name": "P1",
+          "operator": "urn:sb:test:operator-a",
+          "lat": 0.5,
+          "lng": 0.5,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        },
+        {
+          "name": "P2",
+          "operator": "urn:sb:test:operator-b",
+          "lat": -0.5,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        }
+      ],
+      "cooperative_zones": []
+    },
+    "ci-fleet-outside": {
+      "operators": [
+        {
+          "id": "urn:sb:test:operator-a",
+          "complete": true
+        }
+      ],
+      "flights": [
+        {
+          "name": "P1",
+          "operator": "urn:sb:test:operator-a",
+          "lat": -0.5,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "measured": 1793627980,
+          "freshness_s": 60,
+          "extrapolated": false
+        }
+      ],
+      "cooperative_zones": []
+    }
+  },
+  "cases": [
+    {
+      "id": "TV-CI-001",
+      "title": "A check-in that passes every check is accepted, with a receipt for its lease, operators and the client’s manifest",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0565",
+        "SB-0405"
+      ],
+      "basis": "SB-0565: 200 with a receipt carrying the lease end, the operators recorded and the manifest; SB-0405: the one list naming the client allows (its policy is none).",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-002",
+      "title": "A check-in over 256 kB is refused at step 1, before parsing, unsigned",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0551",
+        "SB-0562",
+        "SB-0550"
+      ],
+      "basis": "SB-0551: 413 request-too-large before parsing; SB-0562: unsigned before the signature validates; SB-0550: step 1 of the figure.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "label": {
+            "$repeat_string": {
+              "text": "x",
+              "count": 260000
+            }
+          }
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 413,
+        "code": "request-too-large",
+        "signed": false,
+        "class": "fix",
+        "step": 1
+      }
+    },
+    {
+      "id": "TV-CI-003",
+      "title": "A check-in from an address over the per-address rate is refused at step 1 with 429 and a Retry-After, unsigned",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0552",
+        "SB-0562"
+      ],
+      "basis": "SB-0552: 429 rate-limited with Retry-After before parsing; SB-0562: a 429 is never signed; section 9: class Wait.",
+      "context": "base",
+      "context_set": {
+        "address_over_limit": true
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 429,
+        "code": "rate-limited",
+        "signed": false,
+        "class": "wait",
+        "step": 1,
+        "retry_after": true
+      }
+    },
+    {
+      "id": "TV-CI-004",
+      "title": "A check-in that is not a compact JWS is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0553",
+        "SB-0562"
+      ],
+      "basis": "SB-0553: 400 malformed for a body that is not a compact JWS; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "raw": "this-is-not-a-compact-jws"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-005",
+      "title": "A check-in of a typ other than sb-check-in+jwt is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0553",
+        "SB-0562"
+      ],
+      "basis": "SB-0553: a wrong typ is 400 malformed; SB-0562: unsigned before the signature validates.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "typ": "sb-area-query+jwt"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-006",
+      "title": "A check-in whose alg is not ES256 or ES384 is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0553",
+        "SB-0562"
+      ],
+      "basis": "SB-0553: an algorithm outside the allowed ones is 400 malformed; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "header": {
+          "alg": "RS256"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-007",
+      "title": "A check-in without its contacts is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0553",
+        "SB-0562"
+      ],
+      "basis": "SB-0553: claims not valid against the check-in schema, which requires contacts for a check-in, are 400 malformed; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "contacts"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-008",
+      "title": "A check-in in a core version the client does not know is refused at step 2 with the versions it supports, unsigned",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0554",
+        "SB-0562"
+      ],
+      "basis": "SB-0554: 400 unsupported-version, unsigned, listing the versions the client supports; section 9’s table and TV-AQ-005 list each manifest entry’s core without status; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "sb_ver": {
+            "core": "1.0"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": false,
+        "class": "fix",
+        "step": 2,
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-009",
+      "title": "A check-in addressed to another participant is refused at step 2 as unauthenticated",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0555",
+        "SB-0562"
+      ],
+      "basis": "SB-0555: a wrong aud is 401 unauthenticated; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "aud": "urn:sb:test:client-w"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-010",
+      "title": "A check-in issued 31 s before the client’s time is refused at step 2 with clock-skew and the client’s time",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0150",
+        "SB-0562"
+      ],
+      "basis": "SB-0150: an iat more than 30 s from the receiver’s clock is refused; section 9: 401 clock-skew with the receiver’s time, class Fix; SB-0556 is met (lease_until is iat + 86,400), so only the time is wrong.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "iat": "$T-31",
+          "lease_until": "$T+86369"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "clock-skew",
+        "signed": false,
+        "class": "fix",
+        "step": 2,
+        "time": "$T"
+      }
+    },
+    {
+      "id": "TV-CI-011",
+      "title": "A check-in issued 31 s after the client’s time is refused at step 2 with clock-skew",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0150",
+        "SB-0562"
+      ],
+      "basis": "SB-0150: more than 30 s from the receiver’s clock in either direction; section 9: 401 clock-skew with the receiver’s time.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "iat": "$T+31",
+          "lease_until": "$T+86431"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "clock-skew",
+        "signed": false,
+        "class": "fix",
+        "step": 2,
+        "time": "$T"
+      }
+    },
+    {
+      "id": "TV-CI-012",
+      "title": "A check-in issued 30 s before the client’s time is accepted",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0150"
+      ],
+      "basis": "SB-0150: refused only when more than 30 s (P-01) from the clock, so 30 s is inside; the lease end is iat + 86,400 = $T+86370.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "iat": "$T-30",
+          "lease_until": "$T+86370"
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86370",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-013",
+      "title": "A check-in whose ID the client recorded 65 s ago is refused at step 2 as unauthenticated",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0151",
+        "SB-0562"
+      ],
+      "basis": "SB-0151: a jti held for 65 s (P-05) is refused; a record made 65 s ago is still held; section 9: a replay is 401 unauthenticated; SB-0562: unsigned.",
+      "context": "base",
+      "context_set": {
+        "replay": [
+          {
+            "jti": "$request_jti",
+            "at": "$T-65"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-014",
+      "title": "A check-in whose ID was recorded 66 s ago is accepted: the record is gone",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0151"
+      ],
+      "basis": "SB-0151: the jti is kept for 65 s only, so a record 66 s old no longer refuses.",
+      "context": "base",
+      "context_set": {
+        "replay": [
+          {
+            "jti": "$request_jti",
+            "at": "$T-66"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-015",
+      "title": "A check-in whose lease ends 1 s short of 24 h is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0556",
+        "SB-0562"
+      ],
+      "basis": "SB-0556: lease_until must be exactly iat + 86,400 (P-18), else 400 malformed; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "lease_until": "$T+86399"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-016",
+      "title": "A check-in whose lease ends 1 s over 24 h is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0556",
+        "SB-0562"
+      ],
+      "basis": "SB-0556: exactly iat + 86,400, so one second more is also 400 malformed; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "lease_until": "$T+86401"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-017",
+      "title": "A check-in without any endpoint is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0553",
+        "SB-0546",
+        "SB-0562"
+      ],
+      "basis": "SB-0546: a check-in names 1 to 4 endpoints; an empty list names none, and the check-in schema’s minItems of 1 carries that minimum, so SB-0553 (the check-in is valid against its schema) refuses it as 400 malformed; SB-0562: unsigned before the signature validates.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "endpoints": []
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-018",
+      "title": "A check-in with five endpoints is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0557",
+        "SB-0546",
+        "SB-0562"
+      ],
+      "basis": "SB-0546: at most 4 (P-20) endpoints; SB-0557: 400 malformed; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "endpoints": [
+            "https://ois-x.example.test",
+            "https://ois-x-backup.example.test",
+            "https://ois-x-new.example.test",
+            "https://ois-x-4.example.test",
+            "https://ois-x-5.example.test"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-019",
+      "title": "A check-in naming an http endpoint is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0557",
+        "SB-0546",
+        "SB-0562"
+      ],
+      "basis": "SB-0546: each endpoint is an https address; SB-0557: 400 malformed; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "endpoints": [
+            "https://ois-x.example.test",
+            "http://ois-x-backup.example.test"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-020",
+      "title": "A check-in whose x5t#S256 is not the thumbprint of its first certificate is refused at step 3 as unauthenticated",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0137",
+        "SB-0558",
+        "SB-0562"
+      ],
+      "basis": "SB-0137: a thumbprint that is not that of x5c[0] fails the certificate check; SB-0558: 401 unauthenticated at step 3; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "header": {
+          "x5t#S256": "$x5t:ois-y"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 3
+      }
+    },
+    {
+      "id": "TV-CI-021",
+      "title": "A check-in signed with a certificate that names another participant than iss is refused at step 3",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0558",
+        "SB-0562"
+      ],
+      "basis": "SB-0558: the certificate check names iss as the one participant ID; Client V’s certificate names urn:sb:test:client-v, not OIS X; 401 unauthenticated, unsigned (SB-0562).",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "signer": "client-v"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 3
+      }
+    },
+    {
+      "id": "TV-CI-022",
+      "title": "When the only list naming the client sets a level OIS X’s certificate does not reach, the check-in is refused at step 3",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0558",
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0558: the certificate must pass at the minimum level of at least one list naming the client; the only list sets MediumDeviceHardware, which OIS X’s MediumDevice certificate does not reach; 401 unauthenticated, unsigned, class Stop (SB-0562); step 6 is never reached, so SB-0407 is not covered.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-lvl-hw"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 3
+      }
+    },
+    {
+      "id": "TV-CI-023",
+      "title": "A check-in whose signature does not verify is refused at step 4 as unauthenticated",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0559",
+        "SB-0562"
+      ],
+      "basis": "SB-0559: a signature that does not verify with the key of x5c[0] is 401 unauthenticated at step 4; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "tamper": "flip-signature"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 4
+      }
+    },
+    {
+      "id": "TV-CI-024",
+      "title": "A second check-in 59 s after the last one from the same OIS is refused at step 5, unsigned, with Retry-After",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0560",
+        "SB-0562"
+      ],
+      "basis": "SB-0560: less than a minute (P-21) after the last check-in that passed its signature check is 429 rate-limited with Retry-After; SB-0562: a 429 is never signed; class Wait.",
+      "context": "base",
+      "context_set": {
+        "last_check_in": {
+          "urn:sb:test:ois-x": "$T-59"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 429,
+        "code": "rate-limited",
+        "signed": false,
+        "class": "wait",
+        "step": 5,
+        "retry_after": true,
+        "retry_after_s": 1,
+        "jti_recorded": false
+      }
+    },
+    {
+      "id": "TV-CI-025",
+      "title": "A check-in 60 s after the last one from the same OIS is accepted",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0560"
+      ],
+      "basis": "SB-0560: refused only when less than a minute after the last, so exactly 60 s is accepted.",
+      "context": "base",
+      "context_set": {
+        "last_check_in": {
+          "urn:sb:test:ois-x": "$T-60"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-026",
+      "title": "A check-in that fails step 2 and step 4 is refused at step 2",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0550: the order of the figure, stopping at the first failure: the wrong aud (step 2) comes before the bad signature (step 4); SB-0555: 401 unauthenticated, unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "aud": "urn:sb:test:client-w"
+        },
+        "tamper": "flip-signature"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-027",
+      "title": "A check-in that fails step 4 and step 6 is refused at step 4, unsigned",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0550",
+        "SB-0562",
+        "SB-0559"
+      ],
+      "basis": "SB-0550: the bad signature (step 4) comes before the block of step 6; SB-0562: unsigned until the signature validates, so no ois-blocked is signed.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-none-blocked"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "tamper": "flip-signature"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 4
+      }
+    },
+    {
+      "id": "TV-CI-028",
+      "title": "A check-in that fails step 4 and step 5 is refused at step 4",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0560: the one-a-minute limit counts the last check-in that passed its signature check; SB-0550: the signature (step 4) comes before the limit (step 5); SB-0559: 401 unauthenticated, unsigned.",
+      "context": "base",
+      "context_set": {
+        "last_check_in": {
+          "urn:sb:test:ois-x": "$T-10"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "tamper": "flip-signature"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 4
+      }
+    },
+    {
+      "id": "TV-CI-029",
+      "title": "A check-in that fails step 6 and step 7 is refused at step 6",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0550",
+        "SB-0431",
+        "SB-0432"
+      ],
+      "basis": "SB-0550, SB-0431: the OIS policy (step 6) comes before the version both accept (step 7); every list blocks, so SB-0432 gives 403 ois-blocked, signed (SB-0562), class Stop; relied_on is left out of expected (what the refusal names there is W2-ERR’s, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-none-blocked"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "versions": [
+            {
+              "core": "1.0"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-blocked",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-030",
+      "title": "A list that requires a compliance certificate refuses a check-in that carries none",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0401",
+        "SB-0405",
+        "SB-0432"
+      ],
+      "basis": "SB-0401: under required the check-in counts only with a valid compliance certificate; SB-0405: no list allows it; SB-0432: not every list blocks, so 403 ois-not-authorized, signed, class Stop; relied_on is left out of expected (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-031",
+      "title": "A list that requires a compliance certificate allows a check-in that carries a valid one",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0401"
+      ],
+      "basis": "SB-0401: required is met by a certificate valid as SB-0420 to SB-0425 set out: CC1 is by Tester T, which the statement names, for OIS X, in date, not revoked, and for core 0.0; the list is the only one, so allowed_by names it.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 21
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-032",
+      "title": "A list that flags compliance allows a check-in without a certificate and marks its authority",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0402"
+      ],
+      "basis": "SB-0402: under warn the check-in is allowed with or without a certificate, and the OIS’s data is marked when it holds none valid; unauthorized names State A’s authority.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-warn"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 22
+          }
+        ],
+        "unauthorized": [
+          "urn:sb:test:authority-a"
+        ],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-033",
+      "title": "A list that flags compliance marks nothing when the check-in carries a valid certificate",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0402"
+      ],
+      "basis": "SB-0402: only a check-in with no valid certificate is marked, so unauthorized is empty.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-warn"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 22
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-034",
+      "title": "A list that sets compliance to none checks no certificate",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0403"
+      ],
+      "basis": "SB-0403: under none no certificate is checked and the check-in is allowed, though it carries none.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-035",
+      "title": "A list with no OIS policy checks no certificate and blocks nobody",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0403"
+      ],
+      "basis": "SB-0403: with no ois_policy no certificate is checked and the check-in is allowed.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-no-policy"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 25
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-036",
+      "title": "A list that blocks the OIS refuses it though it carries a valid certificate",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0404",
+        "SB-0432"
+      ],
+      "basis": "SB-0404: a blocked OIS is allowed in no case, whatever it carries; SB-0432: every list blocks, so 403 ois-blocked, signed, class Stop; relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-none-blocked"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-blocked",
+        "signed": true,
+        "class": "stop",
+        "step": 6,
+        "jti_recorded": true
+      }
+    },
+    {
+      "id": "TV-CI-037",
+      "title": "A list that flags compliance still refuses a blocked OIS that carries a valid certificate",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0404",
+        "SB-0432"
+      ],
+      "basis": "SB-0404: the block holds whatever the compliance mode; the section 4 table gives warn: not allowed, blocked; SB-0432: 403 ois-blocked, signed.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-warn-blocked"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-blocked",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-038",
+      "title": "A list that requires a certificate and blocks the OIS refuses it as blocked, not as unauthorized",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0431",
+        "SB-0404",
+        "SB-0432"
+      ],
+      "basis": "SB-0431: for each list the blocked list is checked first, then the certificate; the section 4 table gives required with a blocked OIS: not allowed, blocked; SB-0432: every list blocks, so ois-blocked.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required-blocked"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-blocked",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-039",
+      "title": "Two lists, one that allows and one that blocks: the check-in is accepted and allowed by the first",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0405",
+        "SB-0404"
+      ],
+      "basis": "SB-0405: accepted when at least one list naming the client allows it; SB-0404: State B’s block does not allow it by State B’s list; allowed_by names State A’s list only (SB-0402 marks nothing, as State A sets none).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "ci-b-blocked"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-040",
+      "title": "Two lists that both block the OIS: refused as blocked",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0432",
+        "SB-0404"
+      ],
+      "basis": "SB-0432: 403 ois-blocked when every list naming the client blocks the OIS; signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-none-blocked",
+          "ci-b-blocked"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-blocked",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-041",
+      "title": "Two lists, one that blocks and one that requires a certificate the check-in lacks: refused as not authorized",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0432",
+        "SB-0405"
+      ],
+      "basis": "SB-0432: not every list blocks the OIS, so 403 ois-not-authorized; State B blocks and State A requires a certificate and the check-in carries none; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-b-blocked",
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-042",
+      "title": "Two lists, one that requires a certificate the check-in lacks and one that sets no policy: accepted, allowed by the second",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0405",
+        "SB-0401"
+      ],
+      "basis": "SB-0405: at least one list allows the check-in; SB-0401: State A’s required list does not, and is left out of allowed_by; State B’s list sets no policy (SB-0403).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required",
+          "authority-b-clients-5"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-b",
+            "seq": 5
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-043",
+      "title": "A list that requires a certificate from a tester its own state’s statement does not name refuses a certificate valid in State A",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0420",
+        "SB-0432"
+      ],
+      "basis": "SB-0420: a compliance certificate counts for a list only if its issuer is a tester named in that list’s state’s statement; State B’s statement names none; SB-0432: 403 ois-not-authorized.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-b-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-044",
+      "title": "A list whose minimum level OIS X does not reach allows nothing; the other list allows the check-in",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0407",
+        "SB-0405"
+      ],
+      "basis": "SB-0407: a list allows an OIS only at the level it sets; State A’s list sets MediumDeviceHardware, which OIS X does not reach, and State B’s sets none (SB-0558 lets the check-in through step 3); allowed_by names State B’s list only.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-lvl-hw",
+          "authority-b-clients-5"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-b",
+            "seq": 5
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-045",
+      "title": "A list that flags compliance but whose minimum level OIS X does not reach marks nothing",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0407",
+        "SB-0402"
+      ],
+      "basis": "SB-0407: the level-failing list allows nothing, and SB-0402 marks only the data of a warn list that allows the check-in, so unauthorized is empty; State B’s list allows.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-warn-hw",
+          "authority-b-clients-5"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-b",
+            "seq": 5
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-046",
+      "title": "A level-failing list and a list that requires a certificate the check-in lacks: refused at step 6 as not authorized",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0407",
+        "SB-0401",
+        "SB-0432"
+      ],
+      "basis": "SB-0407: State B’s list (no policy) would allow the OIS but sets a level it does not reach; State A’s list 14 requires a certificate (MediumDevice, which OIS X reaches) and the check-in has none; SB-0558: step 3 passes through State A’s list; SB-0432: 403 ois-not-authorized, signed, class Stop.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-b-lvl-hw",
+          "authority-a-clients-14"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-047",
+      "title": "A compliance certificate from a tester that only State B’s statement names does not count for State A’s list",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0420",
+        "SB-0401"
+      ],
+      "basis": "SB-0420: a compliance certificate counts for a list only if its issuer is a tester named in the statement of that list’s state; Tester U is named only in State B’s statement (with the trial CA), and State A’s statement names Tester T alone; the certificate is otherwise valid and Tester U’s revocation list is held, so SB-0420 is the one check that fails. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ],
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "ci-b-statement-tester-u"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "tester_lists": {
+          "urn:sb:test:tester-t": "$path:derived:ci-tl-empty",
+          "urn:sb:test:tester-u": "$path:derived:ci-tl-empty-u"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-tester-u"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-048",
+      "title": "A compliance certificate whose tester signs through a CA its tester entry does not name is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0421",
+        "SB-0401"
+      ],
+      "basis": "SB-0421: the tester’s certificate passes the certificate check but runs through State A’s CA, while the tester entry names only the trial CA. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-under-a"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-049",
+      "title": "A compliance certificate of typ sb-authorization+jwt is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0421",
+        "SB-0411",
+        "SB-0401"
+      ],
+      "basis": "SB-0421, SB-0411: the typ must be sb-compliance+jwt. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-typ"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-050",
+      "title": "A compliance certificate with a claim the schema does not have is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0421",
+        "SB-0411",
+        "SB-0401"
+      ],
+      "basis": "SB-0421, SB-0411: the claims are exactly those of the closed compliance schema, and SB-1303 does not let a receiver ignore an unknown claim in a compliance certificate. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-extra"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-051",
+      "title": "A compliance certificate whose signature does not verify is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0421",
+        "SB-0401"
+      ],
+      "basis": "SB-0421: its signature must verify. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-bad-sig"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-052",
+      "title": "A compliance certificate for another OIS is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0422",
+        "SB-0401"
+      ],
+      "basis": "SB-0422: sub must be the check-in’s iss. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-wrong-sub"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-053",
+      "title": "A compliance certificate whose ca does not name a CA on the OIS’s certificate path is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0422",
+        "SB-0401"
+      ],
+      "basis": "SB-0422: the path of the check-in’s certificate must run through a CA the certificate’s ca names; it names State B’s CA, and OIS X’s path runs through the trial CA. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-other-ca"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-054",
+      "title": "A compliance certificate 31 s past its expiry is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0423",
+        "SB-0401"
+      ],
+      "basis": "SB-0423: in date with 30 s (P-01) of leeway; exp is $T-31, 31 s past. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-exp-31"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-055",
+      "title": "A compliance certificate valid from 31 s in the future is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0423",
+        "SB-0401"
+      ],
+      "basis": "SB-0423: in date with 30 s of leeway; nbf is $T+31, 31 s ahead. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-nbf-31"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-056",
+      "title": "A compliance certificate whose versions do not hold the check-in’s sb_ver is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0425",
+        "SB-0401"
+      ],
+      "basis": "SB-0425: versions must hold an entry equal to sb_ver 0.0; it lists 0.1 only. Under required the check-in has no valid certificate: SB-0401; SB-0432: 403 ois-not-authorized, signed, class Stop; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-versions"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-057",
+      "title": "A compliance certificate that the tester’s revocation list names is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0424",
+        "SB-0401"
+      ],
+      "basis": "SB-0424: the certificate’s jti is in Tester T’s revocation list. Under required: SB-0401; SB-0432: 403 ois-not-authorized, signed; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ],
+        "tester_lists": {
+          "urn:sb:test:tester-t": "$path:derived:ci-tl-revoked"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-058",
+      "title": "A compliance certificate is not valid when the receiver holds no revocation list of its tester",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0424",
+        "SB-0401"
+      ],
+      "basis": "SB-0424: valid only when the receiver holds the tester’s revocation list. Under required: SB-0401; SB-0432: 403 ois-not-authorized, signed; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ],
+        "tester_lists": {}
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-059",
+      "title": "A compliance certificate is not valid when its tester’s revocation list is past its expiry",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0424",
+        "SB-0401"
+      ],
+      "basis": "SB-0424: the list held must not be past its expiry; its exp is $T-3600. Under required: SB-0401; SB-0432: 403 ois-not-authorized, signed; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ],
+        "tester_lists": {
+          "urn:sb:test:tester-t": "$path:derived:ci-tl-expired"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-060",
+      "title": "A compliance certificate 30 s past its expiry is still valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0423",
+        "SB-0401"
+      ],
+      "basis": "SB-0423: 30 s of leeway on exp: exp $T-30 is in date; the list requires a certificate and allows the check-in.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-exp-30"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 21
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-061",
+      "title": "A compliance certificate valid from 30 s in the future is already valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0423",
+        "SB-0401"
+      ],
+      "basis": "SB-0423: 30 s of leeway on nbf: nbf $T+30 is in date; the list requires a certificate and allows the check-in.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ci-cc-nbf-30"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 21
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-062",
+      "title": "A list that flags compliance marks the authority when the certificate is not valid",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0402",
+        "SB-0424"
+      ],
+      "basis": "SB-0402: under warn the check-in is allowed and its authority marked when no valid certificate is held; the certificate is on Tester T’s revocation list (SB-0424).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-warn"
+        ],
+        "tester_lists": {
+          "urn:sb:test:tester-t": "$path:derived:ci-tl-revoked"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 22
+          }
+        ],
+        "unauthorized": [
+          "urn:sb:test:authority-a"
+        ],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-063",
+      "title": "A client named only on an entity’s client list is held to the block of the state whose list names the entity",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0517",
+        "SB-0404",
+        "SB-0432"
+      ],
+      "basis": "SB-0517: the entity’s list is read with the OIS policy of the data-client list that names the entity; State B’s blocks OIS X; SB-0432: the one list blocks, so 403 ois-blocked, signed; relied_on left out (W2-ERR).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-b-ent-blocked",
+          "entity-e-clients-1"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-blocked",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-064",
+      "title": "A client named only on an entity’s client list is held to the compliance mode of the state whose list names the entity",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0517",
+        "SB-0402"
+      ],
+      "basis": "SB-0517: the entity’s list is read with State B’s warn; the check-in has no certificate, so it is allowed and marked; unauthorized names the authority whose data-client list names the entity (State B), allowed_by the entity’s list.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-b-ent-warn",
+          "entity-e-clients-1"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "delete": [
+          "credentials"
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:entity-e",
+            "seq": 1
+          }
+        ],
+        "unauthorized": [
+          "urn:sb:test:authority-b"
+        ],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-065",
+      "title": "A client named only on an entity’s client list is held to the minimum level of the state whose list names the entity",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0517",
+        "SB-0558",
+        "SB-0562"
+      ],
+      "basis": "SB-0517: the entity’s list is read with State B’s min_level MediumDeviceHardware, which OIS X does not reach; SB-0558: 401 unauthenticated at step 3, unsigned (SB-0562).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-b-ent-lvl-hw",
+          "entity-e-clients-1"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 3
+      }
+    },
+    {
+      "id": "TV-CI-066",
+      "title": "A client named only on an entity’s client list accepts a certificate from a tester the state’s statement names",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0517",
+        "SB-0401",
+        "SB-0420"
+      ],
+      "basis": "SB-0517: State B’s required policy and testers (its statement, here seq 5, names Tester T) govern the entity’s list; CC1 is valid as SB-0420 to SB-0425 set out; allowed_by names the entity’s list.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-b-ent-required",
+          "entity-e-clients-1"
+        ],
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "ci-b-statement-testers"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:entity-e",
+            "seq": 1
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-067",
+      "title": "A check-out is accepted though its OIS is blocked; the receipt ends the lease at the client’s time",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0578",
+        "SB-0579",
+        "SB-0565",
+        "SB-0550"
+      ],
+      "basis": "SB-0578: a check-out is checked for identity only, so a block (step 6) does not refuse it; SB-0579: the receipt’s lease_until is the client’s own iat (T) and it names no operators; SB-0565: the receipt carries the manifest; no list is consulted, so allowed_by is empty.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-none-blocked"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": true,
+        "receipt": {
+          "lease_until": "$T",
+          "operators": [],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [],
+        "unauthorized": [],
+        "fault_reports": [],
+        "jti_recorded": true
+      }
+    },
+    {
+      "id": "TV-CI-068",
+      "title": "A check-out addressed to another participant is refused at step 2 as unauthenticated",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0578",
+        "SB-0555",
+        "SB-0562"
+      ],
+      "basis": "SB-0578: the audience is among the checks a check-out gets; SB-0555: 401 unauthenticated; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x-out",
+        "set": {
+          "aud": "urn:sb:test:client-w"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-069",
+      "title": "A check-out in a core version the client does not know is accepted",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0578",
+        "SB-0554"
+      ],
+      "basis": "SB-0578: no check of its version; SB-0554 refuses an unknown sb_ver only for a check-in other than a check-out.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x-out",
+        "set": {
+          "sb_ver": {
+            "core": "1.0"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": true,
+        "receipt": {
+          "lease_until": "$T",
+          "operators": [],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-070",
+      "title": "A check-out 10 s after the last check-in of the same OIS is accepted",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0578",
+        "SB-0560"
+      ],
+      "basis": "SB-0578: no per-OIS limit for a check-out; SB-0560 limits a check-in other than a check-out.",
+      "context": "base",
+      "context_set": {
+        "last_check_in": {
+          "urn:sb:test:ois-x": "$T-10"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": true,
+        "receipt": {
+          "lease_until": "$T",
+          "operators": [],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [],
+        "unauthorized": [],
+        "fault_reports": [],
+        "jti_recorded": true
+      }
+    },
+    {
+      "id": "TV-CI-071",
+      "title": "A check-out whose signature does not verify is refused at step 4",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0578",
+        "SB-0559",
+        "SB-0562"
+      ],
+      "basis": "SB-0578: the certificate and signature are checked for a check-out; SB-0559: 401 unauthenticated; SB-0562: unsigned.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x-out",
+        "tamper": "flip-signature"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 4
+      }
+    },
+    {
+      "id": "TV-CI-072",
+      "title": "A check-in in a version the client knows but whose sunset has passed is refused at step 7, signed, listing the manifest",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0926",
+        "SB-0554",
+        "SB-1320",
+        "SB-0562"
+      ],
+      "basis": "SB-0554: step 2 counts deprecated versions, so core 0.0 passes it; SB-0926: a version whose sunset has passed (here $T-3600) is refused at the version check after the OIS policy with a signed 400 unsupported-version listing the manifest; SB-1320: a deprecated version carries its sunset; relied_on left out (W2-ERR). The client supports core 0 and core 1, so the version its manifest prefers, 1.0, is one it supports.",
+      "context": "base",
+      "context_set": {
+        "manifest": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T-3600"
+          }
+        ],
+        "supported_versions": [
+          {
+            "core": "0.0"
+          },
+          {
+            "core": "1.0"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": true,
+        "class": "fix",
+        "step": 7,
+        "versions": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T-3600"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-073",
+      "title": "A check-in in a deprecated version whose sunset has not passed is accepted, and the receipt carries the manifest with its sunset",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0926",
+        "SB-1320"
+      ],
+      "basis": "SB-0926: refused only once the sunset has passed; SB-1320: the manifest lists the deprecated version with its sunset, newest first, and the receipt gives it (SB-0565). The client supports core 0 and core 1, so the version its manifest prefers, 1.0, is one it supports.",
+      "context": "base",
+      "context_set": {
+        "manifest": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T+3600"
+          }
+        ],
+        "supported_versions": [
+          {
+            "core": "0.0"
+          },
+          {
+            "core": "1.0"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "1.0",
+              "status": "preferred"
+            },
+            {
+              "core": "0.0",
+              "status": "deprecated",
+              "sunset": "$T+3600"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-074",
+      "title": "A check-in whose supported versions hold none the client accepts is refused at step 7, signed, listing the manifest",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0561",
+        "SB-0562"
+      ],
+      "basis": "SB-0561: a signed 400 unsupported-version listing the client’s manifest when versions hold no version the manifest accepts; sb_ver 0.0 is known, so step 2 passes; SB-0562: signed after the signature validates; class Fix; relied_on left out (W2-ERR).",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "versions": [
+            {
+              "core": "1.0"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": true,
+        "class": "fix",
+        "step": 7,
+        "versions": [
+          {
+            "core": "0.0",
+            "status": "preferred"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-075",
+      "title": "A check-in naming a new endpoint owes an endpoints-changed report to the endpoint last used with success",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0580"
+      ],
+      "basis": "SB-0580: a new endpoint and an earlier check-in held: the report goes to the endpoint last used with success, here the backup, not the first of the earlier check-in; its endpoints are all those of the new check-in, a set no requirement orders and which is compared whatever its order.",
+      "context": "base",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x.example.test",
+              "https://ois-x-backup.example.test"
+            ],
+            "last_used": "https://ois-x-backup.example.test"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "endpoints": [
+            "https://ois-x.example.test",
+            "https://ois-x-backup.example.test",
+            "https://ois-x-new.example.test"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": [
+          {
+            "code": "endpoints-changed",
+            "to": "https://ois-x-backup.example.test/statebridge/v0/fault-reports",
+            "endpoints": [
+              "https://ois-x-backup.example.test",
+              "https://ois-x-new.example.test",
+              "https://ois-x.example.test"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-076",
+      "title": "A check-in naming a new endpoint, when no endpoint was used with success, reports to the first endpoint of the earlier check-in",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0580"
+      ],
+      "basis": "SB-0580: with no endpoint last used with success, the report goes to the first endpoint of the earlier check-in (the backup, listed first there), not the new check-in’s first.",
+      "context": "base",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x-backup.example.test",
+              "https://ois-x.example.test"
+            ],
+            "last_used": null
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "endpoints": [
+            "https://ois-x.example.test",
+            "https://ois-x-backup.example.test",
+            "https://ois-x-new.example.test"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": [
+          {
+            "code": "endpoints-changed",
+            "to": "https://ois-x-backup.example.test/statebridge/v0/fault-reports",
+            "endpoints": [
+              "https://ois-x-backup.example.test",
+              "https://ois-x-new.example.test",
+              "https://ois-x.example.test"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-077",
+      "title": "A check-in that only drops an endpoint owes no endpoints-changed report",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0581"
+      ],
+      "basis": "SB-0581: no report for a check-in that only drops an endpoint.",
+      "context": "base",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x.example.test",
+              "https://ois-x-backup.example.test"
+            ],
+            "last_used": "https://ois-x.example.test"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "endpoints": [
+            "https://ois-x.example.test"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-078",
+      "title": "A check-in that brings back an endpoint seen before owes no endpoints-changed report",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0581"
+      ],
+      "basis": "SB-0581: no report for an endpoint seen from that OIS before, though the latest earlier check-in dropped it; the backup was named by the older check-in.",
+      "context": "base",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x.example.test",
+              "https://ois-x-backup.example.test"
+            ],
+            "last_used": "https://ois-x.example.test"
+          },
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x.example.test"
+            ],
+            "last_used": "https://ois-x.example.test"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "endpoints": [
+            "https://ois-x.example.test",
+            "https://ois-x-backup.example.test"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-079",
+      "title": "A check-in naming a new endpoint owes no report when the client holds no earlier check-in from that OIS",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0580"
+      ],
+      "basis": "SB-0580: the report is owed only when the client holds an earlier check-in from the OIS; it holds one from another OIS only.",
+      "context": "base",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-y",
+            "endpoints": [
+              "https://ois-y.example.test"
+            ],
+            "last_used": null
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "endpoints": [
+            "https://ois-x.example.test",
+            "https://ois-x-backup.example.test",
+            "https://ois-x-new.example.test"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-080",
+      "title": "A receipt that is signed by the client, bound to the check-in and addressed to the OIS is accepted",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566"
+      ],
+      "basis": "SB-0566: signature, signer’s certificate (through the CA the OIS’s list names for Client V, SB-0247), signer is the client checked in with, and the binding to the check-in all hold.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt"
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "id": "TV-CI-081",
+      "title": "A receipt whose signature does not verify is discarded with a signature-invalid fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: the signature is checked; section 9: signature-invalid is its signature or its signer’s certificate failing section 2; SB-0567: the report goes to the client’s address less /statebridge/v0/check-ins, plus /statebridge/v0/fault-reports.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "tamper": "flip-signature"
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "signature-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-082",
+      "title": "A receipt signed with an expired certificate of the client is discarded with a signature-invalid fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: the signer’s certificate is checked; section 9: signature-invalid covers a signer’s certificate that fails section 2; the certificate expired on 29 September; SB-0567: the address.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "signer": "client-v-expired"
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "signature-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-083",
+      "title": "A receipt signed by another client than the one checked in is discarded with a signer-mismatch fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: its signer must be the client the OIS checked in with; section 9: signer-mismatch is a receipt signed by another participant than the one checked in; Client W’s signature and certificate are themselves valid.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "signer": "client-w",
+        "set": {
+          "iss": "urn:sb:test:client-w"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "signer-mismatch",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-084",
+      "title": "A receipt bound to another check-in by its ID is discarded with a request-mismatch fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: the binding to the check-in; section 9: request-mismatch is a wrong binding to the message answered; the jti is another one, the hash right.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "request.jti": "$uuid:another-check-in"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "request-mismatch",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-085",
+      "title": "A receipt bound to another check-in by its hash is discarded with a request-mismatch fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: the binding includes the SHA-256 of the check-in; section 9: request-mismatch; the jti is right, the hash is another one.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "request.sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "request-mismatch",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-086",
+      "title": "A receipt addressed to another OIS is discarded with a request-mismatch fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: the receipt’s audience must be the OIS that sent the check-in; section 9: request-mismatch is a wrong audience.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "aud": "urn:sb:test:ois-y"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "request-mismatch",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-087",
+      "title": "The fault report about a bad receipt goes to the client’s base, less the check-in path, even when the base has a path",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0567",
+        "SB-0566"
+      ],
+      "basis": "SB-0567: the base is the address the check-in went to less /statebridge/v0/check-ins, and the report goes to {base}/statebridge/v0/fault-reports; the base here is https://client-v.example.test/sb.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "tamper": "flip-signature"
+      },
+      "answered_from": "https://client-v.example.test/sb/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "signature-invalid",
+          "to": "https://client-v.example.test/sb/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-088",
+      "title": "Traffic inside one of a client’s regions owes it a check-in; a client whose regions have none is owed nothing",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0540",
+        "SB-0541",
+        "SB-0542"
+      ],
+      "basis": "SB-0540: a flight of an operator OIS X answers for lies inside XAAA’s own shape, one of Client V’s two regions (XAAA, XAAB); Client W’s region XAAC lies well beyond the flight and has none; SB-0541: the check-in goes to the address of Client V’s list entry. SB-0542: the check-in names the operators OIS X answers for there.",
+      "context": "plan",
+      "context_set": {
+        "lists": [
+          "ci-a-split",
+          "authority-b-clients-3"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-089",
+      "title": "A flight in a region that the boundary map assigns to the other state owes no check-in",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0537",
+        "SB-0540",
+        "SB-0542"
+      ],
+      "basis": "SB-0537: State B’s list names Client V for XAAA, which the boundary map assigns to State A, so State B’s entry covers nothing; only Client W, named by State A for XAAA, is owed a check-in. SB-0542: the check-in names the operators OIS X answers for there.",
+      "context": "plan",
+      "context_set": {
+        "lists": [
+          "ci-a-w-only",
+          "ci-b-claims-xaaa"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-w",
+            "addresses": [
+              "https://client-w.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-090",
+      "title": "A client on two lists with two check-in addresses is owed one check-in, with both addresses",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0574",
+        "SB-0541",
+        "SB-0542"
+      ],
+      "basis": "SB-0574: one check-in per client however many lists name it, sent to each address in turn; the addresses are those of its entries, a set no requirement orders and which is compared whatever its order; SB-0542: the one check-in names the operators OIS X answers for in the states that list the client (Operator A has traffic in State A’s regions, Operator B in State B’s XBBA); the client is not checked in, so a renewal and L-14 (a) are not in play.",
+      "context": "plan",
+      "context_set": {
+        "fleet": "ci-fleet-two-regions",
+        "lists": [
+          "ci-a-split",
+          "ci-b-other-address"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v-b.example.test/statebridge/v0/check-ins",
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a",
+              "urn:sb:test:operator-b"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-091",
+      "title": "An operator with no traffic in the client’s regions, and one OIS X does not answer for, are left out of its check-in",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0544",
+        "SB-0540",
+        "SB-0542"
+      ],
+      "basis": "SB-0544: only operators OIS X answers for that have a flight inside, or a cooperative zone intersecting, the client’s regions are named: Operators B and C answer to OIS X but have no traffic there, and Operator D’s flight lies inside but OIS X does not answer for it. SB-0542: the check-in names the operators OIS X answers for there.",
+      "context": "plan",
+      "context_set": {
+        "fleet": "ci-fleet-ops",
+        "lists": [
+          "ci-a-split"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-092",
+      "title": "A cooperative zone that intersects a client’s region owes it a check-in though no flight is there, the flight itself being outside",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0540",
+        "SB-0542"
+      ],
+      "basis": "SB-0540: a cooperative zone of an operator OIS X answers for intersecting XAAC, 3.3 to 3.8 N, owes Client W (region XAAC) a check-in, though the area’s only flight is far away, outside every region (decision 0056 keeps this route); Client V’s regions XAAA and XAAB are out of the area’s reach. SB-0542: the check-in names the operators OIS X answers for there.",
+      "context": "plan",
+      "context_set": {
+        "fleet": "ci-fleet-area",
+        "lists": [
+          "ci-a-split"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-w",
+            "addresses": [
+              "https://client-w.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-093",
+      "title": "A client that is checked in and has no traffic left is checked out",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0577"
+      ],
+      "basis": "SB-0577: the OIS checks out when no traffic of its operators passes the test of SB-0540 any more; the only flight lies far from every region.",
+      "context": "plan",
+      "context_set": {
+        "fleet": "ci-fleet-none",
+        "lists": [
+          "ci-a-split"
+        ],
+        "checked_in": [
+          "urn:sb:test:client-v"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [],
+        "check_outs": [
+          "urn:sb:test:client-v"
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-094",
+      "title": "A client that is checked in and no longer named by the lists of the states the OIS serves is checked out",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0577",
+        "SB-0540",
+        "SB-0542"
+      ],
+      "basis": "SB-0577: the OIS checks out when the lists no longer name the client, though a flight is in its former region; Client W, still named and owed, gets a check-in. SB-0542: the check-in names the operators OIS X answers for there.",
+      "context": "plan",
+      "context_set": {
+        "lists": [
+          "ci-a-w-only"
+        ],
+        "checked_in": [
+          "urn:sb:test:client-v"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-w",
+            "addresses": [
+              "https://client-w.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": [
+          "urn:sb:test:client-v"
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-095",
+      "title": "A client that is checked in and still owed a check-in is renewed, not checked out",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0577",
+        "SB-0540",
+        "SB-0542"
+      ],
+      "basis": "SB-0577: only a client owed no check-in any more is checked out; Client V’s traffic still passes SB-0540, so the plan renews it (its one address, so L-14 (a) is not in play). SB-0542: the check-in names the operators OIS X answers for there.",
+      "context": "plan",
+      "context_set": {
+        "lists": [
+          "ci-a-split"
+        ],
+        "checked_in": [
+          "urn:sb:test:client-v"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-096",
+      "title": "A list that sets compliance to warn makes the check-in carry the compliance certificate",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0430",
+        "SB-0540",
+        "SB-0542"
+      ],
+      "basis": "SB-0430: the OIS carries its compliance certificate to a client that a list setting warn names; both clients State A’s warn list names are owed a check-in. SB-0542: the check-in names the operators OIS X answers for there, and carries the compliance certificate a listing state requires or flags.",
+      "context": "plan",
+      "context_set": {
+        "lists": [
+          "ci-a-warn"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": true,
+            "version": {
+              "core": "0.0"
+            }
+          },
+          {
+            "client": "urn:sb:test:client-w",
+            "addresses": [
+              "https://client-w.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": true,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-097",
+      "title": "A list that sets compliance to required makes the check-in carry the compliance certificate",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0430",
+        "SB-0540",
+        "SB-0542"
+      ],
+      "basis": "SB-0430: the OIS carries its compliance certificate to a client that a list setting required names; both clients are owed a check-in. SB-0542: the check-in names the operators OIS X answers for there, and carries the compliance certificate a listing state requires or flags.",
+      "context": "plan",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": true,
+            "version": {
+              "core": "0.0"
+            }
+          },
+          {
+            "client": "urn:sb:test:client-w",
+            "addresses": [
+              "https://client-w.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": true,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-098",
+      "title": "A client whose newest listed version the OIS does not support is checked in with the highest version both accept",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-1321",
+        "SB-0540",
+        "SB-0542"
+      ],
+      "basis": "SB-1321: the highest of the client’s manifest that the OIS supports; Client V lists core 1.0 (preferred) and 0.0 (deprecated, sunset after T); OIS X supports core 0.0 only, so the version is 0.0; Client W lists 0.0. SB-0542: the check-in names the operators OIS X answers for there.",
+      "context": "plan",
+      "context_set": {
+        "lists": [
+          "ci-a-newer-core"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          },
+          {
+            "client": "urn:sb:test:client-w",
+            "addresses": [
+              "https://client-w.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-099",
+      "title": "A check-out is accepted under a list that requires a compliance certificate though it carries none",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0578",
+        "SB-0550"
+      ],
+      "basis": "SB-0578: a check-out is checked for identity only, so the list’s requirement of a compliance certificate (SB-0401) is not applied and a check-out without one is accepted; SB-0579: the receipt’s lease_until is the client’s own iat and it names no operators; SB-0565: the receipt carries the manifest; no list is consulted, so allowed_by is empty.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-required"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": true,
+        "receipt": {
+          "lease_until": "$T",
+          "operators": [],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-100",
+      "title": "A receipt signed by a client whose listing names another CA than the one that issued its certificate is discarded with a signature-invalid fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0247"
+      ],
+      "basis": "SB-0566: the OIS checks the signer’s certificate by section 2; SB-0247: the certificate check fails unless its path runs through a CA that the list names for the data client, and the entry for Client V names State B’s CA while its certificate was issued by State A’s CA; section 9: signature-invalid covers a signer’s certificate that fails section 2; SB-0567: the address.",
+      "context": "receipt",
+      "context_set": {
+        "lists": [
+          "ci-a-v-under-b"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt"
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "signature-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-101",
+      "title": "A check-in in a version whose sunset equals the client’s clock is refused at step 7, signed, listing the manifest",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0561",
+        "SB-0926"
+      ],
+      "basis": "SB-0561: a sunset is past when it is at or before the client’s clock, so a sunset of exactly $T is past; the only version the check-in lists, core 0.0, is past its sunset and the manifest’s other entry, core 1.0, is not listed: a signed 400 unsupported-version listing the manifest, at the version check after the OIS policy, class Fix (SB-0562); relied_on left out of expected. The client supports core 0 and core 1, so the version its manifest prefers, 1.0, is one it supports.",
+      "context": "base",
+      "context_set": {
+        "manifest": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T"
+          }
+        ],
+        "supported_versions": [
+          {
+            "core": "0.0"
+          },
+          {
+            "core": "1.0"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": true,
+        "class": "fix",
+        "step": 7,
+        "versions": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-102",
+      "title": "A check-in in a version whose sunset is 1 s after the client’s clock is accepted, and the receipt carries the manifest",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0561",
+        "SB-0926"
+      ],
+      "basis": "SB-0561: a sunset after the clock is not past, so core 0.0, which the check-in lists, is a version the manifest holds that is not past its sunset; the check-in is accepted and the receipt carries the manifest (SB-0565). The client supports core 0 and core 1, so the version its manifest prefers, 1.0, is one it supports.",
+      "context": "base",
+      "context_set": {
+        "manifest": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T+1"
+          }
+        ],
+        "supported_versions": [
+          {
+            "core": "0.0"
+          },
+          {
+            "core": "1.0"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "1.0",
+              "status": "preferred"
+            },
+            {
+              "core": "0.0",
+              "status": "deprecated",
+              "sunset": "$T+1"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-103",
+      "title": "A check-in written in a newer minor of a core major the client supports is accepted",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0554",
+        "SB-1303"
+      ],
+      "basis": "SB-0554: the client refuses unsigned only a core major it does not support; sb_ver 0.1 names major 0, which it supports with its manifest’s 0.0, so the check-in passes step 2 (a newer minor is read with the fields the client knows) and is accepted.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "sb_ver": {
+            "core": "0.1"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-104",
+      "title": "A check-in whose signer’s ID names State XA but whose certificate was issued under State XB’s root is refused at step 3, unsigned",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0558",
+        "SB-0562"
+      ],
+      "basis": "SB-0558: the signing certificate is checked under the anchors of the state its iss names (SB-0257, decision 0054); OIS X’s ID urn:sb:xa:ois-x names State XA, and its certificate is issued by a CA of the same name as State XA’s, under State XB’s root, which the client holds for State XB only: 401 unauthenticated at step 3, unsigned, class Stop (SB-0562), though the signature verifies. The client holds the CRLs of both same-name CAs, each used for its own CA only, by name and key (SB-0262); the path fails on the root, and on nothing else.",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-ca",
+          "mock-xb-ca",
+          "mock-xa-root",
+          "mock-xb-root"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "signer": "ois-x-xa-misissued",
+        "set": {
+          "iss": "urn:sb:xa:ois-x"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 3
+      }
+    },
+    {
+      "id": "TV-CI-105",
+      "title": "A check-in whose signer’s certificate was issued under the root of the state its ID names is accepted",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0558"
+      ],
+      "basis": "SB-0558: OIS X’s ID urn:sb:xa:ois-x names State XA and its certificate runs through State XA’s CA to State XA’s root, which the client holds for State XA; the certificate check passes at the level of the list, nothing else is wrong, so the check-in is accepted as TV-CI-001’s is. The client holds the CRLs of both same-name CAs, each used for its own CA only, by name and key (SB-0262).",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-ca",
+          "mock-xb-ca",
+          "mock-xa-root",
+          "mock-xb-root"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "signer": "ois-x-xa",
+        "set": {
+          "iss": "urn:sb:xa:ois-x"
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-106",
+      "title": "When one list blocks the OIS and the other sets a level its certificate does not reach, the check-in is refused as not authorized, not as blocked",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0432"
+      ],
+      "basis": "SB-0432: no list allows OIS X, State A’s because it blocks it (SB-0404), State B’s because its minimum level, MediumDeviceHardware, is not met (SB-0407); a list that fails on level does not block, so not every list blocks and the refusal is 403 ois-not-authorized, signed, class Stop; neither list asks for a compliance certificate; step 3 passes through State A’s list (SB-0558).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-none-blocked",
+          "ci-b-lvl-hw"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-CI-107",
+      "title": "A receipt issued 31 s after the OIS’s clock is discarded with a request-mismatch fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567",
+        "SB-0150"
+      ],
+      "basis": "SB-0566: the OIS checks the receipt’s time as a client checks an answer’s (SB-0150): 31 s from its clock is out of the 30 s window; section 9’s request-mismatch covers an issued-at out of the clock window; SB-0567: the address.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "iat": "$T+31"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "request-mismatch",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-108",
+      "title": "A receipt issued 31 s before the OIS’s clock is discarded with a request-mismatch fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567",
+        "SB-0150"
+      ],
+      "basis": "SB-0566: as for 31 s after the clock: 31 s before it is out of the 30 s window (SB-0150), request-mismatch; SB-0567: the address.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "iat": "$T-31"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "request-mismatch",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-109",
+      "title": "A receipt issued 30 s after the OIS’s clock is accepted",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0150"
+      ],
+      "basis": "SB-0566: 30 s from the clock is inside the window of SB-0150; the receipt is signed by the client checked in with, bound to the check-in and addressed to the OIS, so it is accepted.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "iat": "$T+30"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "id": "TV-CI-110",
+      "title": "A receipt whose header carries a forbidden member is discarded with a malformed fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: a receipt whose header fails its schema (a forbidden member, SB-0138) is not the message expected: discarded, and reported malformed (section 9’s table, decision 0049 point 1), not signature-invalid; its jti is readable, so the report is owed (SB-0567).",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "header": {
+          "jku": "https://jwks.example.test/keys"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "malformed",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-111",
+      "title": "A signed error received in place of a receipt, signed by the client checked in with and bound to the check-in, is accepted",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0152"
+      ],
+      "basis": "SB-0566: a signed error is checked as the receipt it stands in for (SB-0152): signature and certificate, audience, binding, time and signer; here the client checked in with signs it, it is addressed to OIS X, bound by the check-in’s jti and SHA-256, and issued 1 s after the clock, so it is accepted and the outcome is its problem code.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "signer": "client-v",
+        "typ": "sb-problem+jwt",
+        "status": 403,
+        "claims": {
+          "iss": "urn:sb:test:client-v",
+          "aud": "urn:sb:test:ois-x",
+          "iat": "$T+1",
+          "jti": "$uuid:ci-error",
+          "sb_ver": {
+            "core": "0.0"
+          },
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          },
+          "problem": {
+            "type": "urn:sb:problem:ois-not-authorized",
+            "status": 403
+          }
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "accepted",
+        "code": "ois-not-authorized"
+      }
+    },
+    {
+      "id": "TV-CI-112",
+      "title": "A signed error received in place of a receipt, addressed to another OIS, is discarded with no fault report about it",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0152"
+      ],
+      "basis": "SB-0566: a signed error is checked as the receipt it stands in for, audience included; this one is addressed to OIS Y, not OIS X, so it is discarded, logged and counts as unanswered (SB-0567: no fault report about a signed error). No fault report is sent (`\"fault_report\": null`).",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "signer": "client-v",
+        "typ": "sb-problem+jwt",
+        "status": 403,
+        "claims": {
+          "iss": "urn:sb:test:client-v",
+          "aud": "urn:sb:test:ois-y",
+          "iat": "$T+1",
+          "jti": "$uuid:ci-error",
+          "sb_ver": {
+            "core": "0.0"
+          },
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          },
+          "problem": {
+            "type": "urn:sb:problem:ois-not-authorized",
+            "status": 403
+          }
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": null
+      }
+    },
+    {
+      "id": "TV-CI-113",
+      "title": "A signed error received in place of a receipt, signed by another client than the one checked in with, is discarded",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0152"
+      ],
+      "basis": "SB-0566: a signed error is checked as the receipt it stands in for, signer included: Client W, a valid listed client, signed it, not Client V, whom OIS X checked in with, so it is discarded and logged (SB-0567: no fault report about a signed error). The format cannot state that nothing is sent, so this vector tests the discard only.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "signer": "client-w",
+        "typ": "sb-problem+jwt",
+        "status": 403,
+        "claims": {
+          "iss": "urn:sb:test:client-w",
+          "aud": "urn:sb:test:ois-x",
+          "iat": "$T+1",
+          "jti": "$uuid:ci-error",
+          "sb_ver": {
+            "core": "0.0"
+          },
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          },
+          "problem": {
+            "type": "urn:sb:problem:ois-not-authorized",
+            "status": 403
+          }
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded"
+      }
+    },
+    {
+      "id": "TV-CI-114",
+      "title": "A signed error received in place of a receipt, bound to another check-in, is discarded",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0152"
+      ],
+      "basis": "SB-0566: a signed error is checked as the receipt it stands in for, binding included: its request.jti is not that of the check-in OIS X sent, so it is discarded and logged (SB-0567: no fault report about a signed error). The format cannot state that nothing is sent, so this vector tests the discard only.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "signer": "client-v",
+        "typ": "sb-problem+jwt",
+        "status": 403,
+        "claims": {
+          "iss": "urn:sb:test:client-v",
+          "aud": "urn:sb:test:ois-x",
+          "iat": "$T+1",
+          "jti": "$uuid:ci-error",
+          "sb_ver": {
+            "core": "0.0"
+          },
+          "request": {
+            "jti": "$uuid:ci-error-other",
+            "sha256": "$sha256:request"
+          },
+          "problem": {
+            "type": "urn:sb:problem:ois-not-authorized",
+            "status": 403
+          }
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded"
+      }
+    },
+    {
+      "id": "TV-CI-115",
+      "title": "A signed error received in place of a receipt, issued 31 s after the OIS’s clock, is discarded",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0152"
+      ],
+      "basis": "SB-0566: a signed error is checked as the receipt it stands in for, time included (SB-0150): 31 s from the clock is out of the 30 s window, so it is discarded and logged (SB-0567: no fault report about a signed error). The format cannot state that nothing is sent, so this vector tests the discard only.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "signer": "client-v",
+        "typ": "sb-problem+jwt",
+        "status": 403,
+        "claims": {
+          "iss": "urn:sb:test:client-v",
+          "aud": "urn:sb:test:ois-x",
+          "iat": "$T+31",
+          "jti": "$uuid:ci-error",
+          "sb_ver": {
+            "core": "0.0"
+          },
+          "request": {
+            "jti": "$request_jti",
+            "sha256": "$sha256:request"
+          },
+          "problem": {
+            "type": "urn:sb:problem:ois-not-authorized",
+            "status": 403
+          }
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded"
+      }
+    },
+    {
+      "id": "TV-CI-116",
+      "title": "The endpoints-changed report goes to the endpoint last used with success in an earlier check-in when the latest one has none",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0580"
+      ],
+      "basis": "SB-0580: a check-in names an endpoint, the new one, that no check-in held from OIS X named, and the client holds earlier check-ins; the report goes to the endpoint it last used with success, the backup, which the older check-in records, though the latest check-in has none, and not to the first endpoint of the latest; its endpoints are all those of the new check-in, a set no requirement orders and which is compared whatever its order.",
+      "context": "base",
+      "context_set": {
+        "check_ins_held": [
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x.example.test",
+              "https://ois-x-backup.example.test"
+            ],
+            "last_used": "https://ois-x-backup.example.test"
+          },
+          {
+            "ois": "urn:sb:test:ois-x",
+            "endpoints": [
+              "https://ois-x.example.test"
+            ],
+            "last_used": null
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "endpoints": [
+            "https://ois-x.example.test",
+            "https://ois-x-new.example.test"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": [
+          {
+            "code": "endpoints-changed",
+            "to": "https://ois-x-backup.example.test/statebridge/v0/fault-reports",
+            "endpoints": [
+              "https://ois-x-new.example.test",
+              "https://ois-x.example.test"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-117",
+      "title": "A receipt whose claims fail the receipt schema is discarded with a malformed fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: claims that fail the receipt schema (here the required lease_until is missing) make the receipt not the message expected: discarded, and reported malformed; its jti is readable, so the report is owed (SB-0567).",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "delete": [
+          "lease_until"
+        ]
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "malformed",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-118",
+      "title": "A receipt without a readable jti is discarded",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: a receipt whose claims fail the receipt schema (here jti is missing) is discarded; SB-0567 and SB-0933: with no jti there is nothing to name, so no fault report is sent and the rejection is logged. The format cannot state that nothing is sent (a key left out of expected is not checked), so this vector tests the discard only.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "delete": [
+          "jti"
+        ]
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded"
+      }
+    },
+    {
+      "id": "TV-CI-119",
+      "title": "A check-in from an OIS whose ID names a state the client holds no anchors for is refused at step 3 and leaves an alert with that state’s code, unverified",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-5504",
+        "SB-0558"
+      ],
+      "basis": "SB-0558: the certificate is checked under the anchors of the state the ID names; the ID urn:sb:zz:ois-q names State ZZ, for which the client holds no anchors: 401 unauthenticated at step 3, unsigned, class Stop; SB-5504: the client logs the refusal with the state’s code, zz, unverified, and alerts its team, so that the failure is not silent.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "iss": "urn:sb:zz:ois-q"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 3,
+        "alert": {
+          "code": "zz",
+          "unverified": true
+        }
+      }
+    },
+    {
+      "id": "TV-CI-120",
+      "title": "A receipt in a core major the OIS does not support is discarded with a malformed fault report",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: a receipt whose sb_ver names a core major the OIS does not support is not the message expected (decision 0055, point 2): discarded and reported malformed, not content-invalid; its jti is readable, so the report is owed (SB-0567).",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "sb_ver": {
+            "core": "9.0"
+          }
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "malformed",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-121",
+      "title": "A receipt whose lease end is not the check-in’s is discarded as content-invalid",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0564",
+        "SB-0567"
+      ],
+      "basis": "SB-0564: the check-in’s lease end is $T+86400; the receipt gives one second more; its binding, signer and time are right, so the content test is the one that fails: content-invalid (section 9’s table); SB-0567: the address.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "lease_until": "$T+86401"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "content-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-122",
+      "title": "A receipt naming an operator the check-in did not name is discarded as content-invalid",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0564",
+        "SB-0567"
+      ],
+      "basis": "SB-0564: the check-in named operators A and B; the receipt names a third, urn:sb:test:operator-z, besides: its operators are not those the check-in named, content-invalid; SB-0567: the address.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "operators": [
+            {
+              "id": "urn:sb:test:operator-a"
+            },
+            {
+              "id": "urn:sb:test:operator-b",
+              "freshness_s": 120
+            },
+            {
+              "id": "urn:sb:test:operator-z"
+            }
+          ]
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "content-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-123",
+      "title": "A receipt that names fewer operators than the check-in is discarded as content-invalid",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0564",
+        "SB-0567"
+      ],
+      "basis": "SB-0564: the check-in named operators A and B; the receipt names A alone, so its operators are not those the check-in named: content-invalid; SB-0567: the address.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "operators": [
+            {
+              "id": "urn:sb:test:operator-a"
+            }
+          ]
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "content-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-124",
+      "title": "A receipt that names the check-in’s operators in another order is accepted",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0564",
+        "SB-0566"
+      ],
+      "basis": "SB-0564: the same operators as the check-in named, in the other order, are the operators it named; its lease end is the check-in’s; every check of SB-0566 passes, so the receipt is accepted.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "operators": [
+            {
+              "id": "urn:sb:test:operator-b",
+              "freshness_s": 120
+            },
+            {
+              "id": "urn:sb:test:operator-a"
+            }
+          ]
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "id": "TV-CI-125",
+      "title": "A receipt to a check-out whose lease end is the receipt’s own issued-at and that names no operators is accepted",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0564",
+        "SB-0566"
+      ],
+      "basis": "SB-0564: a check-out’s receipt gives its own iat, T+1, as its lease end and names no operators (decision 0011); that is what the check-out asks, so every check of SB-0566 passes and the receipt is accepted.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "lease_until": "$T+1"
+        },
+        "delete": [
+          "operators"
+        ]
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "id": "TV-CI-126",
+      "title": "A receipt to a check-out that carries a 24 h lease end is discarded as content-invalid",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0564",
+        "SB-0567"
+      ],
+      "basis": "SB-0564: the lease end of a check-out’s receipt is its own iat, T+1, and it names no operators; the receipt gives T+86400 and no operators, so the lease alone is wrong: content-invalid; SB-0567: the address.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {},
+        "delete": [
+          "operators"
+        ]
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "content-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-127",
+      "title": "A check-out is accepted though the only list naming the client sets a level OIS X’s certificate does not reach",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0578",
+        "SB-0558"
+      ],
+      "basis": "SB-0578 and SB-0558 (decision 0055, point 28): a check-out is judged on its certificate and signature alone, at no minimum level: the only list sets MediumDeviceHardware, which OIS X’s MediumDevice certificate does not reach, and a check-in under it is refused at step 3 (TV-CI-022); the check-out is accepted, and its receipt ends the lease at the client’s time.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "ci-a-lvl-hw"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": true,
+        "receipt": {
+          "lease_until": "$T",
+          "operators": [],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-128",
+      "title": "A check-out is accepted and answered when no list names the client",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0578",
+        "SB-0579"
+      ],
+      "basis": "SB-0579 (decision 0055, point 28): the receipt is owed to a check-out whose certificate and signature pass even when the client holds no list that names it and no check-in from the OIS; its lease_until is the client’s own iat and it names no operators.",
+      "context": "base",
+      "context_set": {
+        "lists": []
+      },
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": true,
+        "receipt": {
+          "lease_until": "$T",
+          "operators": [],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-129",
+      "title": "A superseded cooperative zone, not yet ended, owes a client a check-in",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0540",
+        "SB-0544"
+      ],
+      "basis": "SB-0540 and SB-0544 (decision 0055, point 10): the cooperative zone of operator A that intersects XAAC was superseded at 13:30Z and ends at 18:00Z, after the OIS’s clock, 14:00Z, so it counts as a current one does: Client W is owed a check-in naming operator A, as in TV-CI-092; the only flight is far away.",
+      "context": "plan",
+      "context_set": {
+        "fleet": "ci-fleet-superseded",
+        "lists": [
+          "ci-a-split"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-w",
+            "addresses": [
+              "https://client-w.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-130",
+      "title": "A client checked in for a superseded cooperative zone that has ended is checked out",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0540",
+        "SB-0577"
+      ],
+      "basis": "SB-0540 and SB-0577 (decision 0055, point 10): the superseded area ended at 13:00Z, before the OIS’s clock, 14:00Z, so no traffic of OIS X’s operators passes the test any more and Client W, checked in, is checked out; no check-in is owed.",
+      "context": "plan",
+      "context_set": {
+        "fleet": "ci-fleet-superseded-ended",
+        "lists": [
+          "ci-a-split"
+        ],
+        "checked_in": [
+          "urn:sb:test:client-w"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [],
+        "check_outs": [
+          "urn:sb:test:client-w"
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-131",
+      "title": "A check-in in an unsupported core major that also fails the check-in schema is refused as unsupported-version, unsigned",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0554",
+        "SB-0553"
+      ],
+      "basis": "SB-0554 (decision 0055, point 1): the sb_ver names core major 1, which the client does not support, and the claims also lack their endpoints, which the check-in schema requires; the version is reported before the rest of the claims, whatever else in the check-in fails: 400 unsupported-version, unsigned, listing the versions the client supports, at step 2.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "sb_ver": {
+            "core": "1.0"
+          }
+        },
+        "delete": [
+          "endpoints"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": false,
+        "class": "fix",
+        "step": 2,
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-CI-132",
+      "title": "A check-in addressed to another participant with a lease end that is not 24 h is refused for its audience",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0550",
+        "SB-0555"
+      ],
+      "basis": "SB-0550 and decision 0055, point 1: the audience is reported before the lease, in the order of the figure’s box C2; both are wrong here, and the refusal is the audience’s, 401 unauthenticated, unsigned, not the lease’s 400 malformed.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "aud": "urn:sb:test:client-w",
+          "lease_until": "$T+86399"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-CI-133",
+      "title": "A flight 30 NM outside the client’s regions owes no check-in and its operator is not named: the region is its own shape",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0540",
+        "SB-0544",
+        "SB-0542"
+      ],
+      "basis": "SB-0540 and SB-0544 (decision 0056): operator A’s flight P1 lies inside XAAA, one of Client V’s two regions, so Client V is owed a check-in; operator B’s flight P2, at 0.5 S, lies 30 NM south of XAAA’s own shape and inside no region, so operator B is not named; Client W’s region XAAC has no traffic. SB-0542: the check-in names the operators OIS X answers for there.",
+      "context": "plan",
+      "context_set": {
+        "fleet": "ci-fleet-near",
+        "lists": [
+          "ci-a-split"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-134",
+      "title": "Traffic only 30 NM outside every region a client is listed for owes it no check-in",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-0540",
+        "SB-0544"
+      ],
+      "basis": "SB-0540 (decision 0056): the only flight, of operator A, lies at 0.5 S, 30 NM south of XAAA’s own shape and inside no region of Client V or Client W, so neither is owed a check-in; the plan is empty.",
+      "context": "plan",
+      "context_set": {
+        "fleet": "ci-fleet-outside",
+        "lists": [
+          "ci-a-split"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-135",
+      "title": "A receipt to a check-out that names operators is discarded as content-invalid, its lease end being right",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0564",
+        "SB-0567"
+      ],
+      "basis": "SB-0564: a check-out’s receipt gives its own iat as its lease end, here T+1 as it must, and no operators; the receipt names the check-in’s two operators, so the operators alone are wrong: content-invalid; SB-0567: the address.",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "lease_until": "$T+1"
+        }
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "content-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-136",
+      "title": "A receipt signed with a certificate below the level of the list that names the client is discarded as signature-invalid",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0245",
+        "SB-0567"
+      ],
+      "basis": "SB-0566: while a list names the client, the receipt’s signer is held as gate 4 holds the client’s requests, at the level of a list that names it (SB-0641): State A’s list names Client V at MediumDevice, and the receipt is signed with `client-v-low`, LowDevice: the certificate check fails, signature-invalid; SB-0567: reported to the client’s fault-reports address.",
+      "context": "receipt",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-13"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "signer": "client-v-low"
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "signature-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-137",
+      "title": "The receipt of a check-out signed with a certificate below any former level is accepted once no list names the client",
+      "role": "ois",
+      "kind": "receipt",
+      "covers": [
+        "SB-0566",
+        "SB-0245"
+      ],
+      "basis": "SB-0566: the receipt’s signer is held to the anchors alone once no list names the client: the OIS holds no list that names Client V, so `client-v-low`, LowDevice, under State A’s CA, passes; the lease end is the receipt’s own iat and it names no operators, as a check-out’s receipt does (SB-0564): accepted.",
+      "context": "receipt",
+      "context_set": {
+        "lists": []
+      },
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "response": {
+        "base": "ci-receipt",
+        "signer": "client-v-low",
+        "set": {
+          "lease_until": "$T+1"
+        },
+        "delete": [
+          "operators"
+        ]
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "expected": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "id": "TV-CI-138",
+      "title": "When the statement of the only state that lists the client does not count, its data-client list counts for nothing: the check-in is refused at step 3",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0522",
+        "SB-0558",
+        "SB-0521"
+      ],
+      "basis": "SB-0522, decision 0065 point 4: an authority’s data-client list counts only while the receiver holds a statement of that authority that counts; State A’s statement here is signed by a certificate under State B’s CA, which State A’s configuration does not name (SB-0521), so it does not count and neither does State A’s list, as if it had never been fetched: no list names Client V; SB-0558: a client that no list names refuses every check-in but a check-out: 401 unauthenticated, unsigned, at step 3, class Stop (SB-0562).",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-forged"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "lists": [
+          "authority-a-clients-12"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 3
+      }
+    },
+    {
+      "id": "TV-CI-139",
+      "title": "In the same context a check-out is accepted: it is judged on identity only",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0578",
+        "SB-0558",
+        "SB-0522"
+      ],
+      "basis": "SB-0578: a check-out is checked for identity only, at no minimum level, with no check of its OIS policy: no list names Client V (State A’s list counts for nothing without a statement that counts, SB-0522), and the check-out is still accepted, its receipt giving the client’s own iat as its lease end and naming no operators (SB-0579); no list is consulted, so allowed_by is empty.",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-forged"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "lists": [
+          "authority-a-clients-12"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x-out"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": true,
+        "receipt": {
+          "lease_until": "$T",
+          "operators": [],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-CI-140",
+      "role": "ois",
+      "kind": "receipt",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "title": "A receipt that gives an operator another freshness than the check-in gave it is discarded as content-invalid",
+      "covers": [
+        "SB-0564",
+        "SB-0567"
+      ],
+      "basis": "SB-0564: the receipt’s operators are those the check-in named, compared as whole entries, each with the `freshness_s` the check-in gave it: the check-in gives Operator B 120 s and the receipt 60 s, the same IDs: content-invalid; SB-0567: reported to the client’s fault-reports address.",
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "operators": [
+            {
+              "id": "urn:sb:test:operator-a"
+            },
+            {
+              "id": "urn:sb:test:operator-b",
+              "freshness_s": 60
+            }
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": {
+          "code": "content-invalid",
+          "to": "https://client-v.example.test/statebridge/v0/fault-reports"
+        }
+      }
+    },
+    {
+      "id": "TV-CI-141",
+      "role": "ois",
+      "kind": "receipt",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "answered_from": "https://client-v.example.test/statebridge/v0/check-ins",
+      "title": "A receipt that gives the check-in’s operators whole, in another order, is accepted",
+      "covers": [
+        "SB-0564",
+        "SB-0566"
+      ],
+      "basis": "SB-0564: the operators are compared as whole entries, in any order: the receipt gives Operator B with its 120 s first and Operator A second, as the check-in gave them: accepted.",
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "operators": [
+            {
+              "id": "urn:sb:test:operator-b",
+              "freshness_s": 120
+            },
+            {
+              "id": "urn:sb:test:operator-a"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "id": "TV-CI-142",
+      "role": "ois",
+      "kind": "receipt",
+      "context": "receipt",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "answered_from": "https://client-v.example.test/check-ins",
+      "title": "No fault report is sent when the check-in went to an address that does not end in the check-in path",
+      "covers": [
+        "SB-0567"
+      ],
+      "basis": "SB-0567: the fault report goes to the check-in address less `/statebridge/v0/check-ins`, and none is sent when the address the check-in went to does not end in that path: the receipt fails its checks (its lease end is not the check-in’s) but the check-in went to https://client-v.example.test/check-ins: discarded, `\"fault_report\": null`.",
+      "response": {
+        "base": "ci-receipt",
+        "set": {
+          "lease_until": "$T+1"
+        }
+      },
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": null
+      }
+    },
+    {
+      "id": "TV-CI-143",
+      "title": "The highest version is the highest by number, whatever the order of the manifest",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-1321"
+      ],
+      "basis": "SB-1321: the OIS uses the highest version both accept, the highest of the client’s latest manifest that the OIS supports, by core major and then core minor, whatever the manifest’s order: the client’s entry lists core 0.0 before core 0.1, both preferred, and OIS X supports core 0.0 and core 0.1 (its context names both, and it writes a message in a version it names among those it supports, SB-1310): the check-in owed is written in core 0.1. State A’s list also names Client W, whose entry lists core 0.0 only: its check-in is owed in core 0.0.",
+      "context": "plan",
+      "context_set": {
+        "lists": [
+          "ci-a-versions"
+        ],
+        "supported_versions": [
+          {
+            "core": "0.0"
+          },
+          {
+            "core": "0.1"
+          }
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.1"
+            }
+          },
+          {
+            "client": "urn:sb:test:client-w",
+            "addresses": [
+              "https://client-w.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    },
+    {
+      "id": "TV-CI-144",
+      "title": "A receipt echoes the operators whole, each with its freshness",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0565",
+        "SB-0564"
+      ],
+      "basis": "SB-0565 with SB-0564: a check-in whose operators carry a `freshness_s` (Operator B, 120 s) is accepted, and the receipt records the operators it was given, whole, `operator_entries`, each with its `freshness_s`.",
+      "context": "base",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "operator_entries": [
+            {
+              "id": "urn:sb:test:operator-a"
+            },
+            {
+              "id": "urn:sb:test:operator-b",
+              "freshness_s": 120
+            }
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TV-CI-145",
+      "title": "A check-in is written only in a version the OIS names among those it supports",
+      "role": "ois",
+      "kind": "check-in-plan",
+      "covers": [
+        "SB-1321",
+        "SB-1310"
+      ],
+      "basis": "SB-1321 with SB-1310: the client’s manifest lists core 0.0 then core 0.1, both preferred, and OIS X names core 0.0 alone among the versions it supports: it writes the check-in in a version it names, core 0.0, not in core 0.1.",
+      "context": "plan",
+      "context_set": {
+        "lists": [
+          "ci-a-versions"
+        ]
+      },
+      "expected": {
+        "outcome": "plan",
+        "check_ins": [
+          {
+            "client": "urn:sb:test:client-v",
+            "addresses": [
+              "https://client-v.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          },
+          {
+            "client": "urn:sb:test:client-w",
+            "addresses": [
+              "https://client-w.example.test/statebridge/v0/check-ins"
+            ],
+            "operators": [
+              "urn:sb:test:operator-a"
+            ],
+            "compliance": false,
+            "version": {
+              "core": "0.0"
+            }
+          }
+        ],
+        "check_outs": []
+      }
+    }
+  ]
+}

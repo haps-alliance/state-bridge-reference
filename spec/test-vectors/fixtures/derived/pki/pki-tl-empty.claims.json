@@ -1,0 +1,12 @@
+{
+  "iss": "urn:sb:test:tester-t",
+  "list": "revocations",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "seq": 1,
+  "iat": 1793624400,
+  "exp": 1793714400,
+  "jtis": [],
+  "series": []
+}

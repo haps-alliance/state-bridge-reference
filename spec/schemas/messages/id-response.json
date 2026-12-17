@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Identification response claims (typ sb-id-response+jwt)",
+  "description": "An OIS's signed answer to an identification query (section 7; design 7.27, 7.28): the area answer's envelope without the area applied, as the design's example shows, then exactly one result per ID asked, the flight IDs first, then the cooperative-zone IDs, each in the request's order. An ID the client may not see, the OIS does not know, of an operator the client's latest receipt does not record, or that has ended is not-available (decision 0045), with nothing more. Fields a receiver does not know are ignored (design 13.3).",
+  "type": "object",
+  "required": [
+    "iss",
+    "aud",
+    "iat",
+    "jti",
+    "sb_ver",
+    "request",
+    "relied_on",
+    "accepted",
+    "warnings",
+    "results"
+  ],
+  "properties": {
+    "iss": {
+      "$ref": "../common/participant-id.json"
+    },
+    "aud": {
+      "$ref": "../common/participant-id.json"
+    },
+    "iat": {
+      "$ref": "../common/numeric-date.json"
+    },
+    "jti": {
+      "$ref": "../common/uuid.json"
+    },
+    "sb_ver": {
+      "$ref": "../common/sb-ver.json"
+    },
+    "request": {
+      "$ref": "area-response.json#/properties/request"
+    },
+    "relied_on": {
+      "$ref": "../common/relied-on.json"
+    },
+    "accepted": {
+      "$ref": "area-response.json#/properties/accepted"
+    },
+    "warnings": {
+      "type": "array",
+      "description": "credential-rejected for each authorization that does not count, and region-dropped for each region of a chain the cut removes or a delegation names beyond its credential, with that region and the authorization's jti; never a warning about an ID, and never truncated (section 7).",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "../common/warning.json"
+          },
+          {
+            "properties": {
+              "code": {
+                "not": {
+                  "const": "truncated"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "code": {
+                  "const": "region-dropped"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "region",
+                "jti"
+              ],
+              "not": {
+                "required": [
+                  "index"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/result"
+      }
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "flight_id"
+          ],
+          "not": {
+            "required": [
+              "zone_id"
+            ]
+          }
+        },
+        {
+          "required": [
+            "zone_id"
+          ],
+          "not": {
+            "required": [
+              "flight_id"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "flight_id": {
+          "$ref": "../common/uuid.json"
+        },
+        "zone_id": {
+          "$ref": "../common/uuid.json"
+        },
+        "status": {
+          "enum": [
+            "identified",
+            "not-available"
+          ]
+        },
+        "by": {
+          "enum": [
+            "position",
+            "cooperative-zone"
+          ],
+          "description": "For a flight: position when its latest position passes, else cooperative-zone."
+        },
+        "credentials": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common/uuid.json"
+          },
+          "description": "Every root credential covering the ID, by jti, in the order of the request (decision 0008)."
+        },
+        "identification": {
+          "$ref": "../payloads/identification.json"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "identified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "credentials",
+              "identification"
+            ]
+          },
+          "else": {
+            "properties": {
+              "by": false,
+              "credentials": false,
+              "identification": false
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "flight_id"
+            ],
+            "properties": {
+              "status": {
+                "const": "identified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "by"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "zone_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "by": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

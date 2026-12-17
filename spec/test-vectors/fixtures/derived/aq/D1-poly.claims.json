@@ -1,0 +1,41 @@
+{
+  "iss": "urn:sb:test:entity-e",
+  "sub": "urn:sb:test:client-v",
+  "jti": "6369bd6a-6609-4b6c-972a-b919dbf0a25c",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "series": "a1cdfa8a-4abf-43f6-9b97-7323e684fd51",
+  "parent": "624a2267-1f91-4f13-9e3c-7522923a22ff",
+  "purpose": "state-bridge",
+  "iat": 1792540800,
+  "nbf": 1792540800,
+  "exp": 1795132800,
+  "airspace": {
+    "polygons": [
+      {
+        "vertices": [
+          {
+            "lat": -1.0,
+            "lng": 1.0
+          },
+          {
+            "lat": -1.0,
+            "lng": 5.0
+          },
+          {
+            "lat": 3.0,
+            "lng": 5.0
+          },
+          {
+            "lat": 3.0,
+            "lng": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "scopes": [
+    "positions"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NumericDate",
+  "description": "A JWT NumericDate: whole seconds since 1970-01-01T00:00:00Z, UTC (RFC 7519). Envelope times only; payload times follow the payload formats.",
+  "type": "integer",
+  "minimum": 0,
+  "maximum": 9007199254740991
+}

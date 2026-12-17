@@ -1,0 +1,13 @@
+{
+  "iss": "urn:sb:test:ois-x",
+  "aud": "urn:sb:test:client-v",
+  "iat": 1793628003,
+  "jti": "19dcba7a-131b-4b59-9237-022997a7c89d",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "request": {
+    "jti": "ec2fd4be-7987-423d-820b-f88db590d618",
+    "sha256": "vyy173NewVb4LTu4jfjgPnzOoyci7yv7ylpuoBJH-2Q"
+  }
+}

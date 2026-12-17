@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Area response claims (typ sb-area-response+jwt)",
+  "description": "An OIS's signed answer to an area query (section 6): bound to the request, stating the area applied and everything dropped, then the flights and cooperative zones. Fields a receiver does not know are ignored (design 13.3).",
+  "type": "object",
+  "required": [
+    "iss",
+    "aud",
+    "iat",
+    "jti",
+    "sb_ver",
+    "request",
+    "relied_on",
+    "area_applied",
+    "accepted",
+    "warnings",
+    "operators",
+    "truncated",
+    "next_poll_s"
+  ],
+  "properties": {
+    "iss": {
+      "$ref": "../common/participant-id.json"
+    },
+    "aud": {
+      "$ref": "../common/participant-id.json"
+    },
+    "iat": {
+      "$ref": "../common/numeric-date.json"
+    },
+    "jti": {
+      "$ref": "../common/uuid.json"
+    },
+    "sb_ver": {
+      "$ref": "../common/sb-ver.json"
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "jti",
+        "sha256"
+      ],
+      "properties": {
+        "jti": {
+          "$ref": "../common/uuid.json"
+        },
+        "sha256": {
+          "$ref": "../common/sha256.json"
+        }
+      }
+    },
+    "boundary_map": {
+      "description": "The boundary-map version the request names, in which its named regions were read; absent when the request names none (decisions 0006, 0033).",
+      "$ref": "../common/boundary-map-version.json"
+    },
+    "relied_on": {
+      "$ref": "../common/relied-on.json"
+    },
+    "area_applied": {
+      "type": "object",
+      "required": [
+        "items",
+        "chains"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "One entry per request item, in the request's order; empty for the wildcard all.",
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "status"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "enum": [
+                  "kept",
+                  "partial",
+                  "dropped"
+                ]
+              },
+              "reason": {
+                "$ref": "../common/code.json",
+                "description": "Why a dropped item was dropped: outside-authorization or capped in V0; another code of the form is valid (decision 0064)."
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "dropped"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "reason"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "chains": {
+          "type": "array",
+          "minItems": 1,
+          "description": "One entry per valid chain answered for: its authorizations in chain order, whose airspace the client holds; the regions every link grants by name after the cut to its authority's statement; the regions that cut removed; and the boundary-map version the chain was evaluated in.",
+          "items": {
+            "type": "object",
+            "required": [
+              "authorizations",
+              "regions",
+              "capped",
+              "boundary_map"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "authorizations": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "items": {
+                  "$ref": "../common/uuid.json"
+                }
+              },
+              "regions": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "../payloads/region-ref.json"
+                }
+              },
+              "capped": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "../payloads/region-ref.json"
+                }
+              },
+              "boundary_map": {
+                "description": "The version this chain's named regions were evaluated in: the request's when the chain's credential authority's statement pins it, else that statement's current one (decision 0033).",
+                "$ref": "../common/boundary-map-version.json"
+              }
+            }
+          }
+        }
+      }
+    },
+    "accepted": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every authorization that counted, credentials and delegations, by jti with its expiry.",
+      "items": {
+        "type": "object",
+        "required": [
+          "jti",
+          "exp"
+        ],
+        "properties": {
+          "jti": {
+            "$ref": "../common/uuid.json"
+          },
+          "exp": {
+            "$ref": "../common/numeric-date.json"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/warning.json"
+      }
+    },
+    "operators": {
+      "type": "array",
+      "description": "Each operator of the client's latest receipt, with whether the OIS's picture of it is complete, and if not, since when it is sure of it.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "complete"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "../common/participant-id.json"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "since": {
+            "$ref": "../common/numeric-date.json"
+          }
+        },
+        "if": {
+          "properties": {
+            "complete": {
+              "const": false
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "since"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "since"
+            ]
+          }
+        }
+      }
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "next_poll_s": {
+      "type": "integer",
+      "minimum": 5
+    },
+    "continuation": {
+      "description": "Reserved for pagination in a later version (design 6.62, 15.8). Never sent in V0."
+    },
+    "flights": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": [
+          "credentials",
+          "position"
+        ],
+        "properties": {
+          "credentials": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Every root credential covering the flight, by jti, in the request's order (decision 0008).",
+            "items": {
+              "$ref": "../common/uuid.json"
+            }
+          },
+          "position": {
+            "$ref": "../payloads/position.json"
+          }
+        }
+      }
+    },
+    "cooperative_zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "extends_beyond",
+          "zone"
+        ],
+        "properties": {
+          "extends_beyond": {
+            "type": "boolean"
+          },
+          "zone": {
+            "$ref": "../payloads/cooperative-zone.json"
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "truncated": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "warnings": {
+        "contains": {
+          "type": "object",
+          "required": [
+            "code"
+          ],
+          "properties": {
+            "code": {
+              "const": "truncated"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "pki": {
+    "message_signing_eku": "1.2.3",
+    "levels": {
+      "Low": "1.2.3.1",
+      "High": "1.2.3.2"
+    }
+  }
+}

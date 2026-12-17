@@ -1,0 +1,79 @@
+{
+  "id": "TV-LIST-034",
+  "title": "A boundary-map file whose SHA-256 matches the statement’s pin and the hash the receiver configured is used",
+  "role": "ois",
+  "kind": "boundary-map",
+  "covers": [
+    "SB-0526"
+  ],
+  "basis": "SB-0526: used for a statement’s pin only when its SHA-256 matches that pin; SB-0536: and the hash configured for the version, which is bm-1’s here.",
+  "time": 1793628000,
+  "input": {
+    "fetched_from": "https://maps.example.test/boundary-maps/bm-1.json",
+    "body": "{\n  \"version\": \"bm-1\",\n  \"regions\": [\n    {\n      \"region\": \"XAAA\",\n      \"state\": \"xa\",\n      \"shape\": [\n        {\n          \"vertices\": [\n            {\n              \"lat\": 0.0,\n              \"lng\": 0.0\n            },\n            {\n              \"lat\": 0.0,\n              \"lng\": 2.0\n            },\n            {\n              \"lat\": 2.0,\n              \"lng\": 2.0\n            },\n            {\n              \"lat\": 2.0,\n              \"lng\": 0.0\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"region\": \"XAAB\",\n      \"state\": \"xa\",\n      \"shape\": [\n        {\n          \"vertices\": [\n            {\n              \"lat\": 0.0,\n              \"lng\": 2.0\n            },\n            {\n              \"lat\": 0.0,\n              \"lng\": 4.0\n            },\n            {\n              \"lat\": 2.0,\n              \"lng\": 4.0\n            },\n            {\n              \"lat\": 2.0,\n              \"lng\": 2.0\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"region\": \"XAAC\",\n      \"state\": \"xa\",\n      \"shape\": [\n        {\n          \"vertices\": [\n            {\n              \"lat\": 2.0,\n              \"lng\": 0.0\n            },\n            {\n              \"lat\": 2.0,\n              \"lng\": 2.0\n            },\n            {\n              \"lat\": 4.0,\n              \"lng\": 2.0\n            },\n            {\n              \"lat\": 4.0,\n              \"lng\": 0.0\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"region\": \"XBBA\",\n      \"state\": \"xb\",\n      \"shape\": [\n        {\n          \"vertices\": [\n            {\n              \"lat\": 0.0,\n              \"lng\": -2.0\n            },\n            {\n              \"lat\": 0.0,\n              \"lng\": 0.0\n            },\n            {\n              \"lat\": 2.0,\n              \"lng\": 0.0\n            },\n            {\n              \"lat\": 2.0,\n              \"lng\": -2.0\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}\n"
+  },
+  "context": {
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-12.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "held_copies": [],
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "used",
+    "held": {
+      "version": "bm-1",
+      "sha256": "XRHaQ77yTgdW3TfbUxYldBItFqZcSeP4soB-GuK9M-I"
+    }
+  }
+}

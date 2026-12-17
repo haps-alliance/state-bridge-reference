@@ -1,0 +1,4 @@
+{
+  "about": "The disagreements still open between the reference implementation and the test vectors, for the working group to rule on. Each entry is described in the working group’s agreement report. A vector listed here still runs: the harness prints its differences, fails if it passes, and fails under --strict while any entry is open.",
+  "open": []
+}

@@ -1,0 +1,145 @@
+{
+  "operators": [
+    {
+      "id": "urn:sb:test:operator-a",
+      "complete": true
+    },
+    {
+      "id": "urn:sb:test:operator-b",
+      "complete": false,
+      "since": 1793627280
+    }
+  ],
+  "flights": [
+    {
+      "name": "G1",
+      "flight_id": "631c3219-23e2-4c15-be56-147a0d5c8f4b",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "631c3219-23e2-4c15-be56-147a0d5c8f4b",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 1.5006,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-G1"
+        }
+      }
+    },
+    {
+      "name": "G2",
+      "flight_id": "d30f0eaf-4d21-47be-90b7-19f2dbabc463",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "d30f0eaf-4d21-47be-90b7-19f2dbabc463",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 1.5018,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-G2"
+        }
+      }
+    },
+    {
+      "name": "G3",
+      "flight_id": "5d981320-2341-4949-9e4b-fa54c27a0aa9",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "5d981320-2341-4949-9e4b-fa54c27a0aa9",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 1.0,
+          "lng": 3.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-G3"
+        }
+      }
+    }
+  ],
+  "cooperative_zones": []
+}

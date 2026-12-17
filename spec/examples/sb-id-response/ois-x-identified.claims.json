@@ -1,0 +1,141 @@
+{
+  "iss": "urn:sb:test:ois-x",
+  "aud": "urn:sb:test:client-v",
+  "iat": 1793628031,
+  "jti": "14857cff-a7f1-4cca-b667-935c658d23d1",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "request": {
+    "jti": "e78a5cb5-59b0-4099-8659-58afb8b802c0",
+    "sha256": "YLv9ux1TOVhXKlmq1lfmBSJDomTicIPHJc-Duek5_ww"
+  },
+  "relied_on": {
+    "authority_statements": [
+      {
+        "issuer": "urn:sb:test:authority-a",
+        "seq": 7
+      }
+    ],
+    "client_lists": [
+      {
+        "issuer": "urn:sb:test:authority-a",
+        "seq": 12
+      }
+    ],
+    "revocation_lists": [
+      {
+        "issuer": "urn:sb:test:authority-a",
+        "seq": 31
+      },
+      {
+        "issuer": "urn:sb:test:entity-e",
+        "seq": 4
+      }
+    ],
+    "crls": [
+      {
+        "issuer": "CN=TEST-ONLY State Bridge Root CA,O=State Bridge TEST,C=XX",
+        "number": 3
+      },
+      {
+        "issuer": "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA",
+        "number": 118
+      }
+    ]
+  },
+  "accepted": [
+    {
+      "jti": "994d0bfd-40b3-445b-ba09-2547740d9535",
+      "exp": 1793923200
+    },
+    {
+      "jti": "9d17eb9e-5e98-4a1a-a23e-33b72cee2c97",
+      "exp": 1795132800
+    }
+  ],
+  "warnings": [],
+  "results": [
+    {
+      "flight_id": "148e5008-b74e-4ae6-b8a8-56e8d1c18cd4",
+      "status": "identified",
+      "by": "position",
+      "credentials": [
+        "994d0bfd-40b3-445b-ba09-2547740d9535"
+      ],
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-001",
+          "icao_address": "ABC001"
+        }
+      }
+    },
+    {
+      "flight_id": "ecf0fc91-2a3d-402c-bbc7-21aac352e974",
+      "status": "identified",
+      "by": "cooperative-zone",
+      "credentials": [
+        "994d0bfd-40b3-445b-ba09-2547740d9535"
+      ],
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-003",
+          "icao_address": "ABC003"
+        }
+      }
+    },
+    {
+      "flight_id": "6469ca4f-7d07-4559-8d8b-1a7b24f535b4",
+      "status": "not-available"
+    },
+    {
+      "zone_id": "fcf69b8c-5fab-41e7-af65-469e7c0e456e",
+      "status": "identified",
+      "credentials": [
+        "994d0bfd-40b3-445b-ba09-2547740d9535"
+      ],
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-001",
+          "icao_address": "ABC001"
+        }
+      }
+    }
+  ]
+}

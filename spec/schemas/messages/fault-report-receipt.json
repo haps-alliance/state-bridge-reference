@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fault report receipt claims (typ sb-fault-report-receipt+jwt)",
+  "description": "The signed receipt for a fault report its receiver accepts, sent with 202 and bound to the report by its jti and SHA-256 (section 9; design 9.33). Fields a receiver does not know are ignored (design 13.3).",
+  "type": "object",
+  "required": ["iss", "aud", "iat", "jti", "sb_ver", "request"],
+  "properties": {
+    "iss": {"$ref": "../common/participant-id.json"},
+    "aud": {"$ref": "../common/participant-id.json"},
+    "iat": {"$ref": "../common/numeric-date.json"},
+    "jti": {"$ref": "../common/uuid.json"},
+    "sb_ver": {"$ref": "../common/sb-ver.json"},
+    "request": {"$ref": "area-response.json#/properties/request", "description": "The fault report answered: its jti and the SHA-256 of its compact JWS."}
+  }
+}

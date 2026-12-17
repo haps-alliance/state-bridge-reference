@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Check-in and check-out claims (typ sb-check-in+jwt)",
+  "description": "An OIS's signed message telling a data client it has traffic in the client's regions, for a 24 h lease (section 5; design 5.28 to 5.31). A check-out is a check-in carrying check_out true and only the claims every message carries: the check-in's other claims are absent, not optional (decision 0011). Fields a receiver does not know are ignored (design 13.3).",
+  "type": "object",
+  "required": ["iss", "aud", "iat", "jti", "sb_ver"],
+  "properties": {
+    "iss": {"$ref": "../common/participant-id.json", "description": "The OIS."},
+    "aud": {"$ref": "../common/participant-id.json", "description": "The data client."},
+    "iat": {"$ref": "../common/numeric-date.json"},
+    "jti": {"$ref": "../common/uuid.json"},
+    "sb_ver": {"$ref": "../common/sb-ver.json"},
+    "lease_until": {"$ref": "../common/numeric-date.json", "description": "The lease end: exactly iat plus 24 h."},
+    "endpoints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {"$ref": "../common/https-url.json"},
+      "description": "The OIS's base addresses, in failover order. Which hosts and ports are allowed is in the requirements (design 5.31)."
+    },
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "../common/sb-ver.json"},
+      "description": "The versions the OIS supports, without status or sunset."
+    },
+    "credentials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "../common/compact-jws.json"},
+      "description": "Compliance certificates, typ sb-compliance+jwt, each as a compact JWS string."
+    },
+    "operators": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {"$ref": "../common/participant-id.json"},
+          "freshness_s": {"type": "integer", "minimum": 1, "description": "The operator's default expected minimum freshness, which each position overrides."}
+        }
+      },
+      "description": "Each operator the OIS answers for that has a flight or cooperative zone inside the client's regions, each as its own shape."
+    },
+    "contacts": {"$ref": "../common/contacts.json"},
+    "check_out": {"const": true}
+  },
+  "if": {"required": ["check_out"]},
+  "then": {
+    "properties": {
+      "lease_until": false,
+      "endpoints": false,
+      "versions": false,
+      "credentials": false,
+      "operators": false,
+      "contacts": false
+    }
+  },
+  "else": {"required": ["lease_until", "endpoints", "versions", "operators", "contacts"]}
+}

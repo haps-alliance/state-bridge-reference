@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Warning",
+  "description": "One item a signed answer dropped, so nothing is dropped silently. V0 has three warnings (design 9.12): region-dropped, for a request item or a chain's region; credential-rejected, for one authorization; truncated, with the count of flights left out. A warning of another code is valid when its code is of the form of code.json: a later minor may add one, and a receiver that does not know it counts the answer as answered in part (design 13.7; decision 0064).",
+  "type": "object",
+  "required": [
+    "code"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "code": {
+          "const": "region-dropped"
+        },
+        "reason": {
+          "$ref": "code.json",
+          "description": "Why it was dropped: outside-authorization or capped in V0; another code of the form is valid, since a later minor may add one (decision 0064)."
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The request item dropped, by its position in the query's areas."
+        },
+        "region": {
+          "$ref": "../payloads/region-ref.json"
+        },
+        "jti": {
+          "$ref": "uuid.json",
+          "description": "For a chain's region the cut to its authority's statement removed: the credential that granted it; for a region a delegation names beyond its credential: the delegation."
+        }
+      },
+      "required": [
+        "code",
+        "reason"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "index"
+          ]
+        },
+        {
+          "required": [
+            "region",
+            "jti"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "properties": {
+            "code": {
+              "const": "credential-rejected"
+            }
+          },
+          "required": [
+            "code"
+          ]
+        },
+        {
+          "$ref": "rejected-authorization.json"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "code": {
+          "const": "truncated"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The number of flights left out."
+        }
+      },
+      "required": [
+        "code",
+        "count"
+      ]
+    },
+    {
+      "properties": {
+        "code": {
+          "$ref": "code.json",
+          "not": {
+            "enum": [
+              "region-dropped",
+              "credential-rejected",
+              "truncated"
+            ]
+          },
+          "description": "A code of a later minor: the three above keep their own fields."
+        }
+      },
+      "required": [
+        "code"
+      ]
+    }
+  ]
+}

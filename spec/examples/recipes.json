@@ -1,0 +1,346 @@
+{
+  "about": "The examples of the specification, one valid example of each object, built by make regen into <typ>/<name>.claims.json and <name>.jws, signed with the TEST-ONLY PKI of spec/test-vectors/. Placeholders are those of the test world (spec/test-vectors/fixtures/world.json). make schemas checks each example against its schema and its signature, and each area or identification answer that names its request (answers) against the verifier: the request is answered in the base context of the suite and at its time, and the flights, cooperative zones, items, chains, accepted authorizations, warnings, operators, truncated, relied_on (and, for identification, the results: ID, status, credentials and how it was found) must be what the example claims.",
+  "examples": [
+    {
+      "name": "client-v-two-regions",
+      "typ": "sb-area-query+jwt",
+      "signer": "client-v",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T",
+        "exp": "$T+30",
+        "jti": "$uuid:example-request",
+        "sb_ver": {"core": "0.0"},
+        "cycle_id": "$uuid:example-cycle",
+        "authorizations": ["$jws:C1", "$jws:D1"],
+        "query": {
+          "areas": [{"region": "XAAA"}, {"region": "XAAC"}],
+          "boundary_map": "bm-1",
+          "content": {"positions": true, "cooperative_zones": true},
+          "label": "State A en-route display"
+        }
+      }
+    },
+    {
+      "name": "ois-x-one-region-kept",
+      "typ": "sb-area-response+jwt",
+      "signer": "ois-x",
+      "answers": "client-v-two-regions",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T+1",
+        "jti": "$uuid:example-response",
+        "sb_ver": {"core": "0.0"},
+        "request": {"jti": "$request_jti", "sha256": "$sha256:request"},
+        "boundary_map": "bm-1",
+        "relied_on": {
+          "authority_statements": [{"issuer": "urn:sb:test:authority-a", "seq": 7}],
+          "client_lists": [{"issuer": "urn:sb:test:authority-a", "seq": 12}],
+          "revocation_lists": [{"issuer": "urn:sb:test:authority-a", "seq": 31}, {"issuer": "urn:sb:test:entity-e", "seq": 4}],
+          "crls": [{"issuer": "$subject:root-ca", "number": 3}, {"issuer": "$subject:state-a-ca", "number": 118}]
+        },
+        "area_applied": {
+          "items": [{"index": 0, "status": "kept"}, {"index": 1, "status": "dropped", "reason": "outside-authorization"}],
+          "chains": [{"authorizations": ["$jti:C1", "$jti:D1"], "regions": ["XAAA", "XAAB"], "capped": [], "boundary_map": "bm-1"}]
+        },
+        "accepted": [{"jti": "$jti:C1", "exp": 1793923200}, {"jti": "$jti:D1", "exp": 1795132800}],
+        "warnings": [{"code": "region-dropped", "reason": "outside-authorization", "index": 1, "region": "XAAC"}],
+        "operators": [
+          {"id": "urn:sb:test:operator-a", "complete": true},
+          {"id": "urn:sb:test:operator-b", "complete": false, "since": 1793627280}
+        ],
+        "truncated": false,
+        "next_poll_s": 10,
+        "flights": [
+          {"credentials": ["$jti:C1"], "position": "$position:F1"}
+        ],
+        "cooperative_zones": [
+          {"extends_beyond": true, "zone": "$cooperative_zone:CA1"}
+        ]
+      }
+    },
+    {
+      "name": "credential-invalid",
+      "typ": "sb-problem+jwt",
+      "signer": "ois-x",
+      "answers": "client-v-two-regions",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T+1",
+        "jti": "$uuid:example-problem",
+        "sb_ver": {"core": "0.0"},
+        "request": {"jti": "$request_jti", "sha256": "$sha256:request"},
+        "relied_on": {
+          "authority_statements": [{"issuer": "urn:sb:test:authority-a", "seq": 7}],
+          "client_lists": [{"issuer": "urn:sb:test:authority-a", "seq": 12}],
+          "revocation_lists": [{"issuer": "urn:sb:test:authority-a", "seq": 32}, {"issuer": "urn:sb:test:entity-e", "seq": 4}],
+          "crls": [{"issuer": "$subject:root-ca", "number": 3}, {"issuer": "$subject:state-a-ca", "number": 118}]
+        },
+        "problem": {
+          "type": "urn:sb:problem:credential-invalid",
+          "status": 403,
+          "title": "No valid authorization chain",
+          "rejected": [
+            {"index": 0, "jti": "$jti:C1", "reason": "revoked"},
+            {"index": 1, "jti": "$jti:D1", "reason": "no-valid-parent"}
+          ]
+        }
+      }
+    },
+    {"name": "credential-c1", "typ": "sb-authorization+jwt", "fixture": "C1"},
+    {"name": "delegation-d1", "typ": "sb-authorization+jwt", "fixture": "D1"},
+    {"name": "authority-statement", "typ": "sb-list+jwt", "fixture": "state-a-statement-7"},
+    {"name": "data-client-list", "typ": "sb-list+jwt", "fixture": "authority-a-clients-12"},
+    {"name": "data-client-list-another-state", "typ": "sb-list+jwt", "fixture": "authority-b-clients-5"},
+    {"name": "data-client-list-naming-client-list", "typ": "sb-list+jwt", "fixture": "authority-b-clients-6"},
+    {"name": "entity-client-list", "typ": "sb-list+jwt", "fixture": "entity-e-clients-1"},
+    {"name": "revocation-list", "typ": "sb-list+jwt", "fixture": "authority-a-revocations-32"},
+    {
+      "name": "client-v-identify",
+      "typ": "sb-id-query+jwt",
+      "signer": "client-v",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T+30",
+        "exp": "$T+60",
+        "jti": "$uuid:example-id-query",
+        "sb_ver": {"core": "0.0"},
+        "authorizations": ["$jws:C1", "$jws:D3"],
+        "query": {
+          "flight_ids": ["$flight:F1", "$flight:F3", "$uuid:unknown-flight"],
+          "zone_ids": ["$area:CA1"],
+          "label": "State A en-route display"
+        }
+      }
+    },
+    {
+      "name": "ois-x-identified",
+      "typ": "sb-id-response+jwt",
+      "signer": "ois-x",
+      "answers": "client-v-identify",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T+31",
+        "jti": "$uuid:example-id-response",
+        "sb_ver": {"core": "0.0"},
+        "request": {"jti": "$request_jti", "sha256": "$sha256:request"},
+        "relied_on": {
+          "authority_statements": [{"issuer": "urn:sb:test:authority-a", "seq": 7}],
+          "client_lists": [{"issuer": "urn:sb:test:authority-a", "seq": 12}],
+          "revocation_lists": [{"issuer": "urn:sb:test:authority-a", "seq": 31}, {"issuer": "urn:sb:test:entity-e", "seq": 4}],
+          "crls": [{"issuer": "$subject:root-ca", "number": 3}, {"issuer": "$subject:state-a-ca", "number": 118}]
+        },
+        "accepted": [{"jti": "$jti:C1", "exp": 1793923200}, {"jti": "$jti:D3", "exp": 1795132800}],
+        "warnings": [],
+        "results": [
+          {
+            "flight_id": "$flight:F1", "status": "identified", "by": "position", "credentials": ["$jti:C1"],
+            "identification": {
+              "schema_version": "0.4",
+              "operator": {"operator_id": "urn:sb:test:operator-a", "name": "Operator A", "state_of_operator": "XA", "contacts": [{"role": "operations_24x7", "email": "operations@operator-a.example.test"}]},
+              "aircraft": {"registration": "TEST-001", "icao_address": "ABC001"}
+            }
+          },
+          {
+            "flight_id": "$flight:F3", "status": "identified", "by": "cooperative-zone", "credentials": ["$jti:C1"],
+            "identification": {
+              "schema_version": "0.4",
+              "operator": {"operator_id": "urn:sb:test:operator-a", "name": "Operator A", "state_of_operator": "XA", "contacts": [{"role": "operations_24x7", "email": "operations@operator-a.example.test"}]},
+              "aircraft": {"registration": "TEST-003", "icao_address": "ABC003"}
+            }
+          },
+          {"flight_id": "$uuid:unknown-flight", "status": "not-available"},
+          {
+            "zone_id": "$area:CA1", "status": "identified", "credentials": ["$jti:C1"],
+            "identification": {
+              "schema_version": "0.4",
+              "operator": {"operator_id": "urn:sb:test:operator-a", "name": "Operator A", "state_of_operator": "XA", "contacts": [{"role": "operations_24x7", "email": "operations@operator-a.example.test"}]},
+              "aircraft": {"registration": "TEST-001", "icao_address": "ABC001"}
+            }
+          }
+        ]
+      }
+    },
+    {"name": "tester-t-ois-x", "typ": "sb-compliance+jwt", "fixture": "CC1"},
+    {
+      "name": "ois-x-check-in",
+      "typ": "sb-check-in+jwt",
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T-1200",
+        "jti": "$uuid:example-check-in",
+        "sb_ver": {"core": "0.0"},
+        "lease_until": "$T+85200",
+        "endpoints": ["https://ois-x.example.test", "https://ois-x-backup.example.test"],
+        "versions": [{"core": "0.0"}],
+        "credentials": ["$jws:CC1"],
+        "operators": [{"id": "urn:sb:test:operator-a"}, {"id": "urn:sb:test:operator-b", "freshness_s": 120}],
+        "contacts": {"operations": "mailto:operations@ois-x.example.test", "security": "mailto:security@ois-x.example.test"}
+      }
+    },
+    {
+      "name": "client-v-receipt",
+      "typ": "sb-check-in-receipt+jwt",
+      "signer": "client-v",
+      "answers": "ois-x-check-in",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T-1199",
+        "jti": "$uuid:example-receipt",
+        "sb_ver": {"core": "0.0"},
+        "request": {"jti": "$request_jti", "sha256": "$sha256:request"},
+        "lease_until": "$T+85200",
+        "operators": [{"id": "urn:sb:test:operator-a"}, {"id": "urn:sb:test:operator-b", "freshness_s": 120}],
+        "versions": [{"core": "0.0", "status": "preferred"}]
+      }
+    },
+    {
+      "name": "ois-y-check-in",
+      "typ": "sb-check-in+jwt",
+      "signer": "ois-y",
+      "claims": {
+        "iss": "urn:sb:test:ois-y",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T-600",
+        "jti": "$uuid:example-check-in-ois-y",
+        "sb_ver": {"core": "0.0"},
+        "lease_until": "$T+85800",
+        "endpoints": ["https://ois-y.example.test"],
+        "versions": [{"core": "0.0"}],
+        "operators": [{"id": "urn:sb:test:operator-c"}],
+        "contacts": {"operations": "tel:+1-555-0100", "security": "mailto:security@ois-y.example.test"}
+      }
+    },
+    {
+      "name": "ois-not-authorized",
+      "typ": "sb-problem+jwt",
+      "signer": "client-v",
+      "answers": "ois-y-check-in",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-y",
+        "iat": "$T-599",
+        "jti": "$uuid:example-ois-not-authorized",
+        "sb_ver": {"core": "0.0"},
+        "request": {"jti": "$request_jti", "sha256": "$sha256:request"},
+        "relied_on": {
+          "authority_statements": [],
+          "client_lists": [{"issuer": "urn:sb:test:authority-a", "seq": 14}],
+          "revocation_lists": [],
+          "crls": [{"issuer": "$subject:root-ca", "number": 3}, {"issuer": "$subject:trial-ca", "number": 21}]
+        },
+        "problem": {
+          "type": "urn:sb:problem:ois-not-authorized",
+          "status": 403,
+          "title": "No valid compliance certificate",
+          "detail": "State A requires a compliance certificate, and the check-in carries none."
+        }
+      }
+    },
+    {
+      "name": "ois-x-check-out",
+      "typ": "sb-check-in+jwt",
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T+102000",
+        "jti": "$uuid:example-check-out",
+        "sb_ver": {"core": "0.0"},
+        "check_out": true
+      }
+    },
+    {
+      "name": "client-v-check-out-receipt",
+      "typ": "sb-check-in-receipt+jwt",
+      "signer": "client-v",
+      "answers": "ois-x-check-out",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T+102001",
+        "jti": "$uuid:example-check-out-receipt",
+        "sb_ver": {"core": "0.0"},
+        "request": {"jti": "$request_jti", "sha256": "$sha256:request"},
+        "lease_until": "$T+102001",
+        "versions": [{"core": "0.0", "status": "preferred"}]
+      }
+    },
+    {
+      "name": "client-v-content-invalid",
+      "typ": "sb-fault-report+jwt",
+      "signer": "client-v",
+      "answers": "ois-x-one-region-kept",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T+2",
+        "jti": "$uuid:example-fault-report",
+        "sb_ver": {"core": "0.0"},
+        "message": {"jti": "$request_jti", "sha256": "$sha256:request"},
+        "code": "content-invalid",
+        "detail": "One flight lies 0.37 NM outside the area applied, beyond the 0.25 NM tolerance; it was dropped as an anomaly."
+      }
+    },
+    {
+      "name": "ois-x-fault-report-receipt",
+      "typ": "sb-fault-report-receipt+jwt",
+      "signer": "ois-x",
+      "answers": "client-v-content-invalid",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T+3",
+        "jti": "$uuid:example-fault-report-receipt",
+        "sb_ver": {"core": "0.0"},
+        "request": {"jti": "$request_jti", "sha256": "$sha256:request"}
+      }
+    },
+    {
+      "name": "client-v-malformed",
+      "typ": "sb-fault-report+jwt",
+      "signer": "client-v",
+      "answers": "ois-x-one-region-kept",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T+2",
+        "jti": "$uuid:example-fault-report-malformed",
+        "sb_ver": {"core": "0.0"},
+        "message": {"jti": "$request_jti", "sha256": "$sha256:request"},
+        "code": "malformed",
+        "detail": "The answer’s header carries a jku member, which no signed object may have; the answer was discarded."
+      }
+    },
+    {
+      "name": "client-v-endpoints-changed",
+      "typ": "sb-fault-report+jwt",
+      "signer": "client-v",
+      "answers": "ois-x-check-in",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T-1198",
+        "jti": "$uuid:example-endpoints-changed",
+        "sb_ver": {"core": "0.0"},
+        "message": {"jti": "$request_jti", "sha256": "$sha256:request"},
+        "code": "endpoints-changed",
+        "endpoints": ["https://ois-x.example.test", "https://ois-x-backup.example.test"],
+        "detail": "The check-in names https://ois-x-backup.example.test, which Client V has not seen from OIS X."
+      }
+    },
+    {
+      "name": "clock-skew",
+      "unsigned": "problem-details",
+      "body": {"type": "urn:sb:problem:clock-skew", "status": 401, "title": "Issued-at too far from the receiver’s clock", "time": 1793628000}
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "operators": [
+    {
+      "id": "urn:sb:test:operator-a",
+      "complete": true
+    },
+    {
+      "id": "urn:sb:test:operator-b",
+      "complete": true
+    }
+  ],
+  "flights": [
+    {
+      "name": "P1",
+      "flight_id": "5df86601-db89-4422-a4d8-87ea328bab0d",
+      "operator_id": "urn:sb:test:operator-a",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "5df86601-db89-4422-a4d8-87ea328bab0d",
+        "operator_id": "urn:sb:test:operator-a",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": 0.5,
+          "lng": 0.5,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-a",
+          "name": "Operator A",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-a.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-P1"
+        }
+      }
+    },
+    {
+      "name": "P2",
+      "flight_id": "bb8e15d9-7322-432e-9b5b-55021e4cf3e8",
+      "operator_id": "urn:sb:test:operator-b",
+      "position": {
+        "schema_version": "0.4",
+        "flight_id": "bb8e15d9-7322-432e-9b5b-55021e4cf3e8",
+        "operator_id": "urn:sb:test:operator-b",
+        "simulated": false,
+        "timestamp": "2026-11-02T13:59:40Z",
+        "freshness_s": 60,
+        "operational_status": "nominal",
+        "position": {
+          "lat": -0.5,
+          "lng": 1.0,
+          "alt": 18000,
+          "pressure_altitude": 17850,
+          "accuracy_h_m": 50,
+          "accuracy_v_m": 30,
+          "extrapolated": false
+        },
+        "track": 90,
+        "ground_speed": 15,
+        "vertical_speed": 0
+      },
+      "identification": {
+        "schema_version": "0.4",
+        "operator": {
+          "operator_id": "urn:sb:test:operator-b",
+          "name": "Operator B",
+          "state_of_operator": "XA",
+          "contacts": [
+            {
+              "role": "operations_24x7",
+              "email": "operations@operator-b.example.test"
+            }
+          ]
+        },
+        "aircraft": {
+          "registration": "TEST-P2"
+        }
+      }
+    }
+  ],
+  "cooperative_zones": []
+}

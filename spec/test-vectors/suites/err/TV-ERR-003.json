@@ -1,0 +1,84 @@
+{
+  "id": "TV-ERR-003",
+  "title": "A fault report of another typ is malformed at gate 2, unsigned",
+  "role": "ois",
+  "kind": "fault-report",
+  "covers": [
+    "SB-0934",
+    "SB-0931"
+  ],
+  "basis": "SB-0931: the typ is sb-fault-report+jwt; SB-0934 format check at gate 2; SB-0629 by analogy and section 9’s table: wrong typ is 400 malformed, unsigned (SB-0900), class Fix.",
+  "time": 1793628000,
+  "input": {
+    "method": "POST",
+    "path": "/statebridge/v0/fault-reports",
+    "content_type": "application/jose",
+    "remote_address": "198.51.100.7",
+    "body": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWNoZWNrLWluK2p3dCIsIng1YyI6WyJNSUlDcVRDQ0FrK2dBd0lCQWdJQ0FNc3dDZ1lJS29aSXpqMEVBd0l3U3pFTE1Ba0dBMVVFQmhNQ1dFRXhGVEFUQmdOVkJBb01ERk4wWVhSbElFRWdWRVZUVkRFbE1DTUdBMVVFQXd3Y1ZFVlRWQzFQVGt4WklGTjBZWFJsSUVFZ1NYTnpkV2x1WnlCRFFUQWVGdzB5TmpFd01ERXdNREF3TURCYUZ3MHlOakV5TXpBd01EQXdNREJhTUdFeEN6QUpCZ05WQkFZVEFsaEJNUlV3RXdZRFZRUUtEQXhUZEdGMFpTQkJJRlJGVTFReEd6QVpCZ05WQkFzTUVsUkZVMVF0VDA1TVdTQkRiR2xsYm5RZ1ZqRWVNQndHQTFVRUF3d1ZZMnhwWlc1MExYWXVaWGhoYlhCc1pTNTBaWE4wTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFQ0ZreWRDVTdnUStjYmNiTkdZWUhQdXJvMHZPNTBqZ2RDR3REbkZ4dlRCL3BuNTFXa1diR2JIa1ZWMFdpN3F3eVhqV1duYmpSNnFkRmVTcWRBcmtjZzZPQ0FRc3dnZ0VITUF3R0ExVWRFd0VCL3dRQ01BQXdEZ1lEVlIwUEFRSC9CQVFEQWdlQU1CVUdBMVVkSlFRT01Bd0dDaXNHQVFRQjEyc1VBUUV3TmdZRFZSMFJCQzh3TFlZVWRYSnVPbk5pT25SbGMzUTZZMnhwWlc1MExYYUNGV05zYVdWdWRDMTJMbVY0WVcxd2JHVXVkR1Z6ZERBZkJnTlZIU0FFR0RBV01Ba0dCeXNiRUFFQkFBSXdDUVlIS3hzUUFRRUFCVEEzQmdOVkhSOEVNREF1TUN5Z0txQW9oaVpvZEhSd09pOHZjR3RwTG1WNFlXMXdiR1V1ZEdWemRDOXpkR0YwWlMxaExXTmhMbU55YkRBZEJnTlZIUTRFRmdRVTNadnZkMUsxWEtISXlmQlg2by90U2ZTQkxjY3dId1lEVlIwakJCZ3dGb0FVS0VRV2lFK1lTYTA2ZTA2Q09SelN2YVc1cnNVd0NnWUlLb1pJemowRUF3SURTQUF3UlFJaEFKcXl4bWZWYXZlenF4alhWWDZwcjh1bkZJalZZMW4ydGsxcGQ5Y2Jsa0JVQWlCMnpEL2xVRTdmRHpaR0cwMXpTNE8xRWVjREYzMUNlOFdaM2dLUGE2UlZuUT09IiwiTUlJQ1BEQ0NBZU9nQXdJQkFnSUJBakFLQmdncWhrak9QUVFEQWpCU01Rc3dDUVlEVlFRR0V3SllXREVhTUJnR0ExVUVDZ3dSVTNSaGRHVWdRbkpwWkdkbElGUkZVMVF4SnpBbEJnTlZCQU1NSGxSRlUxUXRUMDVNV1NCVGRHRjBaU0JDY21sa1oyVWdVbTl2ZENCRFFUQWVGdzB5TmpBeE1ERXdNREF3TURCYUZ3MHlPVEF4TURFd01EQXdNREJhTUVzeEN6QUpCZ05WQkFZVEFsaEJNUlV3RXdZRFZRUUtEQXhUZEdGMFpTQkJJRlJGVTFReEpUQWpCZ05WQkFNTUhGUkZVMVF0VDA1TVdTQlRkR0YwWlNCQklFbHpjM1ZwYm1jZ1EwRXdXVEFUQmdjcWhrak9QUUlCQmdncWhrak9QUU1CQndOQ0FBU1VncUJsTFdIL0xCWEZxdlZTZDRsOEs3c2R4NWFRM1JqT2JvaUc1ZXBTajkvbDdEUW80QXJZNUlVQmlSRk5HQW9nTS9UbStiY29RRVJxcGw2TmRZdElvNEd3TUlHdE1CSUdBMVVkRXdFQi93UUlNQVlCQWY4Q0FRQXdEZ1lEVlIwUEFRSC9CQVFEQWdFR01CRUdBMVVkSUFRS01BZ3dCZ1lFVlIwZ0FEQWRCZ05WSFE0RUZnUVVLRVFXaUUrWVNhMDZlMDZDT1J6U3ZhVzVyc1V3SHdZRFZSMGpCQmd3Rm9BVUU2bnlkbWxIUVhqWXA4MkVqRkRhcS96NitSQXdOQVlEVlIwZkJDMHdLekFwb0NlZ0pZWWphSFIwY0RvdkwzQnJhUzVsZUdGdGNHeGxMblJsYzNRdmNtOXZkQzFqWVM1amNtd3dDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdDSnRKQytxem12OUFUWmN2WDJ2V2c0eDBhcWNVRGt1UXRWdjdHWnpsZnFRQ0lER1JKQUxJY3ZjRm5uQ2ZJc2dtbXQvN2E0SE0yRUErVVpBaUNuYXpDb0xXIl0sIng1dCNTMjU2IjoiOWNveElySDV1aTg1NDVrbW9CSnBnLS13U2JIdTNxVWlYWE5UOW5BZkEtMCJ9.eyJpc3MiOiJ1cm46c2I6dGVzdDpjbGllbnQtdiIsImF1ZCI6InVybjpzYjp0ZXN0Om9pcy14IiwiaWF0IjoxNzkzNjI4MDAwLCJqdGkiOiIxNDEzY2I3MS03ZjIzLTQ4YTQtODY0Zi1hODk1NWQ0ZDczYmMiLCJzYl92ZXIiOnsiY29yZSI6IjAuMCJ9LCJtZXNzYWdlIjp7Imp0aSI6IjViNTAwZmU1LTY0YTctNDU3My04ZmY3LTlhMDhjODQwMDY3ZiIsInNoYTI1NiI6ImRua0lhR1JfTVFHOWxBUzNHNXRCN3hBeWxBMnFOam9CR2tkaGh6dXhKOVkifSwiY29kZSI6ImNvbnRlbnQtaW52YWxpZCIsImRldGFpbCI6Ik9uZSBmbGlnaHQgbGllcyBvdXRzaWRlIHRoZSBhcmVhIGFwcGxpZWQsIGJleW9uZCB0aGUgMC4yNSBOTSB0b2xlcmFuY2UuIn0.TRIrKt0tYipoK1Paikbl5-kXdeob3ZF218RNPQIbRvQ4wQFtVz4kum6Fnxn2KmdEqCYDFnWnPRfaxlur1Opshg"
+  },
+  "context": {
+    "ois": "urn:sb:test:ois-x",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-12.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "replay": [],
+    "last_fault_report": {},
+    "address_over_limit": false,
+    "remote_address": "198.51.100.7",
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "refused",
+    "status": 400,
+    "code": "malformed",
+    "signed": false,
+    "class": "fix",
+    "gate": 2
+  }
+}

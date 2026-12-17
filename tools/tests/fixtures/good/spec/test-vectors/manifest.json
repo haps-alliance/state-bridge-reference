@@ -1,0 +1,1 @@
+{"suites": {"aq": {"prefix": "TV-AQ"}}, "vectors": [{"id": "TV-AQ-001", "suite": "aq", "role": "ois", "kind": "area-query", "file": "suites/aq/TV-AQ-001.json", "covers": ["SB-0601", "SB-0602"]}]}

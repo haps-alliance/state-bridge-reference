@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Problem details",
+  "description": "RFC 9457 problem details, used as the unsigned body of an error (application/problem+json) and inside a signed error. type is urn:sb:problem: and a code, checked by its form (code.json; decision 0064). The 13 codes of V0, core 0.0, are listed in section 9, each with its one HTTP status (design 9.14), which this schema holds for them; a code it does not know is acted on by its status (design 9.16), which may be any 4xx or 503.",
+  "type": "object",
+  "required": ["type", "status"],
+  "properties": {
+    "type": {"$ref": "code.json#/$defs/problem_type"},
+    "status": {"type": "integer", "anyOf": [{"minimum": 400, "maximum": 499}, {"const": 503}], "description": "Any status that SB-0916 gives a class, a 4xx or 503, since a code of a later minor may come with any of them; each code of V0 keeps its own (below)."},
+    "title": {"type": "string"},
+    "detail": {"type": "string"},
+    "retry_after": {"type": "integer", "minimum": 1, "description": "Retry-After, in seconds, inside the signature (design 9.7)."},
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "unsupported-version only: the versions the receiver supports.",
+      "items": {
+        "type": "object",
+        "required": ["core"],
+        "properties": {
+          "core": {"$ref": "sb-ver.json#/$defs/major_minor"},
+          "profiles": {"$ref": "sb-ver.json#/properties/profiles"}
+        }
+      }
+    },
+    "time": {"$ref": "numeric-date.json", "description": "clock-skew only: the receiver's time."},
+    "rejected": {
+      "type": "array",
+      "minItems": 1,
+      "description": "credential-invalid only: every authorization and why it did not count.",
+      "items": {"$ref": "rejected-authorization.json"}
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"enum": ["urn:sb:problem:malformed", "urn:sb:problem:unsupported-version"]}}}, "then": {"properties": {"status": {"const": 400}}}},
+    {"if": {"properties": {"type": {"enum": ["urn:sb:problem:clock-skew", "urn:sb:problem:unauthenticated"]}}}, "then": {"properties": {"status": {"const": 401}}}},
+    {"if": {"properties": {"type": {"enum": ["urn:sb:problem:credential-invalid", "urn:sb:problem:scope-not-granted", "urn:sb:problem:area-outside-scope", "urn:sb:problem:ois-not-authorized", "urn:sb:problem:ois-blocked"]}}}, "then": {"properties": {"status": {"const": 403}}}},
+    {"if": {"properties": {"type": {"enum": ["urn:sb:problem:request-too-large", "urn:sb:problem:too-complex"]}}}, "then": {"properties": {"status": {"const": 413}}}},
+    {"if": {"properties": {"type": {"const": "urn:sb:problem:rate-limited"}}}, "then": {"properties": {"status": {"const": 429}}}},
+    {"if": {"properties": {"type": {"const": "urn:sb:problem:unavailable"}}}, "then": {"properties": {"status": {"const": 503}}}},
+    {"if": {"properties": {"type": {"const": "urn:sb:problem:unsupported-version"}}}, "then": {"required": ["versions"]}},
+    {"if": {"properties": {"type": {"const": "urn:sb:problem:clock-skew"}}}, "then": {"required": ["time"]}},
+    {"if": {"properties": {"type": {"const": "urn:sb:problem:credential-invalid"}}}, "then": {"required": ["rejected"]}}
+  ]
+}

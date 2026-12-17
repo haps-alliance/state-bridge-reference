@@ -1,0 +1,23 @@
+{
+  "iss": "urn:sb:test:entity-e",
+  "sub": "urn:sb:test:client-v",
+  "jti": "217b3e48-e386-4dd1-b3cd-53d3ad809543",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "series": "2f6620a6-3b4c-4cad-a3e1-939898b03402",
+  "parent": "3e1491d9-66b8-4da9-9091-12b5ad0674a8",
+  "purpose": "state-bridge",
+  "iat": 1792540800,
+  "nbf": 1792540800,
+  "exp": 1795132800,
+  "airspace": {
+    "regions": [
+      "XAAA",
+      "XAAB"
+    ]
+  },
+  "scopes": [
+    "positions"
+  ]
+}

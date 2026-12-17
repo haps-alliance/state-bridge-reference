@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List claims (typ sb-list+jwt)",
+  "description": "Every published list is one signed object of typ sb-list+jwt; list gives its kind. Each state authority signs its own authority statement, data-client list and revocation list; an entity signs its revocation list and, when a state names one, its client list; a tester signs its revocation list (design 5.1 to 5.9; decisions 0028, 0043). next_update and exp are the issuer's to set; a revocation list must carry exp. Fields a receiver does not know are ignored (design 13.3).",
+  "type": "object",
+  "required": [
+    "iss",
+    "list",
+    "sb_ver",
+    "seq",
+    "iat"
+  ],
+  "properties": {
+    "iss": {
+      "$ref": "../common/participant-id.json"
+    },
+    "list": {
+      "enum": [
+        "authority-statement",
+        "data-clients",
+        "entity-clients",
+        "revocations"
+      ]
+    },
+    "sb_ver": {
+      "$ref": "../common/sb-ver.json"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "iat": {
+      "$ref": "../common/numeric-date.json"
+    },
+    "next_update": {
+      "$ref": "../common/numeric-date.json"
+    },
+    "exp": {
+      "$ref": "../common/numeric-date.json"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "list": {
+            "const": "authority-statement"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/authority_statement"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "list": {
+            "const": "data-clients"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/data_client_list"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "list": {
+            "const": "entity-clients"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/entity_client_list"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "list": {
+            "const": "revocations"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/revocation_list"
+      }
+    }
+  ],
+  "$defs": {
+    "ca_names": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common/ca-name.json"
+      }
+    },
+    "assurance_level": {
+      "description": "A Doc 10169 device level a message-signing certificate can hold, lowest first (decision 0037).",
+      "enum": [
+        "LowDevice",
+        "MediumDevice",
+        "MediumDeviceHardware"
+      ]
+    },
+    "authority_statement": {
+      "description": "A state authority's own statement, signed by it (decision 0028): its CAs, the regions it may grant, which count only where the boundary map assigns them to its state (decision 0044), the addresses of its other lists, the testers its state recognizes, the boundary-map versions it uses, and the levels it maps CAs' own policies to (decision 0040).",
+      "required": [
+        "ca",
+        "regions",
+        "client_list",
+        "revocation_list",
+        "testers",
+        "boundary_maps"
+      ],
+      "properties": {
+        "ca": {
+          "description": "The CAs that certify this authority and its state's participants, as its state publishes them. A receiver checks the authority itself against the CAs configured for its state (decisions 0035, 0036).",
+          "$ref": "#/$defs/ca_names"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "region",
+              "basis"
+            ],
+            "properties": {
+              "region": {
+                "$ref": "../payloads/region-ref.json"
+              },
+              "basis": {
+                "enum": [
+                  "ats",
+                  "sovereign"
+                ],
+                "description": "ats in V0; sovereign is reserved, and a sovereign region counts for nothing in V0 (decision 0044)."
+              },
+              "cap": {
+                "$ref": "../common/scopes.json",
+                "description": "The only scopes the authority may grant in this region."
+              }
+            }
+          }
+        },
+        "client_list": {
+          "$ref": "../common/https-url.json"
+        },
+        "revocation_list": {
+          "$ref": "../common/https-url.json"
+        },
+        "testers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "ca",
+              "revocation_list"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "../common/participant-id.json"
+              },
+              "ca": {
+                "$ref": "#/$defs/ca_names"
+              },
+              "revocation_list": {
+                "$ref": "../common/https-url.json"
+              }
+            }
+          },
+          "description": "The testers this authority's state recognizes, each with its CAs and revocation list (decisions 0012, 0028)."
+        },
+        "boundary_maps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "description": "The boundary-map files this authority uses: the current one first, then the previous one during an AIRAC change (decisions 0006, 0028).",
+          "items": {
+            "type": "object",
+            "required": [
+              "version",
+              "url",
+              "sha256"
+            ],
+            "properties": {
+              "version": {
+                "$ref": "../common/boundary-map-version.json"
+              },
+              "url": {
+                "$ref": "../common/https-url.json"
+              },
+              "sha256": {
+                "$ref": "../common/sha256.json"
+              }
+            }
+          }
+        },
+        "policy_levels": {
+          "type": "array",
+          "description": "The Doc 10169 level each listed policy counts at, for certificates whose path runs through the named CA, when its minimum applies (decision 0040).",
+          "items": {
+            "type": "object",
+            "required": [
+              "ca",
+              "policy",
+              "level"
+            ],
+            "properties": {
+              "ca": {
+                "$ref": "../common/ca-name.json"
+              },
+              "policy": {
+                "type": "string",
+                "pattern": "^[0-2](\\.(0|[1-9][0-9]*))+$",
+                "description": "A certificate policy OID, in dotted form."
+              },
+              "level": {
+                "$ref": "#/$defs/assurance_level"
+              }
+            }
+          }
+        }
+      }
+    },
+    "data_client_list": {
+      "required": [
+        "ca",
+        "entities",
+        "clients"
+      ],
+      "properties": {
+        "ca": {
+          "$ref": "#/$defs/ca_names",
+          "description": "The CAs that certify the listed clients; an entry names its own only when they differ."
+        },
+        "min_level": {
+          "description": "The lowest Doc 10169 level this state accepts, counted as section 2 counts it (decisions 0001, 0037, 0040).",
+          "$ref": "#/$defs/assurance_level"
+        },
+        "ois_policy": {
+          "type": "object",
+          "required": [
+            "compliance",
+            "blocked"
+          ],
+          "properties": {
+            "compliance": {
+              "enum": [
+                "required",
+                "warn",
+                "none"
+              ]
+            },
+            "blocked": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "../common/participant-id.json"
+              }
+            }
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "revocation_list"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "../common/participant-id.json"
+              },
+              "revocation_list": {
+                "$ref": "../common/https-url.json"
+              },
+              "ca": {
+                "$ref": "#/$defs/ca_names",
+                "description": "The CAs that certify this entity, when they differ from the list's (decision 0041)."
+              },
+              "client_list": {
+                "$ref": "../common/https-url.json",
+                "description": "The address of the entity's own client list, when it keeps one (decision 0043)."
+              }
+            }
+          }
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/client_entry"
+          }
+        }
+      }
+    },
+    "entity_client_list": {
+      "description": "An entity's client list (decision 0043): the third-party data clients it delegates to, each as a data-client list names a client. It counts only within the entity's credentials from the state whose data-client list names it, and lists chain one level deep: no entities, OIS policy or minimum level.",
+      "required": [
+        "ca",
+        "clients"
+      ],
+      "properties": {
+        "ca": {
+          "$ref": "#/$defs/ca_names",
+          "description": "The CAs that certify the listed clients; an entry names its own only when they differ."
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/client_entry"
+          }
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "entities"
+            ]
+          },
+          {
+            "required": [
+              "ois_policy"
+            ]
+          },
+          {
+            "required": [
+              "min_level"
+            ]
+          }
+        ]
+      }
+    },
+    "client_entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "serves",
+        "regions",
+        "check_in",
+        "versions",
+        "contacts"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "../common/participant-id.json"
+        },
+        "serves": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common/participant-id.json"
+          }
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../payloads/region-ref.json"
+          },
+          "description": "The regions the client covers, among those the boundary map assigns to the listing state (decisions 0042, 0044)."
+        },
+        "check_in": {
+          "$ref": "../common/https-url.json"
+        },
+        "versions": {
+          "$ref": "../common/version-manifest.json"
+        },
+        "contacts": {
+          "$ref": "../common/contacts.json"
+        },
+        "ca": {
+          "$ref": "#/$defs/ca_names"
+        }
+      }
+    },
+    "revocation_list": {
+      "required": [
+        "exp",
+        "jtis",
+        "series"
+      ],
+      "properties": {
+        "jtis": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common/uuid.json"
+          },
+          "description": "Withdrawn authorization or compliance-certificate IDs."
+        },
+        "series": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common/uuid.json"
+          },
+          "description": "Withdrawn series: every authorization of the series is withdrawn."
+        }
+      }
+    }
+  }
+}

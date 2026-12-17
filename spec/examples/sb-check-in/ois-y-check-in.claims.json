@@ -1,0 +1,27 @@
+{
+  "iss": "urn:sb:test:ois-y",
+  "aud": "urn:sb:test:client-v",
+  "iat": 1793627400,
+  "jti": "81339d75-9620-4db2-a3ed-ea91709a6b5b",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "lease_until": 1793713800,
+  "endpoints": [
+    "https://ois-y.example.test"
+  ],
+  "versions": [
+    {
+      "core": "0.0"
+    }
+  ],
+  "operators": [
+    {
+      "id": "urn:sb:test:operator-c"
+    }
+  ],
+  "contacts": {
+    "operations": "tel:+1-555-0100",
+    "security": "mailto:security@ois-y.example.test"
+  }
+}

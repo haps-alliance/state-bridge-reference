@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Compact JWS",
+  "description": "A JSON Web Signature in compact serialization (RFC 7515 section 7.1): three base64url parts, without padding, separated by dots.",
+  "type": "string",
+  "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+}

@@ -1,0 +1,1966 @@
+{
+  "about": "TEST-ONLY. The authorization suite's cases: the sub-reasons of section 3 that TV-AQ does not reach, and the order of the checks of its second figure (SB-0340). Hand-written from the requirements, never from the verifier's output. make regen builds TV-AUTH-nnn from each case; make vectors runs the verifier on every vector and compares.",
+  "suite": "auth",
+  "prefix": "TV-AUTH",
+  "contexts": {
+    "base": {
+      "ois": "urn:sb:test:ois-x",
+      "fleet": "base",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12",
+        "authority-a-revocations-31",
+        "entity-e-revocations-4",
+        "authority-b-clients-3",
+        "authority-b-revocations-9"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "receipts": {
+        "urn:sb:test:client-v": [
+          "urn:sb:test:operator-a",
+          "urn:sb:test:operator-b"
+        ]
+      },
+      "replay": [],
+      "last_accepted": {},
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7",
+      "receipt_times": {
+        "urn:sb:test:client-v": "$T-3600"
+      }
+    }
+  },
+  "requests": {
+    "q-xaaa": {
+      "signer": "client-v",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T",
+        "exp": "$T+30",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "authorizations": [
+          "$jws:C1",
+          "$jws:D1"
+        ],
+        "query": {
+          "areas": [
+            {
+              "region": "XAAA"
+            }
+          ],
+          "boundary_map": "bm-1",
+          "content": {
+            "positions": true,
+            "cooperative_zones": true
+          }
+        }
+      }
+    }
+  },
+  "responses": {},
+  "derived": {
+    "A-raw": {
+      "raw": "abc.def.ghi"
+    },
+    "A-typ": {
+      "from": "C1",
+      "typ": "sb-list+jwt"
+    },
+    "A-alg": {
+      "from": "C1",
+      "header": {
+        "alg": "ES512"
+      }
+    },
+    "A-no-retention": {
+      "from": "C1",
+      "delete": [
+        "retention"
+      ]
+    },
+    "A-unknown": {
+      "from": "C1",
+      "set": {
+        "zone": "XAAA"
+      }
+    },
+    "A-purpose": {
+      "from": "C1",
+      "set": {
+        "purpose": "another-system"
+      }
+    },
+    "A-tampered": {
+      "from": "C1",
+      "tamper": "flip-signature"
+    },
+    "A-signed-revoked": {
+      "from": "C1",
+      "signer": "authority-a-revoked"
+    },
+    "A-signed-forged": {
+      "from": "C1",
+      "signer": "authority-a-forged"
+    },
+    "A-signed-replaced": {
+      "from": "C1",
+      "signer": "authority-a-compromised"
+    },
+    "A-sbver-c": {
+      "from": "C1",
+      "set": {
+        "sb_ver": {
+          "core": "0.1"
+        }
+      }
+    },
+    "A-sbver-d": {
+      "from": "D1",
+      "set": {
+        "sb_ver": {
+          "core": "1.3",
+          "profiles": {
+            "xa": "2.0"
+          }
+        }
+      }
+    },
+    "A-typ-unknown": {
+      "from": "C1",
+      "typ": "sb-list+jwt",
+      "set": {
+        "zone": "XAAA"
+      }
+    },
+    "A-unknown-purpose": {
+      "from": "C1",
+      "set": {
+        "zone": "XAAA",
+        "purpose": "another-system"
+      }
+    },
+    "A-purpose-no-retention": {
+      "from": "C1",
+      "set": {
+        "purpose": "another-system"
+      },
+      "delete": [
+        "retention"
+      ]
+    },
+    "A-cb2-no-retention": {
+      "from": "CB2",
+      "delete": [
+        "retention"
+      ]
+    },
+    "A-d1-use-by-client": {
+      "from": "D1",
+      "signer": "client-v",
+      "set": {
+        "use": 42
+      }
+    },
+    "A-revoked-tampered": {
+      "from": "C1",
+      "signer": "authority-a-revoked",
+      "tamper": "flip-signature"
+    },
+    "A-expired-tampered": {
+      "from": "C1",
+      "set": {
+        "exp": "$T-31"
+      },
+      "tamper": "flip-signature"
+    },
+    "A-old-expired": {
+      "from": "C1",
+      "set": {
+        "iat": 1789430400,
+        "nbf": 1789430400,
+        "exp": "$T-31"
+      }
+    },
+    "state-a-statement-badhash": {
+      "from": "state-a-statement-7",
+      "set": {
+        "seq": 13,
+        "boundary_maps": [
+          {
+            "version": "bm-1",
+            "url": "https://maps.example.test/boundary-maps/bm-1.json",
+            "sha256": "$sha256:boundary-map:bm-0"
+          }
+        ]
+      }
+    },
+    "A-c1-bm": {
+      "from": "C1",
+      "set": {
+        "airspace.boundary_map": "bm-1"
+      }
+    },
+    "A-d1-bm": {
+      "from": "D1",
+      "set": {
+        "airspace.boundary_map": "bm-1"
+      }
+    },
+    "A-d1-for-w": {
+      "from": "D1",
+      "set": {
+        "sub": "urn:sb:test:client-w"
+      }
+    },
+    "authority-a-clients-w": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 23,
+        "clients": [
+          {
+            "id": "urn:sb:test:client-w",
+            "serves": [
+              "urn:sb:test:entity-e"
+            ],
+            "regions": [
+              "XAAA"
+            ],
+            "check_in": "https://client-w.example.test/statebridge/v0/check-ins",
+            "versions": [
+              {
+                "core": "0.0",
+                "status": "preferred"
+              }
+            ],
+            "contacts": {
+              "operations": "mailto:operations@client-w.example.test",
+              "security": "mailto:security@client-w.example.test"
+            }
+          }
+        ]
+      }
+    },
+    "A-no-purpose": {
+      "from": "C1",
+      "delete": [
+        "purpose"
+      ]
+    },
+    "A-sbver-string": {
+      "from": "C1",
+      "set": {
+        "sb_ver": "0.0"
+      }
+    },
+    "A-no-purpose-sbver-string": {
+      "from": "C1",
+      "set": {
+        "sb_ver": "0.0"
+      },
+      "delete": [
+        "purpose"
+      ]
+    },
+    "A-unknown-sbver-string": {
+      "from": "C1",
+      "set": {
+        "zone": "XAAA",
+        "sb_ver": "0.0"
+      }
+    },
+    "A-bowtie": {
+      "from": "C1",
+      "set": {
+        "sub": "urn:sb:test:client-v",
+        "airspace": {
+          "polygons": [
+            {
+              "vertices": [
+                {
+                  "lat": 0.0,
+                  "lng": 0.0
+                },
+                {
+                  "lat": 2.0,
+                  "lng": 2.0
+                },
+                {
+                  "lat": 0.0,
+                  "lng": 2.0
+                },
+                {
+                  "lat": 2.0,
+                  "lng": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "A-repeated-vertex": {
+      "from": "C1",
+      "set": {
+        "sub": "urn:sb:test:client-v",
+        "airspace": {
+          "polygons": [
+            {
+              "vertices": [
+                {
+                  "lat": 0.0,
+                  "lng": 0.0
+                },
+                {
+                  "lat": 0.0,
+                  "lng": 2.0
+                },
+                {
+                  "lat": 0.0,
+                  "lng": 2.0
+                },
+                {
+                  "lat": 2.0,
+                  "lng": 2.0
+                },
+                {
+                  "lat": 2.0,
+                  "lng": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "A-unknown-bowtie": {
+      "from": "C1",
+      "set": {
+        "sub": "urn:sb:test:client-v",
+        "airspace": {
+          "polygons": [
+            {
+              "vertices": [
+                {
+                  "lat": 0.0,
+                  "lng": 0.0
+                },
+                {
+                  "lat": 2.0,
+                  "lng": 2.0
+                },
+                {
+                  "lat": 0.0,
+                  "lng": 2.0
+                },
+                {
+                  "lat": 2.0,
+                  "lng": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "zone": "XAAA"
+      }
+    }
+  },
+  "expected_defaults": {
+    "relied_on": {
+      "authority_statements": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 7
+        }
+      ],
+      "client_lists": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 12
+        }
+      ],
+      "revocation_lists": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 31
+        },
+        {
+          "issuer": "urn:sb:test:entity-e",
+          "seq": 4
+        }
+      ],
+      "crls": [
+        {
+          "issuer": "$subject:root-ca",
+          "number": 3
+        },
+        {
+          "issuer": "$subject:state-a-ca",
+          "number": 118
+        }
+      ]
+    },
+    "operators": [
+      {
+        "id": "urn:sb:test:operator-a",
+        "complete": true
+      },
+      {
+        "id": "urn:sb:test:operator-b",
+        "complete": false,
+        "since": 1793627280
+      }
+    ],
+    "chains": [
+      {
+        "authorizations": [
+          "$jti:C1",
+          "$jti:D1"
+        ],
+        "regions": [
+          "XAAA",
+          "XAAB"
+        ],
+        "capped": [],
+        "boundary_map": "bm-1"
+      }
+    ],
+    "accepted": [
+      {
+        "jti": "$jti:C1",
+        "exp": 1793923200
+      },
+      {
+        "jti": "$jti:D1",
+        "exp": 1795132800
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "TV-AUTH-001",
+      "title": "An authorization that is not a JWS at all, three base64url parts whose header is not UTF-8 JSON, is malformed and has no jti to report",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0341",
+        "SB-0129"
+      ],
+      "basis": "SB-0129 and SB-0341: not a compact JWS whose JSON is UTF-8 is malformed; the text passes the query schema, so the refusal is gate 7’s (SB-0653); the entry carries index and no jti (common/rejected-authorization.json). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-raw"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "reason": "malformed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-002",
+      "title": "An authorization of the wrong typ is malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0341"
+      ],
+      "basis": "SB-0341: not of typ sb-authorization+jwt is malformed; nothing else is wrong with it; no valid chain, so a signed 403 (SB-0653). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-typ"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-typ",
+            "reason": "malformed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-003",
+      "title": "An authorization with an alg outside the allow-list is malformed, though its signature also fails: the form is checked before the signature",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0341",
+        "SB-0340",
+        "SB-0349"
+      ],
+      "basis": "SB-0341: an alg outside ES256 and ES384 is malformed; SB-0340: the form (box F) comes before the signature (box G), which also fails here; no valid chain, so a signed 403 (SB-0653). SB-0349: the delegation has no valid credential of its series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-alg",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-alg",
+            "reason": "malformed"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-004",
+      "title": "A credential without the retention claim fails the schema: malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0300",
+        "SB-0341",
+        "SB-0349"
+      ],
+      "basis": "SB-0300: a credential must carry retention; SB-0341: a schema failure other than an unknown claim or a wrong purpose is malformed; no check reads retention (section 3); carried with D1, it breaks only box S. SB-0349: the delegation has no valid credential of its series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-no-retention",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-no-retention",
+            "reason": "malformed"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-005",
+      "title": "A credential with a claim the schema does not name is unknown-claim, and the entry names the claim and the sb_ver",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0342",
+        "SB-0349"
+      ],
+      "basis": "SB-0342: the sub-reason unknown-claim names the claim and the authorization’s sb_ver, which common/rejected-authorization.json requires of the entry. SB-0349: the delegation has no valid credential of its series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-unknown",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-unknown",
+            "reason": "unknown-claim",
+            "claim": "zone",
+            "sb_ver": {
+              "core": "0.0"
+            }
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-006",
+      "title": "A credential made for another purpose is wrong-purpose",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0343",
+        "SB-0349"
+      ],
+      "basis": "SB-0343: a purpose other than state-bridge, here present, is wrong-purpose; the schema’s const would also refuse it, and box P comes first. SB-0349: the delegation has no valid credential of its series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-purpose",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-purpose",
+            "reason": "wrong-purpose"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-007",
+      "title": "A credential whose signature was tampered with is signature-invalid",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0344",
+        "SB-0349"
+      ],
+      "basis": "SB-0344: a signature that does not verify with the key of x5c[0] is signature-invalid; its certificate passes the check, so box C holds and box G fails. SB-0349: the delegation has no valid credential of its series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-tampered",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-tampered",
+            "reason": "signature-invalid"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-008",
+      "title": "A credential signed with a certificate on the CA’s revocation list is revoked, and its delegation has no valid parent",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0253",
+        "SB-0349"
+      ],
+      "basis": "SB-0253: a signer whose certificate is revoked gives revoked; SB-0349: the delegation has no valid credential of its series. The CRL of number 119 revokes Authority A’s second certificate (serial 210) with no invalidity date. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-signed-revoked",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-signed-revoked",
+            "reason": "revoked"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-009",
+      "title": "A credential signed with a certificate that runs through State B’s CA, not State A’s, is signature-invalid, and its delegation has no valid parent",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0253",
+        "SB-0247",
+        "SB-0349"
+      ],
+      "basis": "SB-0253: a signer that fails the certificate check, other than by revocation, gives signature-invalid; SB-0247: an authority’s path must run through a CA configured for its state, and this one runs through State B’s; the path still ends at the shared root, State A’s anchor (SB-0255 holds). SB-0349: the delegation has no valid parent. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-signed-forged",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-signed-forged",
+            "reason": "signature-invalid"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-010",
+      "title": "A chain whose links state other versions in sb_ver counts: the version limits nothing",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0310"
+      ],
+      "basis": "SB-0310: the OIS does not refuse or limit an authorization for its sb_ver; the credential states core 0.1, the delegation core 1.3 with a profile, and both count as in TV-AQ-001.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-sbver-c",
+            "$jws:A-sbver-d"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": "$default",
+        "accepted": "$default",
+        "warnings": [],
+        "operators": "$default",
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": "$default"
+      }
+    },
+    {
+      "id": "TV-AUTH-011",
+      "title": "A credential signed with another certificate of its authority, which the CRL does not list, still counts",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0336"
+      ],
+      "basis": "SB-0336: an authorization signed with a certificate its issuer has not revoked keeps counting until it expires; Authority A’s statement is signed with its first certificate (serial 201), this credential with its second (serial 209), and the held CRL, number 118, lists neither.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-signed-replaced",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": "$default",
+        "accepted": "$default",
+        "warnings": [],
+        "operators": "$default",
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": "$default"
+      }
+    },
+    {
+      "id": "TV-AUTH-012",
+      "title": "A wrong typ and an unknown claim: the form is checked first, malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0341"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box F (SB-0341, malformed) before box K (SB-0342, unknown-claim). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-typ-unknown"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-typ-unknown",
+            "reason": "malformed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-013",
+      "title": "An unknown claim and another purpose: the unknown claim is reported",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0342"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box K (SB-0342, unknown-claim) before box P (SB-0343, wrong-purpose). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-unknown-purpose"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-unknown-purpose",
+            "reason": "unknown-claim",
+            "claim": "zone",
+            "sb_ver": {
+              "core": "0.0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-014",
+      "title": "Another purpose and a missing retention: wrong-purpose is reported",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0343"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box P (SB-0343, wrong-purpose) before box S (SB-0341, malformed). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-purpose-no-retention"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-purpose-no-retention",
+            "reason": "wrong-purpose"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-015",
+      "title": "A credential of a state the OIS holds no statement for, that also fails the schema, is malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0341"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box S (SB-0341, malformed) before box T (SB-5607, issuer-not-trusted). State B is configured as in the base but holds no statement; its signer passes box C. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-cb2-no-retention"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-cb2-no-retention",
+            "reason": "malformed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-016",
+      "title": "A delegation that fails the schema and is signed with Client V’s certificate is malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0341"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box S (SB-0341, malformed) before box C (SB-0246: the signer’s certificate names Client V, not the issuer Entity E, so signature-invalid). The use claim is a number, which no later check reads. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-d1-use-by-client"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-d1-use-by-client",
+            "reason": "malformed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-017",
+      "title": "A credential signed with a revoked certificate and then tampered with is revoked, not signature-invalid",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0253"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box C (SB-0253, revoked) before box G (SB-0344, signature-invalid). Only here do the two differ, since box C’s other failures give signature-invalid too. The delegation has no valid parent (SB-0349). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-revoked-tampered",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-revoked-tampered",
+            "reason": "revoked"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-018",
+      "title": "A credential with a tampered signature and an expiry past the leeway is signature-invalid, not expired",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0344"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box G (SB-0344, signature-invalid) before box D (SB-0346, expired: exp is 31 s before the OIS’s time, past the 30 s of leeway). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-expired-tampered"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-expired-tampered",
+            "reason": "signature-invalid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-019",
+      "title": "A credential that is expired and began before its signer’s certificate is expired, not outlives-signer",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0346"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box D (SB-0346, expired) before box V (SB-0347, outlives-signer: nbf is 15 September, before the certificate’s 1 October). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-old-expired"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-old-expired",
+            "reason": "expired"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-020",
+      "title": "A credential that outlives its signer’s certificate, under a statement that pins no version at a hash the OIS configured, is outlives-signer",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0347"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box V (SB-0347, outlives-signer: exp is 31 December, after the certificate’s 30 December) before box M (SB-0668, boundary-map-unknown: State A’s statement pins bm-1 only at the hash of bm-0, which is not the hash the OIS configured for bm-1, so no pin of it counts). The delegation has no valid parent (SB-0349). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-long",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1-long",
+            "reason": "outlives-signer"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      },
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-badhash"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-021",
+      "title": "A credential whose statement pins no version at a hash the OIS configured and that is withdrawn by its series is boundary-map-unknown, not revoked",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0668"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box M (SB-0668, boundary-map-unknown: State A’s statement pins bm-1 only at the hash of bm-0, which is not the hash the OIS configured for bm-1) before box R (SB-0334, revoked), with box L between them, which no authorization here breaks: the credential has no limit. Authority A’s list 33 withdraws C1’s series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "authority-a-revocations-33",
+          "entity-e-revocations-4",
+          "authority-b-clients-3",
+          "authority-b-revocations-9"
+        ],
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-badhash"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "boundary-map-unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-022",
+      "title": "A delegation that still carries airspace.boundary_map is unknown-claim, not no-valid-parent",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0342",
+        "SB-0306"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure: box K (SB-0342, unknown-claim: decision 0060 takes boundary_map out of an authorization’s airspace, so the schema does not name it) before box Q (SB-0349, no-valid-parent, since its credential is not carried). The claim is named airspace.boundary_map, with the authorization’s sb_ver. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-d1-bm"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-d1-bm",
+            "reason": "unknown-claim",
+            "claim": "airspace.boundary_map",
+            "sb_ver": {
+              "core": "0.0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-023",
+      "title": "A credential withdrawn by its authority and in no chain ending at Client V is revoked, not wrong-subject",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0334"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box R (SB-0334, revoked: Authority A’s list 32 names C1’s jti) before box W (SB-0351, wrong-subject: C1’s subject is Entity E and no delegation is carried). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "authority-a-revocations-32",
+          "entity-e-revocations-4",
+          "authority-b-clients-3",
+          "authority-b-revocations-9"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "revoked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-024",
+      "title": "A delegation whose credential is not carried, and whose subject is Client W, is no-valid-parent, not wrong-subject",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0349"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box Q (SB-0349, no-valid-parent) before box W (SB-0351, wrong-subject: the delegation’s subject is Client W, not the issuer Client V). relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-d1-for-w"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-d1-for-w",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-025",
+      "title": "A credential that is in no chain ending at Client V, in a state that does not list Client V, is wrong-subject, not client-not-listed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0340",
+        "SB-0351"
+      ],
+      "basis": "SB-0340 fixes the order of section 3’s second figure and rule 3’s within-gate exception does not apply: box W (SB-0351, wrong-subject) before box N (SB-0354, client-not-listed: State A’s list names only Client W). Client V is listed by State B’s list 5 under State A’s CA, so gates 3 and 4 pass. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-w",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-5",
+          "authority-b-revocations-9"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "wrong-subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-026",
+      "title": "A credential with no purpose is wrong-purpose, not malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0343",
+        "SB-0349"
+      ],
+      "basis": "SB-0343 and decision 0048, point 4: no purpose is another purpose than state-bridge, and it is read before the rest of the claims against the schema, so wrong-purpose and not malformed (the schema also requires purpose). SB-0349: the delegation has no valid credential of its series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-no-purpose",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-no-purpose",
+            "reason": "wrong-purpose"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-027",
+      "title": "A credential whose sb_ver is a string is malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0341",
+        "SB-0349"
+      ],
+      "basis": "SB-0341 and decision 0048, point 3: an sb_ver that fails its own schema, a string here, is malformed (SB-1310: sb_ver is an object); SB-0310 only forbids refusing an authorization for the version a well-formed sb_ver names, as TV-AUTH-010 shows. SB-0349: the delegation has no valid credential of its series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-sbver-string",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-sbver-string",
+            "reason": "malformed"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-028",
+      "title": "A credential with no purpose and an sb_ver that is a string is malformed: the sb_ver is read before the purpose",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0345",
+        "SB-0340"
+      ],
+      "basis": "SB-0345 and decision 0055, point 3: an sb_ver that fails its own schema, a string here, is malformed whatever else is wrong, a missing purpose included; SB-0340: the sb_ver box comes before the purpose box (box P), which decision 0055 puts after the unknown claim. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-no-purpose-sbver-string",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-no-purpose-sbver-string",
+            "reason": "malformed"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-029",
+      "title": "A credential whose only delegation of the request goes to another client, and that delegation, are wrong-subject",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0351"
+      ],
+      "basis": "SB-0351 and decision 0051, point 3: the request is Client V’s and carries C1 and a valid delegation of it to Client W; no delegation to Client V derives from C1, so C1, whose subject is Entity E, is in no valid chain ending at Client V: wrong-subject; the delegation’s subject is Client W, not Client V: wrong-subject. Both pass their own checks. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1",
+            "$jws:A-d1-for-w"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "wrong-subject"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:A-d1-for-w",
+            "reason": "wrong-subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-030",
+      "title": "A credential with an unknown claim and an sb_ver that is a string is malformed, not unknown-claim",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0345",
+        "SB-0340"
+      ],
+      "basis": "SB-0345 and decision 0055, point 3: an sb_ver that fails its own schema is read before the unknown claim, so the credential is malformed and its unknown claim is not named (SB-0342 gives unknown-claim only to an authorization with a well-formed sb_ver; TV-AUTH-013 shows the unknown claim read before the purpose). SB-0349: the delegation has no valid credential of its series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-unknown-sbver-string",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-unknown-sbver-string",
+            "reason": "malformed"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-031",
+      "title": "A credential that still carries airspace.boundary_map is unknown-claim, and the entry names the claim as airspace.boundary_map and the sb_ver",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0306",
+        "SB-0342",
+        "SB-0349"
+      ],
+      "basis": "SB-0306 and decision 0060: an authorization names regions and polygons only, so the schema does not name airspace.boundary_map. SB-0342: the sub-reason unknown-claim names the claim and the authorization’s sb_ver. SB-0349: the delegation has no valid credential of its series. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-c1-bm",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-c1-bm",
+            "reason": "unknown-claim",
+            "claim": "airspace.boundary_map",
+            "sb_ver": {
+              "core": "0.0"
+            }
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-032",
+      "title": "A credential that grants a polygon with crossing edges is malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0341",
+        "SB-0662",
+        "SB-0653"
+      ],
+      "basis": "SB-0341 with SB-0662: an authorization that holds a polygon with crossing edges is malformed, though it passes the authorization schema (the schema does not check the edges); the credential is the request’s only one and names Client V, its signer, so no other check could refuse it first; its `jti` can be read, so the entry carries it; SB-0653: no valid chain is left, so a signed 403 credential-invalid at gate 7, class Stop. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-bowtie"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-bowtie",
+            "reason": "malformed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-033",
+      "title": "A credential that grants a polygon with a repeated vertex is malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0341",
+        "SB-0662",
+        "SB-0653"
+      ],
+      "basis": "SB-0341 with SB-0662: an authorization that holds a polygon with a repeated vertex (the second and third vertices are one point, and no edges cross) is malformed, though it passes the authorization schema; the credential is the request’s only one and names Client V, its signer; its `jti` can be read; SB-0653: no valid chain is left, so a signed 403 credential-invalid at gate 7, class Stop. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-repeated-vertex"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-repeated-vertex",
+            "reason": "malformed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-AUTH-034",
+      "title": "A credential that carries an unknown claim and a polygon with crossing edges is rejected for the unknown claim, not as malformed",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0341",
+        "SB-0340",
+        "SB-0342",
+        "SB-0662"
+      ],
+      "basis": "SB-0340: the checks of an authorization run in order, its unknown claims and purpose before the rest of its claims; SB-0341: a polygon with crossing edges is held among the rest of its claims, so it is malformed only when the unknown-claim and purpose checks pass; here the credential carries the claim `zone`, which the schema does not name, and a bowtie polygon: SB-0342: unknown-claim, naming the claim and the sb_ver; SB-0653: no valid chain is left, a signed 403 credential-invalid at gate 7. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:A-unknown-bowtie"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:A-unknown-bowtie",
+            "reason": "unknown-claim",
+            "claim": "zone",
+            "sb_ver": {
+              "core": "0.0"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

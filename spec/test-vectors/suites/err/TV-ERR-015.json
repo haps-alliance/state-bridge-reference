@@ -1,0 +1,88 @@
+{
+  "id": "TV-ERR-015",
+  "title": "A valid fault report to an OIS is accepted: 202 with a receipt bound to it",
+  "role": "ois",
+  "kind": "fault-report",
+  "covers": [
+    "SB-0934",
+    "SB-0936"
+  ],
+  "basis": "SB-0934: it passes gates 1 to 5, gate 3 included for an OIS; SB-0936: 202 and a receipt (iss the OIS, aud the sender) bound by the report’s jti and SHA-256.",
+  "time": 1793628000,
+  "input": {
+    "method": "POST",
+    "path": "/statebridge/v0/fault-reports",
+    "content_type": "application/jose",
+    "remote_address": "198.51.100.7",
+    "body": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWZhdWx0LXJlcG9ydCtqd3QiLCJ4NWMiOlsiTUlJQ3FUQ0NBaytnQXdJQkFnSUNBTXN3Q2dZSUtvWkl6ajBFQXdJd1N6RUxNQWtHQTFVRUJoTUNXRUV4RlRBVEJnTlZCQW9NREZOMFlYUmxJRUVnVkVWVFZERWxNQ01HQTFVRUF3d2NWRVZUVkMxUFRreFpJRk4wWVhSbElFRWdTWE56ZFdsdVp5QkRRVEFlRncweU5qRXdNREV3TURBd01EQmFGdzB5TmpFeU16QXdNREF3TURCYU1HRXhDekFKQmdOVkJBWVRBbGhCTVJVd0V3WURWUVFLREF4VGRHRjBaU0JCSUZSRlUxUXhHekFaQmdOVkJBc01FbFJGVTFRdFQwNU1XU0JEYkdsbGJuUWdWakVlTUJ3R0ExVUVBd3dWWTJ4cFpXNTBMWFl1WlhoaGJYQnNaUzUwWlhOME1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRUNGa3lkQ1U3Z1ErY2JjYk5HWVlIUHVybzB2TzUwamdkQ0d0RG5GeHZUQi9wbjUxV2tXYkdiSGtWVjBXaTdxd3lYaldXbmJqUjZxZEZlU3FkQXJrY2c2T0NBUXN3Z2dFSE1Bd0dBMVVkRXdFQi93UUNNQUF3RGdZRFZSMFBBUUgvQkFRREFnZUFNQlVHQTFVZEpRUU9NQXdHQ2lzR0FRUUIxMnNVQVFFd05nWURWUjBSQkM4d0xZWVVkWEp1T25OaU9uUmxjM1E2WTJ4cFpXNTBMWGFDRldOc2FXVnVkQzEyTG1WNFlXMXdiR1V1ZEdWemREQWZCZ05WSFNBRUdEQVdNQWtHQnlzYkVBRUJBQUl3Q1FZSEt4c1FBUUVBQlRBM0JnTlZIUjhFTURBdU1DeWdLcUFvaGlab2RIUndPaTh2Y0d0cExtVjRZVzF3YkdVdWRHVnpkQzl6ZEdGMFpTMWhMV05oTG1OeWJEQWRCZ05WSFE0RUZnUVUzWnZ2ZDFLMVhLSEl5ZkJYNm8vdFNmU0JMY2N3SHdZRFZSMGpCQmd3Rm9BVUtFUVdpRStZU2EwNmUwNkNPUnpTdmFXNXJzVXdDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWhBSnF5eG1mVmF2ZXpxeGpYVlg2cHI4dW5GSWpWWTFuMnRrMXBkOWNibGtCVUFpQjJ6RC9sVUU3ZkR6WkdHMDF6UzRPMUVlY0RGMzFDZThXWjNnS1BhNlJWblE9PSIsIk1JSUNQRENDQWVPZ0F3SUJBZ0lCQWpBS0JnZ3Foa2pPUFFRREFqQlNNUXN3Q1FZRFZRUUdFd0pZV0RFYU1CZ0dBMVVFQ2d3UlUzUmhkR1VnUW5KcFpHZGxJRlJGVTFReEp6QWxCZ05WQkFNTUhsUkZVMVF0VDA1TVdTQlRkR0YwWlNCQ2NtbGtaMlVnVW05dmRDQkRRVEFlRncweU5qQXhNREV3TURBd01EQmFGdzB5T1RBeE1ERXdNREF3TURCYU1Fc3hDekFKQmdOVkJBWVRBbGhCTVJVd0V3WURWUVFLREF4VGRHRjBaU0JCSUZSRlUxUXhKVEFqQmdOVkJBTU1IRlJGVTFRdFQwNU1XU0JUZEdGMFpTQkJJRWx6YzNWcGJtY2dRMEV3V1RBVEJnY3Foa2pPUFFJQkJnZ3Foa2pPUFFNQkJ3TkNBQVNVZ3FCbExXSC9MQlhGcXZWU2Q0bDhLN3NkeDVhUTNSak9ib2lHNWVwU2o5L2w3RFFvNEFyWTVJVUJpUkZOR0FvZ00vVG0rYmNvUUVScXBsNk5kWXRJbzRHd01JR3RNQklHQTFVZEV3RUIvd1FJTUFZQkFmOENBUUF3RGdZRFZSMFBBUUgvQkFRREFnRUdNQkVHQTFVZElBUUtNQWd3QmdZRVZSMGdBREFkQmdOVkhRNEVGZ1FVS0VRV2lFK1lTYTA2ZTA2Q09SelN2YVc1cnNVd0h3WURWUjBqQkJnd0ZvQVVFNm55ZG1sSFFYallwODJFakZEYXEvejYrUkF3TkFZRFZSMGZCQzB3S3pBcG9DZWdKWVlqYUhSMGNEb3ZMM0JyYVM1bGVHRnRjR3hsTG5SbGMzUXZjbTl2ZEMxallTNWpjbXd3Q2dZSUtvWkl6ajBFQXdJRFJ3QXdSQUlnQ0p0SkMrcXptdjlBVFpjdlgydldnNHgwYXFjVURrdVF0VnY3R1p6bGZxUUNJREdSSkFMSWN2Y0ZubkNmSXNnbW10LzdhNEhNMkVBK1VaQWlDbmF6Q29MVyJdLCJ4NXQjUzI1NiI6Ijljb3hJckg1dWk4NTQ1a21vQkpwZy0td1NiSHUzcVVpWFhOVDluQWZBLTAifQ.eyJpc3MiOiJ1cm46c2I6dGVzdDpjbGllbnQtdiIsImF1ZCI6InVybjpzYjp0ZXN0Om9pcy14IiwiaWF0IjoxNzkzNjI4MDAwLCJqdGkiOiI4ZDEyMzJmNC1iOTY3LTQyYzQtYWJjYy00ZDcxNzhlZTJiMGMiLCJzYl92ZXIiOnsiY29yZSI6IjAuMCJ9LCJtZXNzYWdlIjp7Imp0aSI6IjViNTAwZmU1LTY0YTctNDU3My04ZmY3LTlhMDhjODQwMDY3ZiIsInNoYTI1NiI6ImRua0lhR1JfTVFHOWxBUzNHNXRCN3hBeWxBMnFOam9CR2tkaGh6dXhKOVkifSwiY29kZSI6ImNvbnRlbnQtaW52YWxpZCIsImRldGFpbCI6Ik9uZSBmbGlnaHQgbGllcyBvdXRzaWRlIHRoZSBhcmVhIGFwcGxpZWQsIGJleW9uZCB0aGUgMC4yNSBOTSB0b2xlcmFuY2UuIn0.R7ijlorLYM1apRGwHGeUYkM6EUiahN2dPcYccm5VIJ5u6FvdFOoNhAsLex9uBXsAbMPRmO1s0r8hV8FELwRwZg"
+  },
+  "context": {
+    "ois": "urn:sb:test:ois-x",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-12.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "replay": [],
+    "last_fault_report": {},
+    "address_over_limit": false,
+    "remote_address": "198.51.100.7",
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "accepted",
+    "status": 202,
+    "receipt": {
+      "iss": "urn:sb:test:ois-x",
+      "aud": "urn:sb:test:client-v",
+      "request": {
+        "jti": "8d1232f4-b967-42c4-abcc-4d7178ee2b0c",
+        "sha256": "umSuHPIoBefd5edGi1ZPS-Bc2DZlihz-NZYptiZN_AU"
+      }
+    }
+  }
+}

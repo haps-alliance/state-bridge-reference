@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SHA-256 digest",
+  "description": "A SHA-256 digest written as unpadded base64url (RFC 4648 section 5), the encoding of x5t#S256: 43 characters.",
+  "type": "string",
+  "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+}

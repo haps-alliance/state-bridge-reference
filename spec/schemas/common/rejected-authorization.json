@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A rejected authorization",
+  "description": "One authorization of a request that did not count, by its position in the request's authorizations, its jti when it could be read, and its sub-reason. An unknown claim is named, with the version the authorization states (design 3.13).",
+  "type": "object",
+  "required": ["index", "reason"],
+  "properties": {
+    "index": {"type": "integer", "minimum": 0},
+    "jti": {"$ref": "uuid.json"},
+    "reason": {"$ref": "authorization-reason.json"},
+    "claim": {"type": "string", "minLength": 1},
+    "sb_ver": {"$ref": "sb-ver.json"}
+  },
+  "if": {"properties": {"reason": {"const": "unknown-claim"}}},
+  "then": {"required": ["claim", "sb_ver"]}
+}

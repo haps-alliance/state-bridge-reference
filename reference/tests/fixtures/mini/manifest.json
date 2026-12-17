@@ -1,0 +1,39 @@
+{
+  "suites": [
+    "x"
+  ],
+  "vectors": [
+    {
+      "id": "TV-X-001",
+      "suite": "x",
+      "role": "ois",
+      "kind": "area-query",
+      "file": "suites/x/TV-X-001.json",
+      "covers": []
+    },
+    {
+      "id": "TV-X-002",
+      "suite": "x",
+      "role": "ois",
+      "kind": "id-query",
+      "file": "suites/x/TV-X-002.json",
+      "covers": []
+    },
+    {
+      "id": "TV-X-003",
+      "suite": "x",
+      "role": "client",
+      "kind": "list",
+      "file": "suites/x/TV-X-003.json",
+      "covers": []
+    },
+    {
+      "id": "TV-X-004",
+      "suite": "x",
+      "role": "ois",
+      "kind": "receipt",
+      "file": "suites/x/TV-X-004.json",
+      "covers": []
+    }
+  ]
+}

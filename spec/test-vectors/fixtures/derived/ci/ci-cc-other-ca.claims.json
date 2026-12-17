@@ -1,0 +1,19 @@
+{
+  "iss": "urn:sb:test:tester-t",
+  "sub": "urn:sb:test:ois-x",
+  "jti": "37315e8c-e57d-4a69-9d75-8efb59de04b9",
+  "iat": 1792886400,
+  "nbf": 1792886400,
+  "exp": 1795996800,
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "versions": [
+    {
+      "core": "0.0"
+    }
+  ],
+  "ca": [
+    "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+  ]
+}

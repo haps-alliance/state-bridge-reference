@@ -1,0 +1,108 @@
+{
+  "id": "TV-CI-099",
+  "title": "A check-out is accepted under a list that requires a compliance certificate though it carries none",
+  "role": "client",
+  "kind": "check-in",
+  "covers": [
+    "SB-0578",
+    "SB-0550"
+  ],
+  "basis": "SB-0578: a check-out is checked for identity only, so the list’s requirement of a compliance certificate (SB-0401) is not applied and a check-out without one is accepted; SB-0579: the receipt’s lease_until is the client’s own iat and it names no operators; SB-0565: the receipt carries the manifest; no list is consulted, so allowed_by is empty.",
+  "time": 1793628000,
+  "input": {
+    "method": "POST",
+    "path": "/statebridge/v0/check-ins",
+    "content_type": "application/jose",
+    "remote_address": "198.51.100.7",
+    "body": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWNoZWNrLWluK2p3dCIsIng1YyI6WyJNSUlDb3pDQ0FraWdBd0lCQWdJQ0FaRXdDZ1lJS29aSXpqMEVBd0l3VGpFTE1Ba0dBMVVFQmhNQ1dGZ3hHakFZQmdOVkJBb01FVk4wWVhSbElFSnlhV1JuWlNCVVJWTlVNU013SVFZRFZRUUREQnBVUlZOVUxVOU9URmtnVkhKcFlXd2dTWE56ZFdsdVp5QkRRVEFlRncweU5qRXdNREV3TURBd01EQmFGdzB5TmpFeU16QXdNREF3TURCYU1HQXhDekFKQmdOVkJBWVRBbGhZTVJvd0dBWURWUVFLREJGVGRHRjBaU0JDY21sa1oyVWdWRVZUVkRFWU1CWUdBMVVFQ3d3UFZFVlRWQzFQVGt4WklFOUpVeUJZTVJzd0dRWURWUVFEREJKdmFYTXRlQzVsZUdGdGNHeGxMblJsYzNRd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFTdzhHaWhQSzBGN3hIRzE0RjI4VThTcmpxeG1lVnM3b1lCSUxpNUV3a3laWHNxdUdybUhVVGlMZXd5akNBT2Vjd3Z0eDFQa3NCYm1KbjFndE1TajRuSW80SUJBakNCL3pBTUJnTlZIUk1CQWY4RUFqQUFNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFkZHJGQUVCTURBR0ExVWRFUVFwTUNlR0VYVnlianB6WWpwMFpYTjBPbTlwY3kxNGdoSnZhWE10ZUM1bGVHRnRjR3hsTG5SbGMzUXdId1lEVlIwZ0JCZ3dGakFKQmdjckd4QUJBUUFDTUFrR0J5c2JFQUVCQUFVd05RWURWUjBmQkM0d0xEQXFvQ2lnSm9Za2FIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2ZEhKcFlXd3RZMkV1WTNKc01CMEdBMVVkRGdRV0JCUkRWazlQTUZrVDZuakxoUEI2YWhQWlJtZjEyREFmQmdOVkhTTUVHREFXZ0JSU2phdGdMdnRaMUk2eVR2bHRNbDlZTk8wSmdUQUtCZ2dxaGtqT1BRUURBZ05KQURCR0FpRUFxQWt0U2ZzKzY1ZHlzYll0VFc3VlJuTHVEVlpuT2FpMGNGS2RTb0tDdk5JQ0lRQ0FBOUhoNVpLTVNuWTJJbm9CTTRoZDVubUxnMHhvdTE3RnVudFBMbUc1ZVE9PSIsIk1JSUNRRENDQWVhZ0F3SUJBZ0lCQkRBS0JnZ3Foa2pPUFFRREFqQlNNUXN3Q1FZRFZRUUdFd0pZV0RFYU1CZ0dBMVVFQ2d3UlUzUmhkR1VnUW5KcFpHZGxJRlJGVTFReEp6QWxCZ05WQkFNTUhsUkZVMVF0VDA1TVdTQlRkR0YwWlNCQ2NtbGtaMlVnVW05dmRDQkRRVEFlRncweU5qQXhNREV3TURBd01EQmFGdzB5T1RBeE1ERXdNREF3TURCYU1FNHhDekFKQmdOVkJBWVRBbGhZTVJvd0dBWURWUVFLREJGVGRHRjBaU0JDY21sa1oyVWdWRVZUVkRFak1DRUdBMVVFQXd3YVZFVlRWQzFQVGt4WklGUnlhV0ZzSUVsemMzVnBibWNnUTBFd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFSbGlZcUdUQkd5WXQrUlV2aCtUc2pvc0ZoL3UvYzVGSG1aZGt0cEViTDFxYnh2SDFrZmY2Z1pPQ29aWEFWWGUxVlpja1lFWHJRcm1oUDhJay8rVmkwc280R3dNSUd0TUJJR0ExVWRFd0VCL3dRSU1BWUJBZjhDQVFBd0RnWURWUjBQQVFIL0JBUURBZ0VHTUJFR0ExVWRJQVFLTUFnd0JnWUVWUjBnQURBZEJnTlZIUTRFRmdRVVVvMnJZQzc3V2RTT3NrNzViVEpmV0RUdENZRXdId1lEVlIwakJCZ3dGb0FVRTZueWRtbEhRWGpZcDgyRWpGRGFxL3o2K1JBd05BWURWUjBmQkMwd0t6QXBvQ2VnSllZamFIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2Y205dmRDMWpZUzVqY213d0NnWUlLb1pJemowRUF3SURTQUF3UlFJZ2VIMTNLU0FYMWk5VEZ6b2hKQmF6QVFDZ1Z0L2U5Zk1Dc0lDeTd5VzZzNVlDSVFDVFBOajRlangrNWU4WFdWM1NZd3FybEpSSCtCRUtQelpJOTlCc0NxZDg0dz09Il0sIng1dCNTMjU2IjoiT0JjSXpJZk5jREJkZ3lQaDVnd055dWR0NkxEMnU4RDNucm5vaFlrWWc0YyJ9.eyJpc3MiOiJ1cm46c2I6dGVzdDpvaXMteCIsImF1ZCI6InVybjpzYjp0ZXN0OmNsaWVudC12IiwiaWF0IjoxNzkzNjI4MDAwLCJqdGkiOiIwYjE3ZTg0Yi1hNzBiLTQ4MDgtYjc4Mi1hMjRjNDM4NTAyNDUiLCJzYl92ZXIiOnsiY29yZSI6IjAuMCJ9LCJjaGVja19vdXQiOnRydWV9._iJaoHGD5neAjamUwXRhgQWZsH9umisNm3Y80PgmAlKq_C3mU6HTrT9dPYhF496LVdWTsmefkPVcQImOOwCZbQ"
+  },
+  "context": {
+    "client": "urn:sb:test:client-v",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/derived/ci/ci-a-required.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "manifest": [
+      {
+        "core": "0.0",
+        "status": "preferred"
+      }
+    ],
+    "tester_lists": {
+      "urn:sb:test:tester-t": "fixtures/derived/ci/ci-tl-empty.jws"
+    },
+    "replay": [],
+    "last_check_in": {},
+    "check_ins_held": [],
+    "address_over_limit": false,
+    "remote_address": "198.51.100.7",
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "accepted",
+    "status": 200,
+    "check_out": true,
+    "receipt": {
+      "lease_until": 1793628000,
+      "operators": [],
+      "versions": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ]
+    },
+    "allowed_by": [],
+    "unauthorized": [],
+    "fault_reports": []
+  }
+}

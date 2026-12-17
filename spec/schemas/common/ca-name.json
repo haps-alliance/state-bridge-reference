@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CA name",
+  "description": "A certificate authority's subject name, written as an RFC 4514 string. Receivers compare it with certificate names as parsed names, as RFC 5280 path validation does (design 5.5; decision 0005).",
+  "type": "string",
+  "minLength": 3,
+  "maxLength": 1024
+}

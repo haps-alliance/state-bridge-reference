@@ -1,0 +1,380 @@
+{
+  "about": "TEST-ONLY. The test world every example and vector is built from: participants, a mock PKI derived from the published seed below, test regions, two mock states each publishing its own authority statement and lists (decision 0028), authorizations and fleets. Hand-written; everything else in spec/test-vectors/pki and spec/test-vectors/fixtures is generated from it by make regen. Neutral names only; regions use codes starting with X, which ICAO assigns to no region.",
+  "time": 1793628000,
+  "time_note": "T0, 2026-11-02T14:00:00Z, the design's example time. Placeholders such as $T-31 are relative to it.",
+  "pki": {
+    "seed": "State Bridge V0 TEST-ONLY PKI seed, 5 November 2026. Never use for anything but tests.",
+    "message_signing_eku": "1.3.6.1.4.1.11243.20.1.1",
+    "message_signing_eku_note": "id-messageSigning, the device message-signing extended key usage of ICAO Doc 10169, section 10.4.",
+    "levels": {
+      "LowDevice": "1.3.27.16.1.1.0.2",
+      "MediumDevice": "1.3.27.16.1.1.0.5",
+      "MediumDeviceHardware": "1.3.27.16.1.1.0.8"
+    },
+    "levels_note": "The Doc 10169 device levels a message-signing certificate can hold, lowest first (decision 0037). A leaf asserts its level and each lower one (Doc 10169 section 7.1.6), or only the policy OIDs it lists under policies.",
+    "crl_base": "http://pki.example.test/",
+    "root": {"name": "root-ca", "subject": "CN=TEST-ONLY State Bridge Root CA,O=State Bridge TEST,C=XX", "curve": "P-256", "serial": 1, "not_before": "2026-01-01T00:00:00Z", "not_after": "2031-01-01T00:00:00Z"},
+    "extra_roots": [
+      {"name": "mock-xa-root", "subject": "CN=TEST-ONLY Mock State XA Root CA,O=Mock State XA TEST,C=XA", "curve": "P-256", "serial": 10, "not_before": "2026-01-01T00:00:00Z", "not_after": "2031-01-01T00:00:00Z"},
+      {"name": "mock-xb-root", "subject": "CN=TEST-ONLY Mock State XB Root CA,O=Mock State XB TEST,C=XB", "curve": "P-256", "serial": 11, "not_before": "2026-01-01T00:00:00Z", "not_after": "2031-01-01T00:00:00Z"}
+    ],
+    "extra_roots_note": "Decision 0054: one mock root for each mock state code, xa and xb, so that the rule that a path ends at an anchor of the state the participant ID names can fail and be tested. Each has one issuing CA, and the two CAs carry the same subject name on purpose: a CA is named by its subject, which any PKI can give one of its own, and that is the case the rule stops.",
+    "extra_cas": [
+      {"name": "mock-xa-ca", "subject": "CN=TEST-ONLY Mock State Issuing CA,O=Mock State TEST,C=XX", "issuer": "mock-xa-root", "curve": "P-256", "serial": 12, "not_before": "2026-01-01T00:00:00Z", "not_after": "2029-01-01T00:00:00Z"},
+      {"name": "mock-xb-ca", "subject": "CN=TEST-ONLY Mock State Issuing CA,O=Mock State TEST,C=XX", "issuer": "mock-xb-root", "curve": "P-256", "serial": 13, "not_before": "2026-01-01T00:00:00Z", "not_after": "2029-01-01T00:00:00Z"}
+    ],
+    "cas": [
+      {"name": "state-a-ca", "subject": "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA", "issuer": "root-ca", "curve": "P-256", "serial": 2, "not_before": "2026-01-01T00:00:00Z", "not_after": "2029-01-01T00:00:00Z"},
+      {"name": "state-b-ca", "subject": "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB", "issuer": "root-ca", "curve": "P-256", "serial": 3, "not_before": "2026-01-01T00:00:00Z", "not_after": "2029-01-01T00:00:00Z"},
+      {"name": "trial-ca", "subject": "CN=TEST-ONLY Trial Issuing CA,O=State Bridge TEST,C=XX", "issuer": "root-ca", "curve": "P-256", "serial": 4, "not_before": "2026-01-01T00:00:00Z", "not_after": "2029-01-01T00:00:00Z"}
+    ],
+    "leaves": [
+      {"name": "authority-a", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A,O=State A TEST,C=XA", "host": "authority-a.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 201, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "entity-e", "participant": "urn:sb:test:entity-e", "subject": "CN=entity-e.example.test,OU=TEST-ONLY Entity E,O=State A TEST,C=XA", "host": "entity-e.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 202, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "client-v", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 203, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "client-v-expired", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 204, "not_before": "2026-07-01T00:00:00Z", "not_after": "2026-09-29T00:00:00Z", "level": "MediumDevice"},
+      {"name": "client-w", "participant": "urn:sb:test:client-w", "subject": "CN=client-w.example.test,OU=TEST-ONLY Client W,O=State A TEST,C=XA", "host": "client-w.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 205, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "client-u", "participant": "urn:sb:test:client-u", "subject": "CN=client-u.example.test,OU=TEST-ONLY Client U,O=State A TEST,C=XA", "host": "client-u.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 206, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "authority-b", "participant": "urn:sb:test:authority-b", "subject": "CN=authority-b.example.test,OU=TEST-ONLY Authority B,O=State B TEST,C=XB", "host": "authority-b.example.test", "issuer": "state-b-ca", "curve": "P-256", "serial": 301, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "ois-x", "participant": "urn:sb:test:ois-x", "subject": "CN=ois-x.example.test,OU=TEST-ONLY OIS X,O=State Bridge TEST,C=XX", "host": "ois-x.example.test", "issuer": "trial-ca", "curve": "P-256", "serial": 401, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "ois-x-low", "participant": "urn:sb:test:ois-x", "subject": "CN=ois-x-low.example.test,OU=TEST-ONLY OIS X at the lowest level,O=State Bridge TEST,C=XX", "host": "ois-x.example.test", "issuer": "trial-ca", "curve": "P-256", "serial": 403, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "LowDevice"},
+      {"name": "client-v-low", "participant": "urn:sb:test:client-v", "subject": "CN=client-v-low.example.test,OU=TEST-ONLY Client V at the lowest level,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 225, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "LowDevice"},
+      {"name": "authority-a-expired-revoked", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A,O=State A TEST,C=XA", "host": "authority-a.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 227, "not_before": "2026-07-01T00:00:00Z", "not_after": "2026-10-31T00:00:00Z", "level": "MediumDevice"},
+      {"name": "entity-e-trial", "participant": "urn:sb:test:entity-e", "subject": "CN=entity-e-trial.example.test,OU=TEST-ONLY Entity E under the trial CA,O=State Bridge TEST,C=XX", "host": "entity-e.example.test", "issuer": "trial-ca", "curve": "P-256", "serial": 226, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "ois-y", "participant": "urn:sb:test:ois-y", "subject": "CN=ois-y.example.test,OU=TEST-ONLY OIS Y,O=State Bridge TEST,C=XX", "host": "ois-y.example.test", "issuer": "trial-ca", "curve": "P-384", "serial": 402, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "tester-t", "participant": "urn:sb:test:tester-t", "subject": "CN=tester-t.example.test,OU=TEST-ONLY Tester T,O=State Bridge TEST,C=XX", "host": "tester-t.example.test", "issuer": "trial-ca", "curve": "P-256", "serial": 501, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "authority-a-forged", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A misissued,O=State B TEST,C=XB", "host": "authority-a.example.test", "issuer": "state-b-ca", "curve": "P-256", "serial": 302, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "note": "A certificate naming State A's authority, misissued under State B's CA: the signer of a forged State A statement (decision 0035)."},
+      {"name": "client-v-own-policy", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 207, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "policies": ["1.3.6.1.4.1.32473.1.1"], "note": "Client V's certificate asserting only its CA's own policy, under the documentation enterprise number of RFC 5612, and none of the Doc 10169 levels (decision 0040)."},
+      {"name": "authority-a-expired", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A,O=State A TEST,C=XA", "host": "authority-a.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 208, "not_before": "2026-07-01T00:00:00Z", "not_after": "2026-10-31T00:00:00Z", "level": "MediumDevice"},
+      {"name": "authority-a-compromised", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A,O=State A TEST,C=XA", "host": "authority-a.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 209, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "authority-a-revoked", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A,O=State A TEST,C=XA", "host": "authority-a.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 210, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "authority-a-superseded", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A,O=State A TEST,C=XA", "host": "authority-a.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 221, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "note": "Authority A's certificate revoked as superseded, with no invalidity date, after a planned key change (decision 0058)."},
+      {"name": "authority-a-retired", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A,O=State A TEST,C=XA", "host": "authority-a.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 222, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "note": "Authority A's certificate revoked for cessation of operation, with no invalidity date (decision 0058)."},
+      {"name": "authority-a-unreasoned", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A,O=State A TEST,C=XA", "host": "authority-a.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 223, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "note": "Authority A's certificate revoked with neither a reason nor an invalidity date (decision 0058)."},
+      {"name": "authority-a-superseded-dated", "participant": "urn:sb:test:authority-a", "subject": "CN=authority-a.example.test,OU=TEST-ONLY Authority A,O=State A TEST,C=XA", "host": "authority-a.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 224, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "note": "Authority A's certificate revoked as superseded, with an invalidity date: the date decides, whatever the reason (decision 0058)."},
+      {"name": "client-v-hold", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 211, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "client-v-renewed", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 212, "not_before": "2026-11-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "client-v-two-ids", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 213, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "san_uris": ["urn:sb:test:client-v", "urn:sb:test:client-u"]},
+      {"name": "client-v-extra-ku", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 214, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "key_usage": ["digital_signature", "key_encipherment"]},
+      {"name": "client-v-extra-eku", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 215, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "eku": ["1.3.6.1.4.1.11243.20.1.1", "1.3.6.1.5.5.7.3.1"]},
+      {"name": "client-v-ca", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 216, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "ca": true},
+      {"name": "client-v-p521", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-521", "serial": 217, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "client-v-no-crl-dp", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 218, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "no_crl_dp": true},
+      {"name": "client-v-sha512", "participant": "urn:sb:test:client-v", "subject": "CN=client-v.example.test,OU=TEST-ONLY Client V,O=State A TEST,C=XA", "host": "client-v.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 220, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice", "signature_hash": "SHA-512", "note": "Client V's certificate signed by its CA with SHA-512, a signature outside Doc 10169 Table 7A (SB-0242)."},
+      {"name": "tester-t-under-a", "participant": "urn:sb:test:tester-t", "subject": "CN=tester-t.example.test,OU=TEST-ONLY Tester T,O=State A TEST,C=XA", "host": "tester-t.example.test", "issuer": "state-a-ca", "curve": "P-256", "serial": 219, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "entity-e-under-b", "participant": "urn:sb:test:entity-e", "subject": "CN=entity-e.example.test,OU=TEST-ONLY Entity E,O=State B TEST,C=XB", "host": "entity-e.example.test", "issuer": "state-b-ca", "curve": "P-256", "serial": 303, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "tester-u", "participant": "urn:sb:test:tester-u", "subject": "CN=tester-u.example.test,OU=TEST-ONLY Tester U,O=State Bridge TEST,C=XX", "host": "tester-u.example.test", "issuer": "trial-ca", "curve": "P-256", "serial": 502, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "client-v-xa", "participant": "urn:sb:xa:client-v", "subject": "CN=client-v-xa.example.test,OU=TEST-ONLY Client V under XA,O=Mock State TEST,C=XX", "host": "client-v-xa.example.test", "issuer": "mock-xa-ca", "curve": "P-256", "serial": 601, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "client-v-xa-misissued", "participant": "urn:sb:xa:client-v", "subject": "CN=client-v-xa-misissued.example.test,OU=TEST-ONLY Client V under XA MISISSUED under XB,O=Mock State TEST,C=XX", "host": "client-v-xa-misissued.example.test", "issuer": "mock-xb-ca", "curve": "P-256", "serial": 602, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "ois-x-xa", "participant": "urn:sb:xa:ois-x", "subject": "CN=ois-x-xa.example.test,OU=TEST-ONLY OIS X under XA,O=Mock State TEST,C=XX", "host": "ois-x-xa.example.test", "issuer": "mock-xa-ca", "curve": "P-256", "serial": 611, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "ois-x-xa-misissued", "participant": "urn:sb:xa:ois-x", "subject": "CN=ois-x-xa-misissued.example.test,OU=TEST-ONLY OIS X under XA MISISSUED under XB,O=Mock State TEST,C=XX", "host": "ois-x-xa-misissued.example.test", "issuer": "mock-xb-ca", "curve": "P-256", "serial": 612, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "tester-t-xa", "participant": "urn:sb:xa:tester-t", "subject": "CN=tester-t-xa.example.test,OU=TEST-ONLY Tester T under XA,O=Mock State TEST,C=XX", "host": "tester-t-xa.example.test", "issuer": "mock-xa-ca", "curve": "P-256", "serial": 621, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"},
+      {"name": "tester-t-xa-misissued", "participant": "urn:sb:xa:tester-t", "subject": "CN=tester-t-xa-misissued.example.test,OU=TEST-ONLY Tester T under XA MISISSUED under XB,O=Mock State TEST,C=XX", "host": "tester-t-xa-misissued.example.test", "issuer": "mock-xb-ca", "curve": "P-256", "serial": 622, "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z", "level": "MediumDevice"}
+    ],
+    "crls": [
+      {"issuer": "mock-xa-root", "number": 1, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []},
+      {"issuer": "mock-xb-root", "number": 1, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []},
+      {"issuer": "mock-xa-ca", "number": 1, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []},
+      {"issuer": "mock-xb-ca", "number": 1, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []},
+      {"name": "mock-xa-ca-2", "issuer": "mock-xa-ca", "number": 2, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": [
+        {"serial": 611, "reason": "key_compromise", "revoked_at": "2026-11-02T05:00:00Z"}]},
+      {"name": "mock-xb-ca-3", "issuer": "mock-xb-ca", "number": 3, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []},
+      {"name": "mock-xa-ca-4", "issuer": "mock-xa-ca", "number": 4, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []},
+      {"name": "mock-xb-ca-5", "issuer": "mock-xb-ca", "number": 5, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": [
+        {"serial": 611, "reason": "key_compromise", "revoked_at": "2026-11-02T05:00:00Z"}]},
+      {"name": "root-ca-4", "issuer": "root-ca", "number": 4, "this_update": "2026-11-02T12:00:00Z", "next_update": "2026-11-03T12:00:00Z", "revoked": [
+        {"serial": 2, "reason": "ca_compromise", "revoked_at": "2026-11-02T11:00:00Z"}]},
+      {"name": "root-ca-5", "issuer": "root-ca", "number": 5, "this_update": "2026-11-02T12:00:00Z", "next_update": "2026-11-03T12:00:00Z", "revoked": [
+        {"serial": 2, "reason": "superseded", "revoked_at": "2026-11-02T11:00:00Z"}]},
+      {"name": "root-ca-6", "issuer": "root-ca", "number": 6, "this_update": "2026-11-02T12:00:00Z", "next_update": "2026-11-03T12:00:00Z", "revoked": [
+        {"serial": 4, "reason": "superseded", "revoked_at": "2026-11-02T11:00:00Z"}]},
+      {"name": "root-ca-7", "issuer": "root-ca", "number": 7, "this_update": "2026-11-02T12:00:00Z", "next_update": "2026-11-03T12:00:00Z", "revoked": [
+        {"serial": 4, "reason": "ca_compromise", "revoked_at": "2026-11-02T11:00:00Z"}]},
+      {"issuer": "root-ca", "number": 3, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []},
+      {"name": "state-a-ca-116", "issuer": "state-a-ca", "number": 116, "this_update": "2026-10-31T06:00:00Z", "next_update": "2026-11-01T06:00:00Z", "revoked": []},
+      {"name": "state-a-ca-117", "issuer": "state-a-ca", "number": 117, "this_update": "2026-11-01T06:00:00Z", "next_update": "2026-11-01T15:00:00Z", "revoked": []},
+      {"name": "state-a-ca-119", "issuer": "state-a-ca", "number": 119, "this_update": "2026-11-02T12:00:00Z", "next_update": "2026-11-03T12:00:00Z", "revoked": [
+        {"serial": 209, "reason": "key_compromise", "revoked_at": "2026-11-02T11:00:00Z", "invalidity_date": "2026-11-02T08:00:00Z"},
+        {"serial": 210, "reason": "key_compromise", "revoked_at": "2026-11-02T11:00:00Z"},
+        {"serial": 211, "reason": "certificate_hold", "revoked_at": "2026-11-02T11:00:00Z"},
+        {"serial": 221, "reason": "superseded", "revoked_at": "2026-11-02T11:00:00Z"},
+        {"serial": 222, "reason": "cessation_of_operation", "revoked_at": "2026-11-02T11:00:00Z"},
+        {"serial": 223, "revoked_at": "2026-11-02T11:00:00Z"},
+        {"serial": 224, "reason": "superseded", "revoked_at": "2026-11-02T11:00:00Z", "invalidity_date": "2026-11-02T08:00:00Z"}]},
+      {"name": "state-a-ca-120", "issuer": "state-a-ca", "number": 120, "this_update": "2026-11-02T12:00:00Z", "next_update": "2026-11-03T12:00:00Z", "revoked": [
+        {"serial": 227, "reason": "key_compromise", "revoked_at": "2026-11-02T11:00:00Z"}]},
+      {"issuer": "state-a-ca", "number": 118, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []},
+      {"name": "state-b-ca-5", "issuer": "state-b-ca", "number": 5, "this_update": "2026-10-31T06:00:00Z", "next_update": "2026-11-01T06:00:00Z", "revoked": []},
+      {"issuer": "state-b-ca", "number": 7, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []},
+      {"issuer": "trial-ca", "number": 21, "this_update": "2026-11-02T06:00:00Z", "next_update": "2026-11-03T06:00:00Z", "revoked": []}
+    ]
+  },
+  "regions": {
+    "note": "Each region is a square in degrees, [lat_min, lat_max] by [lng_min, lng_max], with great-circle edges. It is its own shape: the boundary map has no buffer (decision 0056). Its state is the code of the mock state the boundary map assigns it to, as ICAO's assignment would be (decision 0044): xa for State A, xb for State B, codes ISO 3166-1 leaves to its users.",
+    "XAAA": {"lat": [0, 2], "lng": [0, 2], "state": "xa"},
+    "XAAB": {"lat": [0, 2], "lng": [2, 4], "state": "xa"},
+    "XAAC": {"lat": [2, 4], "lng": [0, 2], "state": "xa"},
+    "XBBA": {"lat": [0, 2], "lng": [-2, 0], "state": "xb"}
+  },
+  "boundary_maps": [
+    {"version": "bm-1", "regions": ["XAAA", "XAAB", "XAAC", "XBBA"], "url": "https://maps.example.test/boundary-maps/bm-1.json"},
+    {"version": "bm-0", "regions": ["XAAA", "XAAB", "XAAC", "XBBA"], "url": "https://maps.example.test/boundary-maps/bm-0.json"}
+  ],
+  "authorizations": {
+    "C1": {"signer": "authority-a", "claims": {
+      "iss": "urn:sb:test:authority-a", "sub": "urn:sb:test:entity-e", "jti": "$uuid:C1", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:C1-series", "purpose": "state-bridge", "iat": 1793318400, "nbf": 1793318400, "exp": 1793923200,
+      "airspace": {"regions": ["XAAA", "XAAB", "XAAC"]},
+      "scopes": ["positions", "identification"], "delegable": true,
+      "retention": "https://state-a.example.test/rules/retention", "use": "air traffic services"}},
+    "D1": {"signer": "entity-e", "claims": {
+      "iss": "urn:sb:test:entity-e", "sub": "urn:sb:test:client-v", "jti": "$uuid:D1", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:D1-series", "parent": "$uuid:C1-series", "purpose": "state-bridge", "iat": 1792540800, "nbf": 1792540800, "exp": 1795132800,
+      "airspace": {"regions": ["XAAA", "XAAB"]},
+      "scopes": ["positions"]}},
+    "D3": {"signer": "entity-e", "claims": {
+      "iss": "urn:sb:test:entity-e", "sub": "urn:sb:test:client-v", "jti": "$uuid:D3", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:D3-series", "parent": "$uuid:C1-series", "purpose": "state-bridge", "iat": 1792540800, "nbf": 1792540800, "exp": 1795132800,
+      "airspace": {"regions": ["XAAA", "XAAB"]},
+      "scopes": ["identification"]}},
+    "CB2": {"signer": "authority-b", "claims": {
+      "iss": "urn:sb:test:authority-b", "sub": "urn:sb:test:entity-e", "jti": "$uuid:CB2", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:CB2-series", "purpose": "state-bridge", "iat": 1793318400, "nbf": 1793318400, "exp": 1793923200,
+      "airspace": {"regions": ["XAAA", "XBBA"]},
+      "scopes": ["positions", "identification"], "delegable": true,
+      "retention": "https://state-b.example.test/rules/retention", "use": "air traffic services"}},
+    "D5": {"signer": "entity-e", "claims": {
+      "iss": "urn:sb:test:entity-e", "sub": "urn:sb:test:client-v", "jti": "$uuid:D5", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:D5-series", "parent": "$uuid:CB2-series", "purpose": "state-bridge", "iat": 1792540800, "nbf": 1792540800, "exp": 1795132800,
+      "airspace": {"regions": ["XAAA", "XBBA"]},
+      "scopes": ["positions"]}},
+    "C1-old": {"signer": "authority-a", "note": "The issue of C1's series before C1: same series, expired on 30 Oct.", "claims": {
+      "iss": "urn:sb:test:authority-a", "sub": "urn:sb:test:entity-e", "jti": "$uuid:C1-old", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:C1-series", "purpose": "state-bridge", "iat": 1792713600, "nbf": 1792713600, "exp": 1793318400,
+      "airspace": {"regions": ["XAAA", "XAAB", "XAAC"]},
+      "scopes": ["positions", "identification"], "delegable": true, "retention": "https://state-a.example.test/rules/retention"}},
+    "C1-long": {"signer": "authority-a", "note": "An issue of C1's series whose expiry, 31 Dec, is after that of Authority A's certificate, 30 Dec.", "claims": {
+      "iss": "urn:sb:test:authority-a", "sub": "urn:sb:test:entity-e", "jti": "$uuid:C1-long", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:C1-series", "purpose": "state-bridge", "iat": 1793318400, "nbf": 1793318400, "exp": 1798675200,
+      "airspace": {"regions": ["XAAA", "XAAB", "XAAC"]},
+      "scopes": ["positions", "identification"], "delegable": true, "retention": "https://state-a.example.test/rules/retention"}},
+    "CN": {"signer": "authority-a", "note": "A credential its authority does not let Entity E delegate.", "claims": {
+      "iss": "urn:sb:test:authority-a", "sub": "urn:sb:test:entity-e", "jti": "$uuid:CN", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:CN-series", "purpose": "state-bridge", "iat": 1793318400, "nbf": 1793318400, "exp": 1793923200,
+      "airspace": {"regions": ["XAAA", "XAAB"]},
+      "scopes": ["positions"], "delegable": false, "retention": "https://state-a.example.test/rules/retention"}},
+    "DN": {"signer": "entity-e", "note": "Entity E's delegation under CN, which forbids it.", "claims": {
+      "iss": "urn:sb:test:entity-e", "sub": "urn:sb:test:client-v", "jti": "$uuid:DN", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:DN-series", "parent": "$uuid:CN-series", "purpose": "state-bridge", "iat": 1793318400, "nbf": 1793318400, "exp": 1795132800,
+      "airspace": {"regions": ["XAAA"]},
+      "scopes": ["positions"]}},
+    "D6": {"signer": "entity-e", "note": "A delegation under C1 that also names XBBA, which C1 does not grant.", "claims": {
+      "iss": "urn:sb:test:entity-e", "sub": "urn:sb:test:client-v", "jti": "$uuid:D6", "sb_ver": {"core": "0.0"},
+      "series": "$uuid:D6-series", "parent": "$uuid:C1-series", "purpose": "state-bridge", "iat": 1792540800, "nbf": 1792540800, "exp": 1795132800,
+      "airspace": {"regions": ["XAAA", "XBBA"]},
+      "scopes": ["positions"]}}
+  },
+  "lists": {
+    "state-a-statement-7": {"signer": "authority-a", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "authority-statement", "sb_ver": {"core": "0.0"}, "seq": 7, "iat": 1793577600, "next_update": 1794182400,
+      "ca": ["$subject:state-a-ca"], "purpose": "civil",
+      "regions": [{"region": "XAAA", "basis": "ats"}, {"region": "XAAB", "basis": "ats"}, {"region": "XAAC", "basis": "ats"}],
+      "client_list": "https://state-a.example.test/clients.jws", "revocation_list": "https://state-a.example.test/revocations.jws",
+      "testers": [
+        {"id": "urn:sb:test:tester-t", "ca": ["$subject:trial-ca"], "revocation_list": "https://tester-t.example.test/revocations.jws"}
+      ],
+      "boundary_maps": [
+        {"version": "bm-1", "url": "https://maps.example.test/boundary-maps/bm-1.json", "sha256": "$sha256:boundary-map:bm-1"},
+        {"version": "bm-0", "url": "https://maps.example.test/boundary-maps/bm-0.json", "sha256": "$sha256:boundary-map:bm-0"}
+      ]}},
+    "state-a-statement-forged": {"signer": "authority-a-forged", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "authority-statement", "sb_ver": {"core": "0.0"}, "seq": 7, "iat": 1793577600, "next_update": 1794182400,
+      "ca": ["$subject:state-b-ca"], "purpose": "civil",
+      "regions": [{"region": "XAAA", "basis": "ats"}, {"region": "XAAB", "basis": "ats"}, {"region": "XAAC", "basis": "ats"}],
+      "client_list": "https://state-a.example.test/clients.jws", "revocation_list": "https://state-a.example.test/revocations.jws",
+      "testers": [
+        {"id": "urn:sb:test:tester-t", "ca": ["$subject:trial-ca"], "revocation_list": "https://tester-t.example.test/revocations.jws"}
+      ],
+      "boundary_maps": [
+        {"version": "bm-1", "url": "https://maps.example.test/boundary-maps/bm-1.json", "sha256": "$sha256:boundary-map:bm-1"},
+        {"version": "bm-0", "url": "https://maps.example.test/boundary-maps/bm-0.json", "sha256": "$sha256:boundary-map:bm-0"}
+      ]}},
+    "state-a-statement-8": {"signer": "authority-a", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "authority-statement", "sb_ver": {"core": "0.0"}, "seq": 8, "iat": 1793581200, "next_update": 1794182400,
+      "ca": ["$subject:state-a-ca"], "purpose": "civil",
+      "regions": [{"region": "XAAA", "basis": "ats"}, {"region": "XAAB", "basis": "ats"}, {"region": "XAAC", "basis": "ats"}],
+      "client_list": "https://state-a.example.test/clients.jws", "revocation_list": "https://state-a.example.test/revocations.jws",
+      "testers": [
+        {"id": "urn:sb:test:tester-t", "ca": ["$subject:trial-ca"], "revocation_list": "https://tester-t.example.test/revocations.jws"}
+      ],
+      "boundary_maps": [
+        {"version": "bm-1", "url": "https://maps.example.test/boundary-maps/bm-1.json", "sha256": "$sha256:boundary-map:bm-1"},
+        {"version": "bm-0", "url": "https://maps.example.test/boundary-maps/bm-0.json", "sha256": "$sha256:boundary-map:bm-0"}
+      ],
+      "policy_levels": [
+        {"ca": "$subject:state-a-ca", "policy": "1.3.6.1.4.1.32473.1.1", "level": "MediumDevice"}
+      ]}},
+    "state-a-statement-9": {"signer": "authority-a", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "authority-statement", "sb_ver": {"core": "0.0"}, "seq": 9, "iat": 1793581200, "next_update": 1794182400,
+      "ca": ["$subject:state-a-ca"], "purpose": "civil",
+      "regions": [{"region": "XAAA", "basis": "ats"}, {"region": "XAAB", "basis": "ats"}, {"region": "XAAC", "basis": "ats"}],
+      "client_list": "https://state-a.example.test/clients.jws", "revocation_list": "https://state-a.example.test/revocations.jws",
+      "testers": [
+        {"id": "urn:sb:test:tester-t", "ca": ["$subject:trial-ca"], "revocation_list": "https://tester-t.example.test/revocations.jws"}
+      ],
+      "boundary_maps": [
+        {"version": "bm-1", "url": "https://maps.example.test/boundary-maps/bm-1.json", "sha256": "$sha256:boundary-map:bm-1"},
+        {"version": "bm-0", "url": "https://maps.example.test/boundary-maps/bm-0.json", "sha256": "$sha256:boundary-map:bm-0"}
+      ],
+      "policy_levels": [
+        {"ca": "$subject:state-b-ca", "policy": "1.3.6.1.4.1.32473.1.1", "level": "MediumDevice"}
+      ]}},
+    "state-b-statement-3": {"signer": "authority-b", "note": "State B also claims XAAA, which the boundary map assigns to State A: the claim breaks SB-0322 on purpose, and receivers cut it (SB-0325, decision 0044).", "claims": {
+      "iss": "urn:sb:test:authority-b", "list": "authority-statement", "sb_ver": {"core": "0.0"}, "seq": 3, "iat": 1793577600, "next_update": 1794182400,
+      "ca": ["$subject:state-b-ca"], "purpose": "civil",
+      "regions": [{"region": "XBBA", "basis": "ats"}, {"region": "XAAA", "basis": "ats"}],
+      "client_list": "https://state-b.example.test/clients.jws", "revocation_list": "https://state-b.example.test/revocations.jws",
+      "testers": [],
+      "boundary_maps": [
+        {"version": "bm-1", "url": "https://maps.example.test/boundary-maps/bm-1.json", "sha256": "$sha256:boundary-map:bm-1"}
+      ]}},
+    "state-b-statement-4": {"signer": "authority-b", "note": "State B pins, under the common version bm-1, a file of its own: the hash is that of bm-0 (decision 0044).", "claims": {
+      "iss": "urn:sb:test:authority-b", "list": "authority-statement", "sb_ver": {"core": "0.0"}, "seq": 4, "iat": 1793581200, "next_update": 1794182400,
+      "ca": ["$subject:state-b-ca"], "purpose": "civil",
+      "regions": [{"region": "XBBA", "basis": "ats"}, {"region": "XAAA", "basis": "ats"}],
+      "client_list": "https://state-b.example.test/clients.jws", "revocation_list": "https://state-b.example.test/revocations.jws",
+      "testers": [],
+      "boundary_maps": [
+        {"version": "bm-1", "url": "https://state-b.example.test/boundary-maps/bm-1.json", "sha256": "$sha256:boundary-map:bm-0"}
+      ]}},
+    "authority-a-clients-12": {"signer": "authority-a", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "data-clients", "sb_ver": {"core": "0.0"}, "seq": 12, "iat": 1793491200, "next_update": 1794096000,
+      "ca": ["$subject:state-a-ca"],
+      "ois_policy": {"compliance": "none", "blocked": []},
+      "entities": [{"id": "urn:sb:test:entity-e", "revocation_list": "https://entity-e.example.test/revocations.jws"}],
+      "clients": [
+        {"id": "urn:sb:test:client-v", "serves": ["urn:sb:test:entity-e"], "regions": ["XAAA", "XAAB", "XAAC"],
+         "check_in": "https://client-v.example.test/statebridge/v0/check-ins",
+         "versions": [{"core": "0.0", "status": "preferred"}],
+         "contacts": {"operations": "mailto:operations@client-v.example.test", "security": "mailto:security@client-v.example.test"}},
+        {"id": "urn:sb:test:client-w", "serves": ["urn:sb:test:entity-e"], "regions": ["XAAA"],
+         "check_in": "https://client-w.example.test/statebridge/v0/check-ins",
+         "versions": [{"core": "0.0", "status": "preferred"}],
+         "contacts": {"operations": "mailto:operations@client-w.example.test", "security": "mailto:security@client-w.example.test"}}
+      ]}},
+    "authority-a-clients-13": {"signer": "authority-a", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "data-clients", "sb_ver": {"core": "0.0"}, "seq": 13, "iat": 1793581200, "next_update": 1794096000,
+      "ca": ["$subject:state-a-ca"], "min_level": "MediumDevice",
+      "ois_policy": {"compliance": "none", "blocked": []},
+      "entities": [{"id": "urn:sb:test:entity-e", "revocation_list": "https://entity-e.example.test/revocations.jws"}],
+      "clients": [
+        {"id": "urn:sb:test:client-v", "serves": ["urn:sb:test:entity-e"], "regions": ["XAAA", "XAAB", "XAAC"],
+         "check_in": "https://client-v.example.test/statebridge/v0/check-ins",
+         "versions": [{"core": "0.0", "status": "preferred"}],
+         "contacts": {"operations": "mailto:operations@client-v.example.test", "security": "mailto:security@client-v.example.test"}},
+        {"id": "urn:sb:test:client-w", "serves": ["urn:sb:test:entity-e"], "regions": ["XAAA"],
+         "check_in": "https://client-w.example.test/statebridge/v0/check-ins",
+         "versions": [{"core": "0.0", "status": "preferred"}],
+         "contacts": {"operations": "mailto:operations@client-w.example.test", "security": "mailto:security@client-w.example.test"}}
+      ]}},
+    "authority-a-clients-14": {"signer": "authority-a", "note": "List 13, with State A now requiring a compliance certificate of every OIS.", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "data-clients", "sb_ver": {"core": "0.0"}, "seq": 14, "iat": 1793584800, "next_update": 1794096000,
+      "ca": ["$subject:state-a-ca"], "min_level": "MediumDevice",
+      "ois_policy": {"compliance": "required", "blocked": []},
+      "entities": [{"id": "urn:sb:test:entity-e", "revocation_list": "https://entity-e.example.test/revocations.jws"}],
+      "clients": [
+        {"id": "urn:sb:test:client-v", "serves": ["urn:sb:test:entity-e"], "regions": ["XAAA", "XAAB", "XAAC"],
+         "check_in": "https://client-v.example.test/statebridge/v0/check-ins",
+         "versions": [{"core": "0.0", "status": "preferred"}],
+         "contacts": {"operations": "mailto:operations@client-v.example.test", "security": "mailto:security@client-v.example.test"}},
+        {"id": "urn:sb:test:client-w", "serves": ["urn:sb:test:entity-e"], "regions": ["XAAA"],
+         "check_in": "https://client-w.example.test/statebridge/v0/check-ins",
+         "versions": [{"core": "0.0", "status": "preferred"}],
+         "contacts": {"operations": "mailto:operations@client-w.example.test", "security": "mailto:security@client-w.example.test"}}
+      ]}},
+    "authority-a-revocations-31": {"signer": "authority-a", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "revocations", "sb_ver": {"core": "0.0"}, "seq": 31, "iat": 1793577600, "next_update": 1793664000, "exp": 1794182400,
+      "jtis": [], "series": []}},
+    "authority-a-revocations-32": {"signer": "authority-a", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "revocations", "sb_ver": {"core": "0.0"}, "seq": 32, "iat": 1793626200, "next_update": 1793712600, "exp": 1794231000,
+      "jtis": ["$uuid:C1"], "series": []}},
+    "entity-e-revocations-4": {"signer": "entity-e", "claims": {
+      "iss": "urn:sb:test:entity-e", "list": "revocations", "sb_ver": {"core": "0.0"}, "seq": 4, "iat": 1793404800, "exp": 1794009600,
+      "jtis": [], "series": []}},
+    "authority-b-clients-3": {"signer": "authority-b", "claims": {
+      "iss": "urn:sb:test:authority-b", "list": "data-clients", "sb_ver": {"core": "0.0"}, "seq": 3, "iat": 1793491200,
+      "ca": ["$subject:state-b-ca"],
+      "entities": [{"id": "urn:sb:test:entity-e", "revocation_list": "https://entity-e.example.test/revocations.jws"}],
+      "clients": []}},
+    "authority-b-clients-4": {"signer": "authority-b", "note": "State B names State A's CA for Entity E, and lists no client.", "claims": {
+      "iss": "urn:sb:test:authority-b", "list": "data-clients", "sb_ver": {"core": "0.0"}, "seq": 4, "iat": 1793494800,
+      "ca": ["$subject:state-b-ca"],
+      "entities": [{"id": "urn:sb:test:entity-e", "revocation_list": "https://entity-e.example.test/revocations.jws", "ca": ["$subject:state-a-ca"]}],
+      "clients": []}},
+    "authority-b-clients-5": {"signer": "authority-b", "note": "State B lists Client V, whose identity State A issued, for its own region XBBA, naming State A's CA for it and for Entity E (decisions 0041, 0042).", "claims": {
+      "iss": "urn:sb:test:authority-b", "list": "data-clients", "sb_ver": {"core": "0.0"}, "seq": 5, "iat": 1793498400,
+      "ca": ["$subject:state-b-ca"],
+      "entities": [{"id": "urn:sb:test:entity-e", "revocation_list": "https://entity-e.example.test/revocations.jws", "ca": ["$subject:state-a-ca"]}],
+      "clients": [{"id": "urn:sb:test:client-v", "serves": ["urn:sb:test:entity-e"], "regions": ["XBBA"],
+        "check_in": "https://client-v.example.test/statebridge/v0/check-ins", "versions": [{"core": "0.0", "status": "preferred"}],
+        "contacts": {"operations": "mailto:operations@client-v.example.test", "security": "mailto:security@client-v.example.test"},
+        "ca": ["$subject:state-a-ca"]}]}},
+    "authority-b-clients-6": {"signer": "authority-b", "note": "State B lists no client of its own, and names Entity E's client list (decision 0043).", "claims": {
+      "iss": "urn:sb:test:authority-b", "list": "data-clients", "sb_ver": {"core": "0.0"}, "seq": 6, "iat": 1793502000,
+      "ca": ["$subject:state-b-ca"],
+      "entities": [{"id": "urn:sb:test:entity-e", "revocation_list": "https://entity-e.example.test/revocations.jws", "ca": ["$subject:state-a-ca"],
+        "client_list": "https://entity-e.example.test/clients.jws"}],
+      "clients": []}},
+    "entity-e-clients-1": {"signer": "entity-e", "note": "Entity E's client list: Client V, the third-party client it delegates to, for State B's region XBBA (decision 0043).", "claims": {
+      "iss": "urn:sb:test:entity-e", "list": "entity-clients", "sb_ver": {"core": "0.0"}, "seq": 1, "iat": 1793502000,
+      "ca": ["$subject:state-a-ca"],
+      "clients": [{"id": "urn:sb:test:client-v", "serves": ["urn:sb:test:entity-e"], "regions": ["XBBA"],
+        "check_in": "https://client-v.example.test/statebridge/v0/check-ins", "versions": [{"core": "0.0", "status": "preferred"}],
+        "contacts": {"operations": "mailto:operations@client-v.example.test", "security": "mailto:security@client-v.example.test"}}]}},
+    "authority-b-revocations-9": {"signer": "authority-b", "claims": {
+      "iss": "urn:sb:test:authority-b", "list": "revocations", "sb_ver": {"core": "0.0"}, "seq": 9, "iat": 1793577600, "exp": 1794182400,
+      "jtis": [], "series": []}},
+    "authority-a-revocations-30": {"signer": "authority-a", "note": "An older copy, past its expiry of 1 Nov 00:00.", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "revocations", "sb_ver": {"core": "0.0"}, "seq": 30, "iat": 1792972800, "next_update": 1793059200,
+      "exp": 1793577600, "jtis": [], "series": []}},
+    "authority-a-revocations-33": {"signer": "authority-a", "note": "Withdraws C1's whole series.", "claims": {
+      "iss": "urn:sb:test:authority-a", "list": "revocations", "sb_ver": {"core": "0.0"}, "seq": 33, "iat": 1793626200, "next_update": 1793712600,
+      "exp": 1794231000, "jtis": [], "series": ["$uuid:C1-series"]}}
+  },
+  "compliance": {
+    "CC1": {"signer": "tester-t", "note": "Tester T's compliance certificate for OIS X, for core 0.0.", "claims": {
+      "iss": "urn:sb:test:tester-t", "sub": "urn:sb:test:ois-x", "jti": "$uuid:CC1", "iat": 1792886400, "nbf": 1792886400, "exp": 1795996800,
+      "sb_ver": {"core": "0.0"}, "versions": [{"core": "0.0"}], "ca": ["$subject:trial-ca"]}}
+  },
+  "fleets": {
+    "base": {
+      "operators": [
+        {"id": "urn:sb:test:operator-a", "complete": true},
+        {"id": "urn:sb:test:operator-b", "complete": false, "since": 1793627280}
+      ],
+      "flights": [
+        {"name": "F1", "operator": "urn:sb:test:operator-a", "lat": 1.0, "lng": 1.0, "alt": 18000, "pressure_altitude": 17850, "measured": 1793627980, "freshness_s": 60, "extrapolated": false},
+        {"name": "F2", "operator": "urn:sb:test:operator-a", "lat": 2.5, "lng": 1.0, "alt": 18500, "pressure_altitude": 18350, "measured": 1793627970, "freshness_s": 60, "extrapolated": false},
+        {"name": "F3", "operator": "urn:sb:test:operator-a", "lat": 3.7, "lng": 1.0, "alt": 19000, "pressure_altitude": 18850, "measured": 1793627975, "freshness_s": 60, "extrapolated": false},
+        {"name": "F4", "operator": "urn:sb:test:operator-b", "lat": 1.0, "lng": 2.4, "alt": 17000, "pressure_altitude": 16850, "measured": 1793627280, "freshness_s": 120, "extrapolated": false}
+      ],
+      "cooperative_zones": [
+        {"name": "CA1", "operator": "urn:sb:test:operator-a", "flights": ["F1"],
+         "polygon": [[0.5, 0.5], [0.5, 1.5], [3.2, 1.5], [3.2, 0.5]],
+         "altitude_lower": 15000, "altitude_upper": 22000, "reference": "barometric",
+         "time_start": "2026-11-02T12:00:00Z", "time_end": "2026-11-02T18:00:00Z"},
+        {"name": "CA2", "operator": "urn:sb:test:operator-a", "flights": ["F3"],
+         "polygon": [[2.5, 0.8], [2.5, 1.2], [3.9, 1.2], [3.9, 0.8]],
+         "altitude_lower": 15000, "altitude_upper": 22000, "reference": "barometric",
+         "time_start": "2026-11-02T12:00:00Z", "time_end": "2026-11-02T18:00:00Z"}
+      ]
+    },
+    "large": {
+      "operators": [{"id": "urn:sb:test:operator-a", "complete": true}, {"id": "urn:sb:test:operator-b", "complete": true}],
+      "grid": {"operator": "urn:sb:test:operator-a", "count": 2001, "lat0": 0.1, "lng0": 0.1, "step": 0.04, "per_row": 45, "alt": 18000, "pressure_altitude": 17850, "measured": 1793627980, "freshness_s": 60},
+      "flights": [],
+      "cooperative_zones": []
+    }
+  },
+  "ois": {"id": "urn:sb:test:ois-x", "signer": "ois-x", "supported_versions": [{"core": "0.0"}]}
+}

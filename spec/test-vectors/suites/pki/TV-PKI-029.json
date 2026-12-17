@@ -1,0 +1,122 @@
+{
+  "id": "TV-PKI-029",
+  "title": "Control of TV-PKI-028: the same compliance certificate signed with the tester’s certificate under State XA’s own root counts, and the list that requires one allows the check-in",
+  "role": "client",
+  "kind": "check-in",
+  "covers": [
+    "SB-0257",
+    "SB-0421"
+  ],
+  "basis": "SB-0257 and SB-0421: the certificate of urn:sb:xa:tester-t ends at State XA’s root, which the client holds for State XA, through the CA State XA’s statement names for the tester; the certificate is for OIS X, in date, not revoked (the tester’s list is empty) and for core 0.0, so the list that requires one allows the check-in, and allowed_by names it.",
+  "time": 1793628000,
+  "input": {
+    "method": "POST",
+    "path": "/statebridge/v0/check-ins",
+    "content_type": "application/jose",
+    "remote_address": "198.51.100.7",
+    "body": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWNoZWNrLWluK2p3dCIsIng1YyI6WyJNSUlDb3pDQ0FraWdBd0lCQWdJQ0FaRXdDZ1lJS29aSXpqMEVBd0l3VGpFTE1Ba0dBMVVFQmhNQ1dGZ3hHakFZQmdOVkJBb01FVk4wWVhSbElFSnlhV1JuWlNCVVJWTlVNU013SVFZRFZRUUREQnBVUlZOVUxVOU9URmtnVkhKcFlXd2dTWE56ZFdsdVp5QkRRVEFlRncweU5qRXdNREV3TURBd01EQmFGdzB5TmpFeU16QXdNREF3TURCYU1HQXhDekFKQmdOVkJBWVRBbGhZTVJvd0dBWURWUVFLREJGVGRHRjBaU0JDY21sa1oyVWdWRVZUVkRFWU1CWUdBMVVFQ3d3UFZFVlRWQzFQVGt4WklFOUpVeUJZTVJzd0dRWURWUVFEREJKdmFYTXRlQzVsZUdGdGNHeGxMblJsYzNRd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFTdzhHaWhQSzBGN3hIRzE0RjI4VThTcmpxeG1lVnM3b1lCSUxpNUV3a3laWHNxdUdybUhVVGlMZXd5akNBT2Vjd3Z0eDFQa3NCYm1KbjFndE1TajRuSW80SUJBakNCL3pBTUJnTlZIUk1CQWY4RUFqQUFNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFkZHJGQUVCTURBR0ExVWRFUVFwTUNlR0VYVnlianB6WWpwMFpYTjBPbTlwY3kxNGdoSnZhWE10ZUM1bGVHRnRjR3hsTG5SbGMzUXdId1lEVlIwZ0JCZ3dGakFKQmdjckd4QUJBUUFDTUFrR0J5c2JFQUVCQUFVd05RWURWUjBmQkM0d0xEQXFvQ2lnSm9Za2FIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2ZEhKcFlXd3RZMkV1WTNKc01CMEdBMVVkRGdRV0JCUkRWazlQTUZrVDZuakxoUEI2YWhQWlJtZjEyREFmQmdOVkhTTUVHREFXZ0JSU2phdGdMdnRaMUk2eVR2bHRNbDlZTk8wSmdUQUtCZ2dxaGtqT1BRUURBZ05KQURCR0FpRUFxQWt0U2ZzKzY1ZHlzYll0VFc3VlJuTHVEVlpuT2FpMGNGS2RTb0tDdk5JQ0lRQ0FBOUhoNVpLTVNuWTJJbm9CTTRoZDVubUxnMHhvdTE3RnVudFBMbUc1ZVE9PSIsIk1JSUNRRENDQWVhZ0F3SUJBZ0lCQkRBS0JnZ3Foa2pPUFFRREFqQlNNUXN3Q1FZRFZRUUdFd0pZV0RFYU1CZ0dBMVVFQ2d3UlUzUmhkR1VnUW5KcFpHZGxJRlJGVTFReEp6QWxCZ05WQkFNTUhsUkZVMVF0VDA1TVdTQlRkR0YwWlNCQ2NtbGtaMlVnVW05dmRDQkRRVEFlRncweU5qQXhNREV3TURBd01EQmFGdzB5T1RBeE1ERXdNREF3TURCYU1FNHhDekFKQmdOVkJBWVRBbGhZTVJvd0dBWURWUVFLREJGVGRHRjBaU0JDY21sa1oyVWdWRVZUVkRFak1DRUdBMVVFQXd3YVZFVlRWQzFQVGt4WklGUnlhV0ZzSUVsemMzVnBibWNnUTBFd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFSbGlZcUdUQkd5WXQrUlV2aCtUc2pvc0ZoL3UvYzVGSG1aZGt0cEViTDFxYnh2SDFrZmY2Z1pPQ29aWEFWWGUxVlpja1lFWHJRcm1oUDhJay8rVmkwc280R3dNSUd0TUJJR0ExVWRFd0VCL3dRSU1BWUJBZjhDQVFBd0RnWURWUjBQQVFIL0JBUURBZ0VHTUJFR0ExVWRJQVFLTUFnd0JnWUVWUjBnQURBZEJnTlZIUTRFRmdRVVVvMnJZQzc3V2RTT3NrNzViVEpmV0RUdENZRXdId1lEVlIwakJCZ3dGb0FVRTZueWRtbEhRWGpZcDgyRWpGRGFxL3o2K1JBd05BWURWUjBmQkMwd0t6QXBvQ2VnSllZamFIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2Y205dmRDMWpZUzVqY213d0NnWUlLb1pJemowRUF3SURTQUF3UlFJZ2VIMTNLU0FYMWk5VEZ6b2hKQmF6QVFDZ1Z0L2U5Zk1Dc0lDeTd5VzZzNVlDSVFDVFBOajRlangrNWU4WFdWM1NZd3FybEpSSCtCRUtQelpJOTlCc0NxZDg0dz09Il0sIng1dCNTMjU2IjoiT0JjSXpJZk5jREJkZ3lQaDVnd055dWR0NkxEMnU4RDNucm5vaFlrWWc0YyJ9.eyJpc3MiOiJ1cm46c2I6dGVzdDpvaXMteCIsImF1ZCI6InVybjpzYjp0ZXN0OmNsaWVudC12IiwiaWF0IjoxNzkzNjI4MDAwLCJqdGkiOiJiZDdkYjY2Mi01NzQ0LTQ2NjMtYjQyMS1mMDM4OWIyNmFmYjYiLCJzYl92ZXIiOnsiY29yZSI6IjAuMCJ9LCJsZWFzZV91bnRpbCI6MTc5MzcxNDQwMCwiZW5kcG9pbnRzIjpbImh0dHBzOi8vb2lzLXguZXhhbXBsZS50ZXN0IiwiaHR0cHM6Ly9vaXMteC1iYWNrdXAuZXhhbXBsZS50ZXN0Il0sInZlcnNpb25zIjpbeyJjb3JlIjoiMC4wIn1dLCJjcmVkZW50aWFscyI6WyJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SW5OaUxXTnZiWEJzYVdGdVkyVXJhbmQwSWl3aWVEVmpJanBiSWsxSlNVTjJha05EUVcxWFowRjNTVUpCWjBsRFFXMHdkME5uV1VsTGIxcEplbW93UlVGM1NYZFZWRVZNVFVGclIwRXhWVVZDYUUxRFYwWm5lRWRFUVZkQ1owNVdRa0Z2VFVRd01YWlpNbk5uVlROU2FHUkhWV2RXUlZaVVZrUkZiMDFEV1VkQk1WVkZRWGQzWmxaRlZsUldRekZRVkd0NFdrbEZNWFpaTW5OblZUTlNhR1JIVldkVFdFNTZaRmRzZFZwNVFrUlJWRUZsUm5jd2VVNXFSWGROUkVWM1RVUkJkMDFFUW1GR2R6QjVUbXBGZVUxNlFYZE5SRUYzVFVSQ1lVMUlRWGhEZWtGS1FtZE9Wa0pCV1ZSQmJHaFpUVkpuZDBabldVUldVVkZMUkVFNVRtSXlUbkpKUms0d1dWaFNiRWxHVWtaVk1WRjRTa1JCYVVKblRsWkNRWE5OUnpGU1JsVXhVWFJVTURWTlYxTkNWVnBZVGpCYVdFbG5Wa05DTVdKdFVteGphVUpaVVZSRmFFMUNPRWRCTVZWRlFYZDNXV1JIVm5wa1IxWjVURmhSZEdWSFJYVmFXR2hvWWxoQ2MxcFROVEJhV0U0d1RVWnJkMFYzV1VoTGIxcEplbW93UTBGUldVbExiMXBKZW1vd1JFRlJZMFJSWjBGRlowMDRXa2RCVkN0UFJFMUVORTF6WXpkelIyVXdOMGxVZURCTmFHTTBObEJ1WWpaR2RuaEZlakJ6TlhsbEsxRm5lbGdyVkcwMlNFaHpTRTFxY2k5YVEwZHdMM0Z3WWpWV056Um5Sa1ZVZEdoV2VuVmhSVFpQUTBGUmQzZG5aMFZKVFVGM1IwRXhWV1JGZDBWQ0wzZFJRMDFCUVhkRVoxbEVWbEl3VUVGUlNDOUNRVkZFUVdkbFFVMUNWVWRCTVZWa1NsRlJUMDFCZDBkRGFYTkhRVkZSUWpFeWMxVkJVVVYzVG5kWlJGWlNNRkpDUkVGM1RHOVpVMlJZU25WUGJrNXBUMjVvYUU5dVVteGpNMUpzWTJreE1HZG9hREJhV0U0d1dsaEpkR1JETVRSWlV6VnNaVWRHZEdOSGVHeE1ibEpzWXpOUmQwaDNXVVJXVWpCblFrSm5kMFpxUVVwQ1oyTnlSM2hCUWtGUlFVTk5RV3RIUW5sellrVkJSVUpCUVZWM1RuZFpSRlpTTUdaQ1JFRjNUR3BCYzI5RGNXZExTVmx0WVVoU01HTkViM1pNTTBKeVlWTTFiR1ZIUm5SalIzaHNURzVTYkdNelVYWmlWemxxWVhreE5GbFRNV3BaVXpWcVkyMTNkMGhSV1VSV1VqQlBRa0paUlVaS1V6TkRURVE0VkRJMFIxQXJXbk0yU1VKTlZsUjJZV3h4VUN0TlFqaEhRVEZWWkVsM1VWbE5RbUZCUmtsUllWaHFTR0pTU0dnME9VczFNRVJWYjNKRFNrOHhhekI0VDAxQmIwZERRM0ZIVTAwME9VSkJUVU5CTUdOQlRVVlJRMGxIVTJobmVsTk5ObXcyTDBOS1VUUnJNbWRLUmt4TGRsaGFVamxzZFRZdlpEVTVha2gwVW5OWWVFODJRV2xDWW1GcFVDOXlaR3hDUlU5elZrVjFkRkJqYlZNM01Xd3lNMUptTW1Rd2RFbDFZWGR2UzBORk1DdG1aejA5SWl3aVRVbEpRMU5xUTBOQlprTm5RWGRKUWtGblNVSkVSRUZMUW1kbmNXaHJhazlRVVZGRVFXcENWVTFSYzNkRFVWbEVWbEZSUjBWM1NsbFJWRVZpVFVKclIwRXhWVVZEWjNkVFZGYzVhbUY1UWxSa1IwWXdXbE5DV1ZGVFFsVlNWazVWVFZObmQwcG5XVVJXVVZGRVJFSTVWVkpXVGxWTVZUbFBWRVpyWjFSWE9XcGhlVUpVWkVkR01GcFRRbGxSVTBKVFlqSTVNRWxGVGtKTlFqUllSRlJKTWsxRVJYZE5WRUYzVFVSQmQwMUdiMWhFVkVrMVRVUkZkMDFVUVhkTlJFRjNUVVp2ZDFWVVJVeE5RV3RIUVRGVlJVSm9UVU5YUm1kNFIwUkJWMEpuVGxaQ1FXOU5SREF4ZGxreWMyZFZNMUpvWkVkVloxWkZWbFJXUkVWdlRVTlpSMEV4VlVWQmQzZG1Wa1ZXVkZaRE1WQlVhM2hhU1VVeGRsa3ljMmRWTTFKb1pFZFZaMU5ZVG5wa1YyeDFXbmxDUkZGVVFscE5RazFIUW5seFIxTk5ORGxCWjBWSFEwTnhSMU5OTkRsQmQwVklRVEJKUVVKT0wxVlpPVmRpTW5KWFowdG1ibWhxUnpOU2VFc3dNMVJWWWl0dksyRkRhRTVNTW5OaksxcHZhVWhIT0ZORk5YUnJlVmREV1dkV1RVOTRiblpJVGpSeVZuZDFXV05aWXpsTlJVRldVVTk1VFcxM2VYbEViV3BuWWxWM1oySkpkMFZuV1VSV1VqQlVRVkZJTDBKQlozZENaMFZDTDNkSlFrRkVRVTlDWjA1V1NGRTRRa0ZtT0VWQ1FVMURRVkZaZDBWUldVUldVakJuUWtGdmQwTkVRVWRDWjFKV1NGTkJRVTFDTUVkQk1WVmtSR2RSVjBKQ1UwVkhiRFI0TWpCU05HVlFVM1ZrUVRGTFMzZHBWSFJhVGsxVWFrRm1RbWRPVmtoVFRVVkhSRUZYWjBKVGFqWk5PR2NyY3pGeWVUaFVZelpNUml0alMxTnVWRk13YUV0VVFUVkNaMDVXU0ZJNFJVMXFRWGROUXpablRFdEJjV2hwYUc5a1NGSjNUMms0ZG1OSGRIQk1iVlkwV1ZjeGQySkhWWFZrUjFaNlpFTTVkR0l5VG5KTVdHaG9URmhLZG1JelVYVlpNMHB6VFVGdlIwTkRjVWRUVFRRNVFrRk5RMEV3WjBGTlJWVkRTVUl6YW1STmVHUkJZVmh2YzNwRlJtRnpTaXRoTW1kMloxWjZRMVZJTUVaamJ6RkJVbVpsTUZORlVuSkJhVVZCYTBrMlkwVjJSM0VyWmxBM1RGUnFTRGhpVWtGc05EbDZaVUphYVVVNWFqQXphMnhrVjBVdmNFVnBVVDBpWFN3aWVEVjBJMU15TlRZaU9pSm9TRlY2WjI4elNGQlJjWFIyWXpGVVJuRmxZemRVZEdaSU1sZ3dkVWx3TjA1cmJFUjZZVWh0TkhsdkluMC5leUpwYzNNaU9pSjFjbTQ2YzJJNmVHRTZkR1Z6ZEdWeUxYUWlMQ0p6ZFdJaU9pSjFjbTQ2YzJJNmRHVnpkRHB2YVhNdGVDSXNJbXAwYVNJNklqTTNNekUxWlRoakxXVTFOMlF0TkdFMk9TMDVaRGMxTFRobFptSTFPV1JsTURSaU9TSXNJbWxoZENJNk1UYzVNamc0TmpRd01Dd2libUptSWpveE56a3lPRGcyTkRBd0xDSmxlSEFpT2pFM09UVTVPVFk0TURBc0luTmlYM1psY2lJNmV5SmpiM0psSWpvaU1DNHdJbjBzSW5abGNuTnBiMjV6SWpwYmV5SmpiM0psSWpvaU1DNHdJbjFkTENKallTSTZXeUpEVGoxVVJWTlVMVTlPVEZrZ1ZISnBZV3dnU1hOemRXbHVaeUJEUVN4UFBWTjBZWFJsSUVKeWFXUm5aU0JVUlZOVUxFTTlXRmdpWFgwLlFiUENiYlZkZ1lFdG5CRXAwS2RKck1hamtqRTh6anpWcF9qUzZwaGZuN1FvQlBHYU5pb3g0eUZmOVJCSnZhWXJfQVdlbHdlTTVUS3VicTJKTE9oTzZBIl0sIm9wZXJhdG9ycyI6W3siaWQiOiJ1cm46c2I6dGVzdDpvcGVyYXRvci1hIn0seyJpZCI6InVybjpzYjp0ZXN0Om9wZXJhdG9yLWIiLCJmcmVzaG5lc3NfcyI6MTIwfV0sImNvbnRhY3RzIjp7Im9wZXJhdGlvbnMiOiJtYWlsdG86b3BlcmF0aW9uc0BvaXMteC5leGFtcGxlLnRlc3QiLCJzZWN1cml0eSI6Im1haWx0bzpzZWN1cml0eUBvaXMteC5leGFtcGxlLnRlc3QifX0.zVhtPRFmrm07HPlcJjOdMI0bxg8r7IO1Qt_d5pfHNALH2qDBGFrPjoX8sb5pphrmliCYP23sAUuVnhMTzQ42JQ"
+  },
+  "context": {
+    "client": "urn:sb:test:client-v",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/derived/pki/pki-a-statement-xa-tester.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem",
+          "pki/TEST-ONLY-mock-xa-root.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem",
+          "pki/TEST-ONLY-mock-xb-root.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/derived/pki/pki-a-clients-required.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem",
+      "pki/TEST-ONLY-mock-xa-ca.crl.pem",
+      "pki/TEST-ONLY-mock-xb-ca.crl.pem",
+      "pki/TEST-ONLY-mock-xa-root.crl.pem",
+      "pki/TEST-ONLY-mock-xb-root.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "manifest": [
+      {
+        "core": "0.0",
+        "status": "preferred"
+      }
+    ],
+    "tester_lists": {
+      "urn:sb:xa:tester-t": "fixtures/derived/pki/pki-tl-empty-xa.jws"
+    },
+    "replay": [],
+    "last_check_in": {},
+    "check_ins_held": [],
+    "address_over_limit": false,
+    "remote_address": "198.51.100.7",
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "accepted",
+    "status": 200,
+    "check_out": false,
+    "receipt": {
+      "lease_until": 1793714400,
+      "operators": [
+        "urn:sb:test:operator-a",
+        "urn:sb:test:operator-b"
+      ],
+      "versions": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ]
+    },
+    "allowed_by": [
+      {
+        "issuer": "urn:sb:test:authority-a",
+        "seq": 21
+      }
+    ],
+    "unauthorized": [],
+    "fault_reports": []
+  }
+}

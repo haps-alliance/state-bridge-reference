@@ -1,0 +1,3239 @@
+{
+  "about": "TEST-ONLY. The identity suite's cases: how each vector's input is built, and the outcome the requirements of sections 2, 4, 6 and 10 expect of a certificate, a CRL and a compromise date. Hand-written from the requirements, never from the verifier's output. make regen builds TV-PKI-nnn.json from each case; make vectors runs the verifier on every vector and compares.",
+  "suite": "pki",
+  "prefix": "TV-PKI",
+  "contexts": {
+    "base": {
+      "ois": "urn:sb:test:ois-x",
+      "fleet": "base",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12",
+        "authority-a-revocations-31",
+        "entity-e-revocations-4",
+        "authority-b-clients-3",
+        "authority-b-revocations-9"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "receipts": {
+        "urn:sb:test:client-v": [
+          "urn:sb:test:operator-a",
+          "urn:sb:test:operator-b"
+        ]
+      },
+      "replay": [],
+      "last_accepted": {},
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7",
+      "receipt_times": {
+        "urn:sb:test:client-v": "$T-3600"
+      }
+    },
+    "answer": {
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12",
+        "authority-a-revocations-31",
+        "entity-e-revocations-4",
+        "authority-b-clients-3",
+        "authority-b-revocations-9"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "client": "urn:sb:test:client-v",
+      "check_in": {
+        "ois": "urn:sb:test:ois-x",
+        "endpoints": [
+          "https://ois-x.example.test"
+        ],
+        "operators": [
+          "urn:sb:test:operator-a",
+          "urn:sb:test:operator-b"
+        ]
+      }
+    },
+    "checkin": {
+      "client": "urn:sb:test:client-v",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "manifest": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ],
+      "tester_lists": {
+        "urn:sb:test:tester-t": "$path:derived:pki-tl-empty"
+      },
+      "replay": [],
+      "last_check_in": {},
+      "check_ins_held": [],
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7"
+    },
+    "list": {
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "held_copies": []
+    }
+  },
+  "requests": {
+    "q-xaaa": {
+      "signer": "client-v",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T",
+        "exp": "$T+30",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "authorizations": [
+          "$jws:C1",
+          "$jws:D1"
+        ],
+        "query": {
+          "areas": [
+            {
+              "region": "XAAA"
+            }
+          ],
+          "boundary_map": "bm-1",
+          "content": {
+            "positions": true,
+            "cooperative_zones": true
+          }
+        }
+      }
+    },
+    "ci-ois-x": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "lease_until": "$T+86400",
+        "endpoints": [
+          "https://ois-x.example.test",
+          "https://ois-x-backup.example.test"
+        ],
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ],
+        "credentials": [
+          "$jws:CC1"
+        ],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a"
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "freshness_s": 120
+          }
+        ],
+        "contacts": {
+          "operations": "mailto:operations@ois-x.example.test",
+          "security": "mailto:security@ois-x.example.test"
+        }
+      }
+    }
+  },
+  "responses": {
+    "a-f1": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T+1",
+        "jti": "$uuid:a-f1",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "request": {
+          "jti": "$request_jti",
+          "sha256": "$sha256:request"
+        },
+        "boundary_map": "bm-1",
+        "relied_on": "$default",
+        "area_applied": {
+          "items": [
+            {
+              "index": 0,
+              "status": "kept"
+            }
+          ],
+          "chains": "$default"
+        },
+        "accepted": "$default",
+        "warnings": [],
+        "operators": "$default",
+        "truncated": false,
+        "next_poll_s": 10,
+        "flights": [
+          {
+            "credentials": [
+              "$jti:C1"
+            ],
+            "position": "$position:F1"
+          }
+        ],
+        "cooperative_zones": []
+      }
+    }
+  },
+  "derived": {
+    "C1-comp": {
+      "from": "C1",
+      "signer": "authority-a-compromised",
+      "set": {
+        "jti": "$uuid:C1-comp"
+      }
+    },
+    "C1-comp-other": {
+      "from": "C1",
+      "signer": "authority-a-compromised",
+      "set": {
+        "jti": "$uuid:C1-comp",
+        "use": "air traffic services, as reissued"
+      }
+    },
+    "C1-rev": {
+      "from": "C1",
+      "signer": "authority-a-revoked",
+      "set": {
+        "jti": "$uuid:C1-rev"
+      }
+    },
+    "revocations-32-by-compromised": {
+      "from": "authority-a-revocations-32",
+      "signer": "authority-a-compromised"
+    },
+    "revocations-32-by-revoked": {
+      "from": "authority-a-revocations-32",
+      "signer": "authority-a-revoked"
+    },
+    "pki-a-clients-xa": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 24,
+        "ca": [
+          "$subject:state-a-ca",
+          "$subject:mock-xa-ca"
+        ],
+        "clients": [
+          {
+            "id": "urn:sb:xa:client-v",
+            "serves": [
+              "urn:sb:test:entity-e"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB",
+              "XAAC"
+            ],
+            "check_in": "https://client-v-xa.example.test/statebridge/v0/check-ins",
+            "versions": [
+              {
+                "core": "0.0",
+                "status": "preferred"
+              }
+            ],
+            "contacts": {
+              "operations": "mailto:operations@client-v-xa.example.test",
+              "security": "mailto:security@client-v-xa.example.test"
+            }
+          }
+        ]
+      }
+    },
+    "pki-d1-xa": {
+      "from": "D1",
+      "set": {
+        "jti": "$uuid:D1-xa",
+        "sub": "urn:sb:xa:client-v"
+      }
+    },
+    "pki-a-clients-required": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "seq": 21,
+        "ois_policy": {
+          "compliance": "required",
+          "blocked": []
+        }
+      }
+    },
+    "pki-a-statement-xa-tester": {
+      "from": "state-a-statement-7",
+      "set": {
+        "seq": 10,
+        "testers": [
+          {
+            "id": "urn:sb:xa:tester-t",
+            "ca": [
+              "$subject:mock-xa-ca"
+            ],
+            "revocation_list": "https://tester-t.example.test/revocations.jws"
+          }
+        ]
+      }
+    },
+    "pki-cc-xa": {
+      "from": "CC1",
+      "set": {
+        "iss": "urn:sb:xa:tester-t"
+      },
+      "signer": "tester-t-xa"
+    },
+    "pki-cc-xa-misissued": {
+      "from": "CC1",
+      "set": {
+        "iss": "urn:sb:xa:tester-t"
+      },
+      "signer": "tester-t-xa-misissued"
+    },
+    "pki-tl-empty-xa": {
+      "signer": "tester-t-xa",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:xa:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 1,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "pki-tl-empty": {
+      "signer": "tester-t",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 1,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "pki-revocations-32-expired-key": {
+      "from": "authority-a-revocations-32",
+      "signer": "authority-a-expired",
+      "set": {
+        "iat": "$T-230000"
+      }
+    },
+    "C1-sup": {
+      "from": "C1",
+      "signer": "authority-a-superseded",
+      "set": {
+        "jti": "$uuid:C1-sup"
+      }
+    },
+    "C1-ret": {
+      "from": "C1",
+      "signer": "authority-a-retired",
+      "set": {
+        "jti": "$uuid:C1-ret"
+      }
+    },
+    "C1-unr": {
+      "from": "C1",
+      "signer": "authority-a-unreasoned",
+      "set": {
+        "jti": "$uuid:C1-unr"
+      }
+    },
+    "D1-under-b": {
+      "from": "D1",
+      "signer": "entity-e-under-b",
+      "set": {
+        "jti": "$uuid:D1-under-b"
+      }
+    },
+    "pki-a-clients-e-trial": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "entities.0.ca": [
+          "$subject:state-a-ca",
+          "$subject:trial-ca"
+        ]
+      }
+    },
+    "D1-trial": {
+      "from": "D1",
+      "signer": "entity-e-trial"
+    },
+    "C1-mix": {
+      "from": "C1",
+      "set": {
+        "jti": "$uuid:C1-mix",
+        "series": "$uuid:C1-mix-series",
+        "vertical": {
+          "lower": {
+            "value": 17000,
+            "reference": "geometric",
+            "units": "M"
+          },
+          "upper": {
+            "value": 18000,
+            "reference": "barometric",
+            "units": "M"
+          }
+        }
+      }
+    }
+  },
+  "expected_defaults": {
+    "relied_on": {
+      "authority_statements": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 7
+        }
+      ],
+      "client_lists": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 12
+        }
+      ],
+      "revocation_lists": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 31
+        },
+        {
+          "issuer": "urn:sb:test:entity-e",
+          "seq": 4
+        }
+      ],
+      "crls": [
+        {
+          "issuer": "$subject:root-ca",
+          "number": 3
+        },
+        {
+          "issuer": "$subject:state-a-ca",
+          "number": 118
+        }
+      ]
+    },
+    "operators": [
+      {
+        "id": "urn:sb:test:operator-a",
+        "complete": true
+      },
+      {
+        "id": "urn:sb:test:operator-b",
+        "complete": false,
+        "since": 1793627280
+      }
+    ],
+    "chains": [
+      {
+        "authorizations": [
+          "$jti:C1",
+          "$jti:D1"
+        ],
+        "regions": [
+          "XAAA",
+          "XAAB"
+        ],
+        "capped": [],
+        "boundary_map": "bm-1"
+      }
+    ],
+    "accepted": [
+      {
+        "jti": "$jti:C1",
+        "exp": 1793923200
+      },
+      {
+        "jti": "$jti:D1",
+        "exp": 1795132800
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "TV-PKI-001",
+      "title": "Client V’s request carries only its own certificate in x5c: no path to a trust anchor, so it is refused at gate 4",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0240",
+        "SB-0641"
+      ],
+      "basis": "SB-0240: the certificate check fails unless a path runs from x5c[0] through certificates of x5c to an anchor, and x5c holds only the leaf; x5t#S256 is as generated, so only the path breaks; SB-0641: 401 unauthenticated before the signature; gate 4 of SB-0620, unsigned.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "x5c": [
+            "$cert:client-v"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-002",
+      "title": "OIS X’s answer carries only OIS X’s certificate in x5c: it has no path to a trust anchor, and the data client discards it",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-0240",
+        "SB-0690"
+      ],
+      "basis": "SB-0240: no path from x5c[0] through certificates of x5c to an anchor; SB-0690: an answer whose signing certificate fails section 2’s checks is discarded, and section 9’s fault-report table gives signature-invalid.",
+      "context": "answer",
+      "request": {
+        "base": "q-xaaa"
+      },
+      "response": {
+        "base": "a-f1",
+        "header": {
+          "x5c": [
+            "$cert:ois-x"
+          ]
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": "signature-invalid"
+      }
+    },
+    {
+      "id": "TV-PKI-003",
+      "title": "OIS X’s check-in carries only OIS X’s certificate in x5c: it has no path to a trust anchor, and is refused at step 3",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0240",
+        "SB-0558",
+        "SB-0562"
+      ],
+      "basis": "SB-0240: no path from x5c[0] through certificates of x5c to an anchor; SB-0558: 401 unauthenticated at step 3, before the signature; SB-0562: unsigned, class Stop.",
+      "context": "checkin",
+      "context_set": {
+        "tester_lists": {}
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "header": {
+          "x5c": [
+            "$cert:ois-x"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 3
+      }
+    },
+    {
+      "id": "TV-PKI-004",
+      "title": "Client V signs with a certificate that is a CA: SB-0244 fails it at gate 4",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0244",
+        "SB-0220",
+        "SB-0641"
+      ],
+      "basis": "SB-0244: a signing certificate that is a CA fails the check; SB-0220: the profile’s basic constraints say not a CA; SB-0641: 401 unauthenticated at gate 4, unsigned; every other check passes (path, dates, CRL, one ID, a listed CA).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v-ca"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-005",
+      "title": "Client V signs with a certificate that has a key usage besides digitalSignature: it is refused at gate 4",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0244",
+        "SB-0220",
+        "SB-0641"
+      ],
+      "basis": "SB-0244: another key usage than digitalSignature fails the check; SB-0220: the profile’s key usage is digitalSignature only; SB-0641: 401 unauthenticated at gate 4, unsigned.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v-extra-ku"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-006",
+      "title": "Client V signs with a certificate that has an extended key usage besides id-messageSigning: it is refused at gate 4",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0244",
+        "SB-0222",
+        "SB-0220",
+        "SB-0641"
+      ],
+      "basis": "SB-0244: another extended key usage than id-messageSigning fails the check; SB-0222 and SB-0220: the only extended key usage is id-messageSigning; SB-0641: 401 unauthenticated at gate 4, unsigned.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v-extra-eku"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-007",
+      "title": "Client V signs with a certificate that carries two participant IDs: it is refused at gate 4",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0246",
+        "SB-0221",
+        "SB-0641"
+      ],
+      "basis": "SB-0246: the certificate must carry exactly one participant ID, equal to iss; this one names Client V and Client U; SB-0221: a certificate carries exactly one; SB-0641: 401 unauthenticated at gate 4, unsigned.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v-two-ids"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-008",
+      "title": "Client V signs with a certificate its CA has put on hold, while the CRL lists it: it counts as revoked, at gate 4",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1015",
+        "SB-0243",
+        "SB-0641"
+      ],
+      "basis": "SB-1015: a certificate on hold counts as revoked while its CRL lists it, and CRL 119 lists serial 211 with the reason certificate hold; SB-0243: a certificate of the path on its CA’s CRL fails; SB-0641: 401 unauthenticated at gate 4, unsigned.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v-hold"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-009",
+      "title": "Client V signs with a certificate its CA signed with ECDSA and SHA-512, outside Doc 10169 Table 7A: it is refused at gate 4",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0242",
+        "SB-0641"
+      ],
+      "basis": "SB-0242: every certificate of the path other than the anchor must be signed with an algorithm of Table 7A; SHA-512 with ECDSA is not one; SB-0641: 401 unauthenticated at gate 4, unsigned.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v-sha512"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-010",
+      "title": "Client V’s request shows a P-521 certificate while it is signed with Client V’s P-256 key: gate 4 refuses it before gate 5",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0256",
+        "SB-0641",
+        "SB-0620"
+      ],
+      "basis": "SB-0256: the signing certificate’s key must be on P-256 or P-384, and this one is on P-521; it also fails the signature of gate 5, but SB-0641 refuses before verifying it and SB-0620 stops at the first gate, so only gate tells it apart from TV-AQ-014 (gate 5); the certificate is signed with ECDSA and SHA-256 by a P-256 key, so SB-0242 holds and is not covered.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v",
+        "header": {
+          "x5c": "$x5c:client-v-p521",
+          "x5t#S256": "$x5t:client-v-p521"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-011",
+      "title": "Client V signs with its renewed certificate, same participant ID and a new key pair: the request is accepted",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0249",
+        "SB-0641"
+      ],
+      "basis": "SB-0249: a receiver holds a participant to its ID, not to a key, and checks the chain each message carries; the renewed certificate passes every check of SB-0641, so the answer is the one of TV-AQ-001, 200.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v-renewed"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1",
+              "$jti:D1"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ],
+        "accepted": [
+          {
+            "jti": "$jti:C1",
+            "exp": 1793923200
+          },
+          {
+            "jti": "$jti:D1",
+            "exp": 1795132800
+          }
+        ],
+        "warnings": [],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a",
+            "complete": true
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "complete": false,
+            "since": 1793627280
+          }
+        ],
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": "$default"
+      }
+    },
+    {
+      "id": "TV-PKI-013",
+      "title": "State A’s CA is on the root’s CRL: Client V’s path holds a revoked certificate, and gate 4 refuses",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0243",
+        "SB-0641"
+      ],
+      "basis": "SB-0243: any certificate of the path other than the anchor on its CA’s CRL fails the check, and the root’s CRL 4 lists State A’s CA (serial 2); State A’s statement fails the same way, so the lists of State B, which name Client V through State A’s CA, let gate 3 pass; SB-0641: 401 unauthenticated at gate 4, unsigned.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-5",
+          "authority-b-revocations-9"
+        ],
+        "crls": [
+          "root-ca-4",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-014",
+      "title": "State A’s last good CRL is 8 h past the 24 h grace: gate 3 refuses first, because State A’s statement and lists count for nothing and no list names Client V",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0263",
+        "SB-0522",
+        "SB-0640",
+        "SB-0620"
+      ],
+      "basis": "SB-0263, decision 0059: whatever was signed under a certificate of a CA whose last good CRL is more than 24 h past its next update stops counting, the list copies already held included, which count as absent: State A’s statement and its lists, all signed by Authority A under State A’s CA, so they cover nothing (SB-0521, SB-0531); SB-0522: no usable list names Client V; SB-0640: Client V is then on no usable list, 401 unauthenticated; its own certificate fails SB-0263 as well, at gate 4, but SB-0620 stops at gate 3.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-116",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 3
+      }
+    },
+    {
+      "id": "TV-PKI-015",
+      "title": "Client V’s own certificate runs through a CA whose last good CRL is stale, while State B’s list names it: gate 4 refuses",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0263",
+        "SB-0641"
+      ],
+      "basis": "SB-0263: CRL 116’s next update was 2026-11-01T06:00Z, more than 24 h before 14:00Z on 2 November, so every certificate of State A’s CA is refused; State B’s list, signed under State B’s CA, still names Client V, so gate 3 passes; SB-0641: 401 unauthenticated at gate 4, unsigned.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-5",
+          "authority-b-revocations-9"
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca-116",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-016",
+      "title": "State A’s last good CRL is 23 h past its next update, inside the 24 h grace: the receiver keeps using it, and the request is accepted",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0263",
+        "SB-0262",
+        "SB-0641",
+        "SB-0682"
+      ],
+      "basis": "SB-0262: the last good CRL is kept when no newer one arrives; SB-0263: it refuses a CA’s certificates only beyond 24 h past the next update, 2026-11-01T15:00Z, and 14:00Z on 2 November is 23 h after; the same context as the case with CRL 116, so only the CRL differs; SB-0682: relied_on names the lists naming Client V (State A’s 12 and State B’s 5), the statement and revocation lists read, and the CRL of every CA on the path of the request’s signer and of each list’s signer: the root’s 3, State A’s 117 and State B’s 7, State B’s client list being signed under State B’s CA.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-5",
+          "authority-b-revocations-9"
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca-117",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1",
+              "$jti:D1"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ],
+        "accepted": [
+          {
+            "jti": "$jti:C1",
+            "exp": 1793923200
+          },
+          {
+            "jti": "$jti:D1",
+            "exp": 1795132800
+          }
+        ],
+        "warnings": [],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a",
+            "complete": true
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "complete": false,
+            "since": 1793627280
+          }
+        ],
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": {
+          "authority_statements": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 7
+            }
+          ],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 12
+            },
+            {
+              "issuer": "urn:sb:test:authority-b",
+              "seq": 5
+            }
+          ],
+          "revocation_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 31
+            },
+            {
+              "issuer": "urn:sb:test:entity-e",
+              "seq": 4
+            }
+          ],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 117
+            },
+            {
+              "issuer": "$subject:state-b-ca",
+              "number": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-017",
+      "title": "A credential signed with a key revoked for compromise, first verified at 07:00 before the 08:00 compromise date: it still counts",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1022",
+        "SB-0265",
+        "SB-0682"
+      ],
+      "basis": "SB-1022: authorizations first verified and cached before the invalidity date of the CRL entry, 08:00Z, are kept; this one was first verified at 07:00Z ($T-25200), and its record names this exact authorization; SB-0265: the exception to the refusal; the chain is as in TV-AQ-001 with this credential; SB-0682: CRL 119 is the State A CA CRL consulted.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:C1-comp",
+            "first_verified": "$T-25200"
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-comp",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1-comp",
+              "$jti:D1"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ],
+        "accepted": [
+          {
+            "jti": "$jti:C1-comp",
+            "exp": 1793923200
+          },
+          {
+            "jti": "$jti:D1",
+            "exp": 1795132800
+          }
+        ],
+        "warnings": [],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a",
+            "complete": true
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "complete": false,
+            "since": 1793627280
+          }
+        ],
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1-comp"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": {
+          "authority_statements": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 7
+            }
+          ],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 12
+            }
+          ],
+          "revocation_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 31
+            },
+            {
+              "issuer": "urn:sb:test:entity-e",
+              "seq": 4
+            }
+          ],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 119
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-018",
+      "title": "The same credential first verified at 09:00, after the 08:00 compromise date and before the 11:00 revocation: it is revoked, and the delegation has no valid parent",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1022",
+        "SB-0265",
+        "SB-0253",
+        "SB-0653"
+      ],
+      "basis": "SB-1022: only what was first verified before the invalidity date, 08:00Z, is kept; 09:00Z ($T-18000) is after it, though before the revocation time of 11:00Z; SB-0253: sub-reason revoked; the delegation’s only parent is revoked, so no-valid-parent (as TV-AQ-017); SB-0653 and SB-0623: signed 403 at gate 7. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:C1-comp",
+            "first_verified": "$T-18000"
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-comp",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1-comp",
+            "reason": "revoked"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-019",
+      "title": "The same credential with no record of first verification: it is revoked, and the delegation has no valid parent",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1022",
+        "SB-0265",
+        "SB-0253",
+        "SB-0653"
+      ],
+      "basis": "SB-1022 keeps only the authorizations the receiver first verified and cached before the date; with no record, none was; SB-0265 refuses everything else signed with a revoked certificate; SB-0253: revoked; SB-0653 and SB-0623: signed 403 at gate 7. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-comp",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1-comp",
+            "reason": "revoked"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-020",
+      "title": "A credential signed with a key revoked for key compromise, whose CRL entry gives no compromise date, first verified at 07:00: it is revoked whatever the record says",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1023",
+        "SB-0265",
+        "SB-0253",
+        "SB-0653"
+      ],
+      "basis": "SB-1023, decision 0058: when the CRL entry carries no invalidity date and its reason is key compromise, everything signed with the certificate is refused, the authorizations held included, until signed again; CRL 119 gives serial 210 that reason and no date, so the record of 07:00Z ($T-25200), before the revocation time of 11:00Z, does not save it; SB-0253: revoked; SB-0653 and SB-0623: signed 403 at gate 7. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:C1-rev",
+            "first_verified": "$T-25200"
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-rev",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1-rev",
+            "reason": "revoked"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-021",
+      "title": "A credential with the jti of one first verified at 07:00 but other bytes: the record names another authorization, so it is revoked",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1022",
+        "SB-0265",
+        "SB-0253"
+      ],
+      "basis": "SB-1022 keeps the authorizations the receiver first verified and cached; the record names the exact authorization it verified, and the request carries another one that shares its jti but differs in its use claim, which the receiver never verified; SB-0265 and SB-0253: revoked; SB-0653: signed 403 at gate 7. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:C1-comp",
+            "first_verified": "$T-25200"
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-comp-other",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1-comp-other",
+            "reason": "revoked"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-022",
+      "title": "A new copy of State A’s revocation list, signed with the key revoked for compromise, arrives after the compromise date: it is discarded and the copy held stays",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0265",
+        "SB-0254"
+      ],
+      "basis": "SB-0265: only copies held before the invalidity date, 08:00Z, are kept; no copy signed by serial 209 was fetched before its date, so the copy fetched now, at 14:00Z, is not kept on any reading; SB-0254: a list whose signer fails the certificate check is discarded, and the copy held (fetched at 07:00Z, signed by Authority A’s good key) is kept; the reason is the signer’s revocation.",
+      "context": "list",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-by-compromised"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer-revoked",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-023",
+      "title": "A new copy signed with the key revoked with no compromise date arrives: it is discarded and the copy held stays",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-1023",
+        "SB-0265",
+        "SB-0254"
+      ],
+      "basis": "SB-1023: with no invalidity date in the CRL entry and the reason key compromise, everything signed with the certificate counts for nothing; CRL 119 gives serial 210 that reason and no date; SB-0254: the new copy is discarded and the copy held kept; the reason is the signer’s revocation.",
+      "context": "list",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-by-revoked"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer-revoked",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-024",
+      "title": "A request from a data client whose certificate was issued under another state’s root than its ID names is refused at gate 4, unsigned",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0257",
+        "SB-0641"
+      ],
+      "basis": "SB-0257: a data client’s certificate counts only under the anchors of the state its ID names (decision 0054); Client V’s ID urn:sb:xa:client-v names State XA, the data-client list names it through the CA name that State XA’s CA and State XB’s share, and the certificate is issued by State XB’s CA under State XB’s root, which the OIS holds for State XB only; SB-0641: 401 unauthenticated at gate 4, unsigned, class Stop. The receiver holds the CRLs of both issuing CAs that share a name, each used for its own CA only, by name and key (SB-0262); the path fails on the root, and on nothing else.",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-ca",
+          "mock-xb-ca",
+          "mock-xa-root",
+          "mock-xb-root"
+        ],
+        "lists": [
+          "pki-a-clients-xa",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-3",
+          "authority-b-revocations-9"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v-xa-misissued",
+        "set": {
+          "iss": "urn:sb:xa:client-v"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-025",
+      "title": "Control of TV-PKI-024: the same data client with its certificate under State XA’s own root is answered",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0257"
+      ],
+      "basis": "SB-0257: the certificate of urn:sb:xa:client-v ends at State XA’s root, which the OIS holds for State XA, so it passes the certificate check; the delegation D1-xa to that ID makes the chain valid and the request is answered. Only the outcome is stated: the vector shows that TV-PKI-024 is refused for its root and not for its ID or the list.",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-ca",
+          "mock-xb-ca",
+          "mock-xa-root",
+          "mock-xb-root"
+        ],
+        "lists": [
+          "pki-a-clients-xa",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-3",
+          "authority-b-revocations-9"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "signer": "client-v-xa",
+        "set": {
+          "iss": "urn:sb:xa:client-v",
+          "authorizations": [
+            "$jws:C1",
+            "$jws:pki-d1-xa"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200
+      }
+    },
+    {
+      "id": "TV-PKI-026",
+      "title": "A check-in whose OIS’s certificate was issued under another state’s root than its ID names is refused at step 3, unsigned",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0257",
+        "SB-0558"
+      ],
+      "basis": "SB-0257: an OIS’s certificate counts only under the anchors of the state its ID names (decision 0054); OIS X’s ID urn:sb:xa:ois-x names State XA, and its certificate is issued by State XB’s CA under State XB’s root, which the client holds for State XB only, though the signature verifies; SB-0558: 401 unauthenticated at step 3, unsigned, class Stop. The receiver holds the CRLs of both issuing CAs that share a name, each used for its own CA only, by name and key (SB-0262); the path fails on the root, and on nothing else.",
+      "context": "checkin",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-ca",
+          "mock-xb-ca",
+          "mock-xa-root",
+          "mock-xb-root"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "signer": "ois-x-xa-misissued",
+        "set": {
+          "iss": "urn:sb:xa:ois-x"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "step": 3
+      }
+    },
+    {
+      "id": "TV-PKI-027",
+      "title": "Control of TV-PKI-026: the same OIS with its certificate under State XA’s own root is accepted",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0257"
+      ],
+      "basis": "SB-0257: the certificate of urn:sb:xa:ois-x ends at State XA’s root, which the client holds for State XA, so it passes the certificate check and nothing else is wrong: the check-in is accepted as TV-CI-001’s is, allowed by list 12.",
+      "context": "checkin",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-ca",
+          "mock-xb-ca",
+          "mock-xa-root",
+          "mock-xb-root"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "signer": "ois-x-xa",
+        "set": {
+          "iss": "urn:sb:xa:ois-x"
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-PKI-028",
+      "title": "A compliance certificate signed by a tester whose certificate was issued under another state’s root than its ID names does not count: the list that requires one refuses the check-in",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0257",
+        "SB-0421",
+        "SB-0432"
+      ],
+      "basis": "SB-0257: a tester’s certificate counts only under the anchors of the state its ID names (decision 0054); Tester T’s ID urn:sb:xa:tester-t names State XA, State XA’s statement names it through the CA name that State XA’s CA and State XB’s share, and its certificate is issued by State XB’s CA under State XB’s root, which the client holds for State XB only; SB-0421: the signer fails the certificate check, so the compliance certificate does not count; SB-0401: under required the check-in then has no valid certificate; SB-0432: not every list blocks, so 403 ois-not-authorized, signed, class Stop, at step 6. TV-PKI-029 is the control; relied_on left out (W2-ERR, SB-0907). The receiver holds the CRLs of both issuing CAs that share a name, each used for its own CA only, by name and key (SB-0262); the path fails on the root, and on nothing else.",
+      "context": "checkin",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "pki-a-statement-xa-tester"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-ca",
+          "mock-xb-ca",
+          "mock-xa-root",
+          "mock-xb-root"
+        ],
+        "lists": [
+          "pki-a-clients-required"
+        ],
+        "tester_lists": {
+          "urn:sb:xa:tester-t": "$path:derived:pki-tl-empty-xa"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:pki-cc-xa-misissued"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-PKI-029",
+      "title": "Control of TV-PKI-028: the same compliance certificate signed with the tester’s certificate under State XA’s own root counts, and the list that requires one allows the check-in",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0257",
+        "SB-0421"
+      ],
+      "basis": "SB-0257 and SB-0421: the certificate of urn:sb:xa:tester-t ends at State XA’s root, which the client holds for State XA, through the CA State XA’s statement names for the tester; the certificate is for OIS X, in date, not revoked (the tester’s list is empty) and for core 0.0, so the list that requires one allows the check-in, and allowed_by names it.",
+      "context": "checkin",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "pki-a-statement-xa-tester"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-ca",
+          "mock-xb-ca",
+          "mock-xa-root",
+          "mock-xb-root"
+        ],
+        "lists": [
+          "pki-a-clients-required"
+        ],
+        "tester_lists": {
+          "urn:sb:xa:tester-t": "$path:derived:pki-tl-empty-xa"
+        }
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:pki-cc-xa"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 21
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-PKI-030",
+      "title": "A new copy signed with a certificate that has expired arrives: it is discarded and the copy held stays, though its seq is higher",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0254",
+        "SB-0241"
+      ],
+      "basis": "SB-0254 and decision 0050, point 7: a new copy whose signer’s certificate fails the certificate check, expiry included, is discarded and the copy held, seq 31, kept; SB-0241: the signer’s certificate is out of date past the leeway at the receiver’s clock; the new copy’s seq 32 is higher, which does not matter.",
+      "context": "list",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "pki-revocations-32-expired-key"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer-expired",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-031",
+      "title": "No CRL is held for State A’s CA: Client V’s certificate is refused as one whose CRL is past its grace, at gate 4",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0263",
+        "SB-0262",
+        "SB-0641"
+      ],
+      "basis": "SB-0262 and SB-0263, decision 0055, point 34: a CA for which the receiver holds no CRL counts as one whose CRL is past its grace, so every certificate of State A’s CA is refused; State B’s list, signed under State B’s CA, still names Client V, so gate 3 passes; SB-0641: 401 unauthenticated at gate 4, unsigned.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-5",
+          "authority-b-revocations-9"
+        ],
+        "crls": [
+          "root-ca",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-PKI-032",
+      "title": "A credential signed with a key revoked as superseded, with no invalidity date, first verified at 07:00 before the 11:00 revocation: it still counts",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1022",
+        "SB-0265",
+        "SB-0682"
+      ],
+      "basis": "SB-1022 and SB-0265, decision 0058: an entry with no invalidity date whose reason is superseded keeps the authorizations first verified and cached before its revocation time, 11:00Z, as an invalidity date at that time would; CRL 119 gives serial 221 that reason and no date, and this exact authorization was first verified at 07:00Z ($T-25200); the chain is as in TV-AQ-001 with this credential; SB-0682: CRL 119 is the State A CA CRL consulted.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:C1-sup",
+            "first_verified": "$T-25200"
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-sup",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1-sup",
+              "$jti:D1"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ],
+        "accepted": [
+          {
+            "jti": "$jti:C1-sup",
+            "exp": 1793923200
+          },
+          {
+            "jti": "$jti:D1",
+            "exp": 1795132800
+          }
+        ],
+        "warnings": [],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a",
+            "complete": true
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "complete": false,
+            "since": 1793627280
+          }
+        ],
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1-sup"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": {
+          "authority_statements": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 7
+            }
+          ],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 12
+            }
+          ],
+          "revocation_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 31
+            },
+            {
+              "issuer": "urn:sb:test:entity-e",
+              "seq": 4
+            }
+          ],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 119
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-033",
+      "title": "The same credential first verified at 12:00, after the revocation time of the superseded certificate: it is revoked, and the delegation has no valid parent",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1022",
+        "SB-0265",
+        "SB-0253",
+        "SB-0653"
+      ],
+      "basis": "SB-1022, decision 0058: the reason superseded keeps only what was first verified before the revocation time, 11:00Z; this authorization was first verified at 12:00Z ($T-7200), after it; SB-0265 and SB-0253: revoked; the delegation’s only parent is revoked, so no-valid-parent; SB-0653 and SB-0623: signed 403 at gate 7. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:C1-sup",
+            "first_verified": "$T-7200"
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-sup",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1-sup",
+            "reason": "revoked"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-034",
+      "title": "A credential signed with a key revoked with neither a reason nor an invalidity date, first verified at 07:00: it is revoked whatever the record says",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1023",
+        "SB-0265",
+        "SB-0253",
+        "SB-0653"
+      ],
+      "basis": "SB-1023, decision 0058: an entry with no invalidity date and no reason keeps nothing, so everything signed with the certificate is refused, the authorizations held included; CRL 119 gives serial 223 neither, so the record of 07:00Z ($T-25200), before the revocation time of 11:00Z, does not save it; SB-0253: revoked; the delegation’s only parent is revoked, so no-valid-parent; SB-0653 and SB-0623: signed 403 at gate 7. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:C1-unr",
+            "first_verified": "$T-25200"
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-unr",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1-unr",
+            "reason": "revoked"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-035",
+      "title": "A credential signed with a key revoked for cessation of operation, with no invalidity date, first verified at 07:00: it still counts",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1022",
+        "SB-0265",
+        "SB-0682"
+      ],
+      "basis": "SB-1022 and SB-0265, decision 0058: the reason cessation of operation keeps, as superseded does, the authorizations first verified and cached before the revocation time, 11:00Z; CRL 119 gives serial 222 that reason and no date, and this exact authorization was first verified at 07:00Z ($T-25200); the chain is as in TV-AQ-001 with this credential; SB-0682: CRL 119 is the State A CA CRL consulted.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:C1-ret",
+            "first_verified": "$T-25200"
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-ret",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1-ret",
+              "$jti:D1"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ],
+        "accepted": [
+          {
+            "jti": "$jti:C1-ret",
+            "exp": 1793923200
+          },
+          {
+            "jti": "$jti:D1",
+            "exp": 1795132800
+          }
+        ],
+        "warnings": [],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a",
+            "complete": true
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "complete": false,
+            "since": 1793627280
+          }
+        ],
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1-ret"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": {
+          "authority_statements": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 7
+            }
+          ],
+          "client_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 12
+            }
+          ],
+          "revocation_lists": [
+            {
+              "issuer": "urn:sb:test:authority-a",
+              "seq": 31
+            },
+            {
+              "issuer": "urn:sb:test:entity-e",
+              "seq": 4
+            }
+          ],
+          "crls": [
+            {
+              "issuer": "$subject:root-ca",
+              "number": 3
+            },
+            {
+              "issuer": "$subject:state-a-ca",
+              "number": 119
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-036",
+      "title": "A delegation whose signer’s certificate runs through State B’s CA, whose last good CRL is 8 h past the 24 h grace: it gets the sub-reason crl-stale",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0253",
+        "SB-0263",
+        "SB-0653"
+      ],
+      "basis": "SB-0263: every certificate of a CA whose last good CRL is more than 24 h past its next update is refused; CRL 5 of State B’s CA has its next update at 2026-11-01T06:00Z, 32 h before 14:00Z on 2 November; SB-0253, decisions 0059 and 0064: an authorization whose signer fails the check for that cause gets crl-stale, not signature-invalid; Client V’s own certificate and the credential C1 run through State A’s CA, whose CRL is good, and State A’s list names Client V, so gates 3 and 4 pass; C1 names Entity E, not Client V, and no valid delegation derives from it, so wrong-subject (SB-0351); SB-0653 and SB-0623: signed 403 at gate 7. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca-5",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1",
+            "$jws:D1-under-b"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "wrong-subject"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1-under-b",
+            "reason": "crl-stale"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-037",
+      "title": "The same delegation when no CRL is held for State B’s CA: the CA counts as past its grace, and the delegation gets crl-stale",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0253",
+        "SB-0262",
+        "SB-0263",
+        "SB-0653"
+      ],
+      "basis": "SB-0262 and SB-0263: a CA for which the receiver holds no CRL counts as one whose CRL is past its grace, so the delegation’s signer, under State B’s CA, is refused; SB-0253, decisions 0059 and 0064: crl-stale; the rest as in TV-PKI-036: C1 is wrong-subject, and SB-0653 and SB-0623 give a signed 403 at gate 7. relied_on left out (W2-ERR, SB-0907).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1",
+            "$jws:D1-under-b"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "wrong-subject"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1-under-b",
+            "reason": "crl-stale"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-038",
+      "title": "Client: the CRL of a CA lists the OIS’s certificate and the CRL of the same-name CA, with a higher number, lists nothing: the answer is discarded",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-0262",
+        "SB-0243",
+        "SB-0690"
+      ],
+      "basis": "SB-0262: a CRL is a CA’s only when its issuer is that CA’s subject name and its signature verifies with that CA’s key; OIS X’s certificate (serial 611) is issued by State XA’s CA, whose CRL, number 2, lists it (key compromise), and the client also holds State XB’s CRL, number 3, of a CA of the same name that lists nothing: the higher number does not make it State XA’s CA’s CRL, so the revocation stands (SB-0243); SB-0690: the signer’s certificate fails the certificate check: signature-invalid (section 9’s table), reported (SB-0697).",
+      "context": "answer",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-root",
+          "mock-xb-root",
+          "mock-xa-ca-2",
+          "mock-xb-ca-3"
+        ],
+        "check_in": {
+          "ois": "urn:sb:xa:ois-x",
+          "endpoints": [
+            "https://ois-x.example.test"
+          ],
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ]
+        }
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "aud": "urn:sb:xa:ois-x"
+        }
+      },
+      "response": {
+        "base": "a-f1",
+        "signer": "ois-x-xa",
+        "set": {
+          "iss": "urn:sb:xa:ois-x"
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": "signature-invalid"
+      }
+    },
+    {
+      "id": "TV-PKI-039",
+      "title": "Client: the CRL of a same-name CA lists a serial number that is also the OIS’s certificate’s, and says nothing of the certificate of the other CA: the answer is accepted",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-0262",
+        "SB-0690"
+      ],
+      "basis": "SB-0262: State XA’s CA’s CRL, number 4, lists nothing, and State XB’s CRL, number 5, of a CA of the same name, lists serial 611, which is also the serial of OIS X’s certificate under State XA’s CA; a CRL is a CA’s only by its issuer name and its key, so State XB’s CRL says nothing of a certificate State XA’s CA issued; SB-0690: the certificate passes the check and the answer is kept, no anomaly.",
+      "context": "answer",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xa-root"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca",
+              "mock-xb-root"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca",
+          "mock-xa-root",
+          "mock-xb-root",
+          "mock-xa-ca-4",
+          "mock-xb-ca-5"
+        ],
+        "check_in": {
+          "ois": "urn:sb:xa:ois-x",
+          "endpoints": [
+            "https://ois-x.example.test"
+          ],
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ]
+        }
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "aud": "urn:sb:xa:ois-x"
+        }
+      },
+      "response": {
+        "base": "a-f1",
+        "signer": "ois-x-xa",
+        "set": {
+          "iss": "urn:sb:xa:ois-x"
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "anomalies": []
+      }
+    },
+    {
+      "id": "TV-PKI-040",
+      "role": "ois",
+      "kind": "area-query",
+      "context": "base",
+      "title": "An accepted query with a credential and a delegation and no record held gives each at the OIS’s time as its first verification",
+      "covers": [
+        "SB-1025",
+        "SB-0682"
+      ],
+      "basis": "SB-1025: the OIS records, for each authorization it verifies with success, the time on its own clock at which it first did so; the context holds no record, so C1 and D1, both verified with success by this query, are recorded at the OIS’s time ($T), by `jti` (README, `first_verified`).",
+      "request": {
+        "base": "q-xaaa"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "first_verified": {
+          "$jti:C1": "$T",
+          "$jti:D1": "$T"
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-041",
+      "role": "ois",
+      "kind": "area-query",
+      "context": "base",
+      "title": "A record of an earlier first verification of the credential is kept, never overwritten; the delegation is recorded at the OIS’s time",
+      "covers": [
+        "SB-1025"
+      ],
+      "basis": "SB-1025: the time at which the OIS first verified an authorization is the one it keeps: the context records C1 first verified at $T-7200, matched by its exact compact JWS (SB-1022), so the record stays at $T-7200 though the OIS verifies C1 again now, and D1, with no record, is recorded at $T.",
+      "context_set": {
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:C1",
+            "first_verified": "$T-7200"
+          }
+        ]
+      },
+      "request": {
+        "base": "q-xaaa"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "first_verified": {
+          "$jti:C1": "$T-7200",
+          "$jti:D1": "$T"
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-042",
+      "role": "ois",
+      "kind": "area-query",
+      "context": "base",
+      "title": "An authorization that fails its checks is not recorded: only the valid chain’s authorizations are",
+      "covers": [
+        "SB-1025",
+        "SB-0652"
+      ],
+      "basis": "SB-1025: only an authorization verified with success is recorded; C1-old, an issue of C1’s series expired on 30 October, fails its checks (sub-reason expired, SB-0652: a credential-rejected warning, another chain being valid) and is not recorded; C1 and D1 verify with success and are recorded at the OIS’s time.",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1-old",
+            "$jws:C1",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "warnings": [
+          {
+            "code": "credential-rejected",
+            "index": 0,
+            "jti": "$jti:C1-old",
+            "reason": "expired"
+          }
+        ],
+        "first_verified": {
+          "$jti:C1": "$T",
+          "$jti:D1": "$T"
+        }
+      }
+    },
+    {
+      "id": "TV-PKI-043",
+      "role": "ois",
+      "kind": "area-query",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1",
+            "$jws:D1-trial"
+          ]
+        }
+      },
+      "title": "A delegation whose signer’s CA is revoked as superseded, first verified before the revocation time, still counts",
+      "covers": [
+        "SB-1022",
+        "SB-0265",
+        "SB-1025",
+        "SB-0355"
+      ],
+      "basis": "SB-1022 and SB-0265, decision 0065 point 2: the authorizations the OIS first verified before the revocation time of a CA on the signer’s path are kept when the entry has no invalidity date and its reason is superseded, each revoked certificate being read by its own entry: Entity E’s certificate for the delegation runs under the trial CA (State A’s list names it, beside State A’s CA, as the entity’s own CA, SB-0355; the entity’s revocation list stays signed under State A’s CA, since a list in a context carries no fetch time and could not be signed under the revoked one), the root’s CRL 6 revokes the trial CA as superseded at 11:00Z, and the OIS first verified D1-trial at 07:00Z (SB-1025, matched by its exact compact JWS): the chain C1, D1-trial counts and the query is answered.",
+      "context_set": {
+        "crls": [
+          "root-ca-6",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "lists": [
+          "pki-a-clients-e-trial",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-3",
+          "authority-b-revocations-9"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:D1-trial",
+            "first_verified": "$T-25200"
+          }
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1",
+              "$jti:D1-trial"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-044",
+      "role": "ois",
+      "kind": "area-query",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1",
+            "$jws:D1-trial"
+          ]
+        }
+      },
+      "title": "The same delegation with no record of its first verification is rejected as revoked, and the request is refused",
+      "covers": [
+        "SB-0265",
+        "SB-0533",
+        "SB-1025",
+        "SB-0351"
+      ],
+      "basis": "SB-0265: what is signed under a revoked CA is refused except what the OIS first verified before its revocation time (SB-1022); with no record in `verified_authorizations` the OIS has never verified D1-trial before, so it is rejected, sub-reason `revoked` (the trial CA is on the root’s CRL 6); C1 passes its own checks but is in no chain that ends at Client V, `wrong-subject` (SB-0351); no valid chain is left: a signed 403 credential-invalid at gate 7, class Stop.",
+      "context_set": {
+        "crls": [
+          "root-ca-6",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "lists": [
+          "pki-a-clients-e-trial",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-3",
+          "authority-b-revocations-9"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "wrong-subject"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1-trial",
+            "reason": "revoked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-045",
+      "role": "ois",
+      "kind": "area-query",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1",
+            "$jws:D1-trial"
+          ]
+        }
+      },
+      "title": "A delegation under a CA revoked for CA compromise is rejected as revoked though the OIS first verified it before the revocation",
+      "covers": [
+        "SB-1023",
+        "SB-0265",
+        "SB-0351"
+      ],
+      "basis": "SB-1023: when the CRL entry gives a reason such as CA compromise and no invalidity date, everything signed under the revoked CA is refused, the authorizations first verified included: the root’s CRL 7 revokes the trial CA for CA compromise, and the record of D1-trial at 07:00Z does not excuse it: `revoked`; C1 is `wrong-subject` (SB-0351); a signed 403 credential-invalid at gate 7.",
+      "context_set": {
+        "crls": [
+          "root-ca-7",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "lists": [
+          "pki-a-clients-e-trial",
+          "authority-a-revocations-31",
+          "entity-e-revocations-4",
+          "authority-b-clients-3",
+          "authority-b-revocations-9"
+        ],
+        "verified_authorizations": [
+          {
+            "authorization": "$jws:D1-trial",
+            "first_verified": "$T-25200"
+          }
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "wrong-subject"
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1-trial",
+            "reason": "revoked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-PKI-046",
+      "role": "ois",
+      "kind": "area-query",
+      "context": "base",
+      "title": "A credential whose signature verifies but whose limit the OIS cannot apply is recorded though it is rejected",
+      "covers": [
+        "SB-1025",
+        "SB-0665",
+        "SB-0652"
+      ],
+      "basis": "SB-1025: the OIS records the time of first verification for each authorization whose signature and signer’s certificate it verifies with success, whatever becomes of its other checks and of its chain: C1-mix verifies, and is rejected for a vertical limit with a geometric bound, which no reference is converted into (SB-0665): a credential-rejected warning `limit-not-evaluable` (SB-0652), the query being answered for the valid chain; it is recorded at the OIS’s time, with C1 and D1.",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1",
+            "$jws:D1",
+            "$jws:C1-mix"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "warnings": [
+          {
+            "code": "credential-rejected",
+            "index": 2,
+            "jti": "$jti:C1-mix",
+            "reason": "limit-not-evaluable"
+          }
+        ],
+        "first_verified": {
+          "$jti:C1": "$T",
+          "$jti:D1": "$T",
+          "$jti:C1-mix": "$T"
+        }
+      }
+    }
+  ]
+}

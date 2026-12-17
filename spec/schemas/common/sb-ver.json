@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Version (sb_ver)",
+  "description": "The core version, major.minor, and any national profiles, each named by its code with its major.minor (design 13.14). V0 is core 0.0 with no profiles.",
+  "type": "object",
+  "required": ["core"],
+  "properties": {
+    "core": {"$ref": "#/$defs/major_minor"},
+    "profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9-]{1,15}$"},
+      "additionalProperties": {"$ref": "#/$defs/major_minor"}
+    }
+  },
+  "$defs": {
+    "major_minor": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,3})\\.(0|[1-9][0-9]{0,3})$"}
+  }
+}

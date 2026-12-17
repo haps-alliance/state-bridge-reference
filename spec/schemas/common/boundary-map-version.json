@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Boundary-map version",
+  "description": "The version name of a boundary-map file, as authority statements pin it (design 5.9; decisions 0006, 0028).",
+  "type": "string",
+  "pattern": "^[A-Za-z0-9._-]{1,64}$"
+}

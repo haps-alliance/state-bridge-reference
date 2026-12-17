@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Compliance certificate claims (typ sb-compliance+jwt)",
+  "description": "A tester's signed statement that an OIS's software passed every test of the suite, for the versions it lists (section 4; design 4.3 to 4.6). It carries exactly these claims, so the schema is closed. ca names the CAs that may certify the OIS, so that a certificate misissued under the same participant ID cannot reuse it.",
+  "type": "object",
+  "required": ["iss", "sub", "jti", "iat", "nbf", "exp", "sb_ver", "versions", "ca"],
+  "properties": {
+    "iss": {"$ref": "../common/participant-id.json", "description": "The tester."},
+    "sub": {"$ref": "../common/participant-id.json", "description": "The OIS."},
+    "jti": {"$ref": "../common/uuid.json", "description": "The ID its tester's revocation list names when it is withdrawn."},
+    "iat": {"$ref": "../common/numeric-date.json"},
+    "nbf": {"$ref": "../common/numeric-date.json"},
+    "exp": {"$ref": "../common/numeric-date.json"},
+    "sb_ver": {"$ref": "../common/sb-ver.json"},
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "../common/sb-ver.json"},
+      "description": "The core and profile versions the OIS's software passed. A check-in counts it only when one entry equals the check-in's sb_ver (decision 0012)."
+    },
+    "ca": {"$ref": "../lists/list.json#/$defs/ca_names", "description": "The CAs that may certify the OIS."}
+  },
+  "additionalProperties": false
+}

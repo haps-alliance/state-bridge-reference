@@ -1,0 +1,367 @@
+openapi: 3.1.0
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+info:
+  title: State Bridge
+  version: 0.0.0-rc.1
+  summary: The State Bridge protocol, version 0 (core 0.0). Working draft for discussion.
+  description: >-
+    Every endpoint of the State Bridge. Bodies are compact JWS objects, sent as
+    application/jose: each media type names, in x-sb-typ, the typ its header carries,
+    and in x-sb-header and x-sb-claims, the schemas of its header and claims. Refusals
+    before the sender is known are unsigned application/problem+json bodies. The
+    normative text is the specification in spec/; this file follows it. It describes
+    every endpoint of V0: the area and identification queries, the check-in and the fault reports.
+servers:
+  - url: '{base}/statebridge/v0'
+    description: An OIS, at the base address its check-in gives.
+    variables:
+      base:
+        default: https://ois-x.example.test
+        description: The OIS's base address, from its check-in.
+paths:
+  /area-queries:
+    post:
+      operationId: postAreaQuery
+      summary: Ask for the latest positions and cooperative zones inside an area.
+      description: >-
+        Section 6 of the specification. The OIS checks the request through seven gates,
+        cheapest first, then answers within what the authorization chains allow.
+        Refusals at gates 1 to 5 are unsigned; from gate 6 on they are signed, except
+        429 and 503.
+      tags: [OIS]
+      requestBody:
+        required: true
+        content:
+          application/jose:
+            schema:
+              $ref: '../schemas/common/compact-jws.json'
+            x-sb-typ: sb-area-query+jwt
+            x-sb-header: '../schemas/common/jws-header.json'
+            x-sb-claims: '../schemas/messages/area-query.json'
+      responses:
+        '200':
+          description: The signed answer, bound to the request, with any warnings.
+          content:
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-area-response+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/area-response.json'
+        '400':
+          description: malformed or unsupported-version, at gate 2, unsigned; or malformed at the end of gate 6, for a polygon whose edges cross, signed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-problem+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/problem.json'
+        '401':
+          description: clock-skew or unauthenticated, at gates 2 to 5. Unsigned.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '403':
+          description: credential-invalid at gate 7, or scope-not-granted or area-outside-scope when the area applied is worked out. Signed.
+          content:
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-problem+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/problem.json'
+        '413':
+          description: request-too-large at gate 1 (a body over 2,048 kB), unsigned; or too-complex at gate 6, signed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-problem+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/problem.json'
+        '429':
+          description: rate-limited, per address at gate 1 or per client at gate 6. Always unsigned.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '503':
+          description: unavailable. Always unsigned.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+  /identification-queries:
+    post:
+      operationId: postIdentificationQuery
+      summary: Ask who is behind given flights or cooperative zones.
+      description: >-
+        Section 7 of the specification. Gates 1 to 5 are the area query's; gate 6 allows
+        one identification query every 5 s per client, with at most 500 IDs; gate 7 keeps
+        the valid chains whose every link grants identification. The answer holds one
+        result per ID, identified or not-available, and is a 200 even when nothing is
+        identified.
+      tags: [OIS]
+      requestBody:
+        required: true
+        content:
+          application/jose:
+            schema:
+              $ref: '../schemas/common/compact-jws.json'
+            x-sb-typ: sb-id-query+jwt
+            x-sb-header: '../schemas/common/jws-header.json'
+            x-sb-claims: '../schemas/messages/id-query.json'
+      responses:
+        '200':
+          description: The signed answer, bound to the query, with one result per ID asked.
+          content:
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-id-response+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/id-response.json'
+        '400':
+          description: malformed or unsupported-version, at gate 2. Unsigned.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '401':
+          description: clock-skew or unauthenticated, at gates 2 to 5. Unsigned.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '403':
+          description: credential-invalid or scope-not-granted, at gate 7. Signed. Never for an ID that is not available.
+          content:
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-problem+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/problem.json'
+        '413':
+          description: request-too-large at gate 1 (a body over 2,048 kB), unsigned; or too-complex at gate 6, signed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-problem+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/problem.json'
+        '429':
+          description: rate-limited, per address at gate 1 or per client at gate 6. Always unsigned.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '503':
+          description: unavailable. Always unsigned.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+  /fault-reports:
+    servers:
+      - url: '{base}/statebridge/v0'
+        description: An OIS, at the base address its check-in gives, for reports about its answers.
+        variables:
+          base:
+            default: https://ois-x.example.test
+            description: The OIS's base address, from its check-in.
+      - url: '{base}/statebridge/v0'
+        description: A data client, under the base of its check-in address, for reports about its receipts.
+        variables:
+          base:
+            default: https://client-v.example.test
+            description: The client's base address, its check-in address less /statebridge/v0/check-ins.
+    post:
+      operationId: postFaultReport
+      summary: Report a signed answer or receipt that failed its checks.
+      description: >-
+        Section 9 of the specification. A data client reports a bad answer to the OIS that
+        checked in; an OIS reports a bad receipt to the client. The receiver checks the
+        report as it checks a query up to its signature, refuses more than one a minute from
+        one sender, alerts its team and answers 202 with a signed receipt.
+      tags: [OIS, Data client]
+      requestBody:
+        required: true
+        content:
+          application/jose:
+            schema:
+              $ref: '../schemas/common/compact-jws.json'
+            x-sb-typ: sb-fault-report+jwt
+            x-sb-header: '../schemas/common/jws-header.json'
+            x-sb-claims: '../schemas/messages/fault-report.json'
+      responses:
+        '202':
+          description: The signed receipt, bound to the report.
+          content:
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-fault-report-receipt+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/fault-report-receipt.json'
+        '400':
+          description: malformed or unsupported-version, before the sender is known. Unsigned.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '401':
+          description: clock-skew or unauthenticated, before the sender is known; a data client also refuses a sender it holds no check-in from with unauthenticated. Unsigned.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '413':
+          description: request-too-large, before parsing. Unsigned.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '429':
+          description: rate-limited, per address, or past one report a minute from one sender, counted once its signature has validated. Always unsigned.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '503':
+          description: unavailable. Always unsigned.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+  /check-ins:
+    servers:
+      - url: '{base}/statebridge/v0'
+        description: A data client, at the check-in address the lists that name it give.
+        variables:
+          base:
+            default: https://client-v.example.test
+            description: The client's base address, its check-in address less /statebridge/v0/check-ins.
+    post:
+      operationId: postCheckIn
+      summary: Check in with a data client, renew, or check out.
+      description: >-
+        Section 5 of the specification. The client checks a check-in cheapest first: size and
+        rate, then format, version, audience, time, replay, lease and endpoints, then the
+        OIS's certificate and signature, then one check-in a minute per OIS. Until the
+        certificate and signature validate, refusals are unsigned. Then come the OIS policy
+        of section 4 and a version of the client's manifest, not past its sunset, that the check-in lists, whose refusals are signed. A check-out,
+        check_out true, is checked for identity only.
+      tags: [Data client]
+      requestBody:
+        required: true
+        content:
+          application/jose:
+            schema:
+              $ref: '../schemas/common/compact-jws.json'
+            x-sb-typ: sb-check-in+jwt
+            x-sb-header: '../schemas/common/jws-header.json'
+            x-sb-claims: '../schemas/messages/check-in.json'
+      responses:
+        '200':
+          description: The signed receipt, bound to the check-in, with the lease end, the operators recorded and the client's version manifest.
+          content:
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-check-in-receipt+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/check-in-receipt.json'
+        '400':
+          description: malformed, or a core major the client does not support, before the OIS is known, unsigned; or unsupported-version when no version the check-in lists is one the manifest holds that is not past its sunset (a sunset at or before the client's clock is past), signed, with the client's manifest. A check-out gets no version check.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-problem+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/problem.json'
+        '401':
+          description: clock-skew or unauthenticated, before the OIS is known. Unsigned.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '403':
+          description: ois-blocked or ois-not-authorized, under the OIS policies of the states that list the client. Signed.
+          content:
+            application/jose:
+              schema:
+                $ref: '../schemas/common/compact-jws.json'
+              x-sb-typ: sb-problem+jwt
+              x-sb-header: '../schemas/common/jws-header.json'
+              x-sb-claims: '../schemas/messages/problem.json'
+        '413':
+          description: request-too-large, before parsing. Unsigned.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '429':
+          description: rate-limited, per address before parsing or one check-in a minute per OIS. Always unsigned.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+        '503':
+          description: unavailable. Always unsigned.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '../schemas/common/unsigned-problem.json'
+components:
+  headers:
+    RetryAfter:
+      description: Seconds to wait before a new request (RFC 9110). Not covered by any signature.
+      schema:
+        type: integer
+        minimum: 1
+tags:
+  - name: OIS
+    description: Endpoints an OIS serves.
+  - name: Data client
+    description: Endpoints a data client serves.

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed error claims (typ sb-problem+jwt)",
+  "description": "A signed refusal: RFC 9457 problem details with a specific code, bound to the request by its ID and hash, with the lists relied on whenever lists were consulted (design 9.7; decision 0009). Used once the sender's certificate and signature have validated, except for 429 and 503.",
+  "type": "object",
+  "required": [
+    "iss",
+    "aud",
+    "iat",
+    "jti",
+    "sb_ver",
+    "request",
+    "problem"
+  ],
+  "properties": {
+    "iss": {
+      "$ref": "../common/participant-id.json"
+    },
+    "aud": {
+      "$ref": "../common/participant-id.json"
+    },
+    "iat": {
+      "$ref": "../common/numeric-date.json"
+    },
+    "jti": {
+      "$ref": "../common/uuid.json"
+    },
+    "sb_ver": {
+      "$ref": "../common/sb-ver.json"
+    },
+    "request": {
+      "$ref": "area-response.json#/properties/request"
+    },
+    "relied_on": {
+      "$ref": "../common/relied-on.json"
+    },
+    "problem": {
+      "allOf": [
+        {
+          "$ref": "../common/problem-details.json"
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "urn:sb:problem:unsupported-version"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "versions": {
+                "$ref": "../common/version-manifest.json"
+              }
+            }
+          }
+        }
+      ],
+      "description": "A signed error: its code is checked by its form and its status is any 4xx or 503, as for any error; each code of V0 keeps its own status. The eight codes of V0 that can be signed are listed in section 9 (decision 0064). A signed unsupported-version lists the data client's version manifest."
+    }
+  }
+}

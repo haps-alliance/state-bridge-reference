@@ -1,0 +1,48 @@
+{
+  "iss": "urn:sb:test:authority-a",
+  "list": "data-clients",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "seq": 24,
+  "iat": 1793491200,
+  "next_update": 1794096000,
+  "ca": [
+    "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA",
+    "CN=TEST-ONLY Mock State Issuing CA,O=Mock State TEST,C=XX"
+  ],
+  "ois_policy": {
+    "compliance": "none",
+    "blocked": []
+  },
+  "entities": [
+    {
+      "id": "urn:sb:test:entity-e",
+      "revocation_list": "https://entity-e.example.test/revocations.jws"
+    }
+  ],
+  "clients": [
+    {
+      "id": "urn:sb:xa:client-v",
+      "serves": [
+        "urn:sb:test:entity-e"
+      ],
+      "regions": [
+        "XAAA",
+        "XAAB",
+        "XAAC"
+      ],
+      "check_in": "https://client-v-xa.example.test/statebridge/v0/check-ins",
+      "versions": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ],
+      "contacts": {
+        "operations": "mailto:operations@client-v-xa.example.test",
+        "security": "mailto:security@client-v-xa.example.test"
+      }
+    }
+  ]
+}

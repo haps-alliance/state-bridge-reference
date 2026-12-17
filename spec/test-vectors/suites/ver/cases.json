@@ -1,0 +1,1364 @@
+{
+  "about": "TEST-ONLY. The versions suite’s cases: how each vector’s input is built, and the outcome the requirements of section 13 expect of a message, an authorization, a list or a compliance certificate that carries an unknown field or an sb_ver that is not the V0 object. Hand-written from the requirements, never from the verifier’s output. Each case’s basis names the requirement behind each expected value. make regen builds TV-VER-nnn.json from each case; make vectors runs the verifier on every vector and compares.",
+  "suite": "ver",
+  "prefix": "TV-VER",
+  "contexts": {
+    "aq": {
+      "ois": "urn:sb:test:ois-x",
+      "fleet": "base",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12",
+        "authority-a-revocations-31",
+        "entity-e-revocations-4",
+        "authority-b-clients-3",
+        "authority-b-revocations-9"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "receipts": {
+        "urn:sb:test:client-v": [
+          "urn:sb:test:operator-a",
+          "urn:sb:test:operator-b"
+        ]
+      },
+      "replay": [],
+      "last_accepted": {},
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7",
+      "receipt_times": {
+        "urn:sb:test:client-v": "$T-3600"
+      }
+    },
+    "answer": {
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12",
+        "authority-a-revocations-31",
+        "entity-e-revocations-4",
+        "authority-b-clients-3",
+        "authority-b-revocations-9"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "client": "urn:sb:test:client-v",
+      "check_in": {
+        "ois": "urn:sb:test:ois-x",
+        "endpoints": [
+          "https://ois-x.example.test"
+        ],
+        "operators": [
+          "urn:sb:test:operator-a",
+          "urn:sb:test:operator-b"
+        ]
+      }
+    },
+    "ci": {
+      "client": "urn:sb:test:client-v",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-14"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "manifest": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ],
+      "tester_lists": {
+        "urn:sb:test:tester-t": "$path:derived:ver-tl-empty"
+      },
+      "replay": [],
+      "last_check_in": {},
+      "check_ins_held": [],
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7"
+    },
+    "list": {
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "held_copies": []
+    }
+  },
+  "requests": {
+    "q-xaaa": {
+      "signer": "client-v",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T",
+        "exp": "$T+30",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "authorizations": [
+          "$jws:C1",
+          "$jws:D1"
+        ],
+        "query": {
+          "areas": [
+            {
+              "region": "XAAA"
+            }
+          ],
+          "boundary_map": "bm-1",
+          "content": {
+            "positions": true,
+            "cooperative_zones": true
+          }
+        }
+      }
+    },
+    "ci-ois-x": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "lease_until": "$T+86400",
+        "endpoints": [
+          "https://ois-x.example.test",
+          "https://ois-x-backup.example.test"
+        ],
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ],
+        "credentials": [
+          "$jws:CC1"
+        ],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a"
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "freshness_s": 120
+          }
+        ],
+        "contacts": {
+          "operations": "mailto:operations@ois-x.example.test",
+          "security": "mailto:security@ois-x.example.test"
+        }
+      }
+    },
+    "ci-ois-x-out": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "check_out": true
+      }
+    }
+  },
+  "responses": {
+    "a-f1": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T+1",
+        "jti": "$uuid:a-f1",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "request": {
+          "jti": "$request_jti",
+          "sha256": "$sha256:request"
+        },
+        "boundary_map": "bm-1",
+        "relied_on": "$default",
+        "area_applied": {
+          "items": [
+            {
+              "index": 0,
+              "status": "kept"
+            }
+          ],
+          "chains": "$default"
+        },
+        "accepted": "$default",
+        "warnings": [],
+        "operators": "$default",
+        "truncated": false,
+        "next_poll_s": 10,
+        "flights": [
+          {
+            "credentials": [
+              "$jti:C1"
+            ],
+            "position": "$position:F1"
+          }
+        ],
+        "cooperative_zones": []
+      }
+    }
+  },
+  "derived": {
+    "ver-c1-unknown-claim": {
+      "from": "C1",
+      "set": {
+        "future_claim": true
+      }
+    },
+    "ver-cc-sb-ver-string": {
+      "from": "CC1",
+      "set": {
+        "sb_ver": "0.0"
+      }
+    },
+    "ver-tl-empty": {
+      "signer": "tester-t",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 1,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "ver-revocations-32-sb-ver-string": {
+      "from": "authority-a-revocations-32",
+      "set": {
+        "sb_ver": "0.0"
+      }
+    },
+    "ver-revocations-32-core-0-1": {
+      "from": "authority-a-revocations-32",
+      "set": {
+        "sb_ver.core": "0.1"
+      }
+    }
+  },
+  "expected_defaults": {
+    "relied_on": {
+      "authority_statements": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 7
+        }
+      ],
+      "client_lists": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 12
+        }
+      ],
+      "revocation_lists": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 31
+        },
+        {
+          "issuer": "urn:sb:test:entity-e",
+          "seq": 4
+        }
+      ],
+      "crls": [
+        {
+          "issuer": "$subject:root-ca",
+          "number": 3
+        },
+        {
+          "issuer": "$subject:state-a-ca",
+          "number": 118
+        }
+      ]
+    },
+    "operators": [
+      {
+        "id": "urn:sb:test:operator-a",
+        "complete": true
+      },
+      {
+        "id": "urn:sb:test:operator-b",
+        "complete": false,
+        "since": 1793627280
+      }
+    ],
+    "chains": [
+      {
+        "authorizations": [
+          "$jti:C1",
+          "$jti:D1"
+        ],
+        "regions": [
+          "XAAA",
+          "XAAB"
+        ],
+        "capped": [],
+        "boundary_map": "bm-1"
+      }
+    ],
+    "accepted": [
+      {
+        "jti": "$jti:C1",
+        "exp": 1793923200
+      },
+      {
+        "jti": "$jti:D1",
+        "exp": 1795132800
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "TV-VER-001",
+      "title": "A query with a field the OIS does not know is answered as if it were not there",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1303"
+      ],
+      "basis": "SB-1303: a receiver ignores a field it does not know in a message and acts on the rest; the query is TV-AQ-001’s with one more claim, so the outcome is TV-AQ-001’s (SB-0610 to SB-0683); the claim sits outside the authorizations.",
+      "context": "aq",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "future_field": {
+            "note": "a field a later minor adds"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1",
+              "$jti:D1"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ],
+        "accepted": [
+          {
+            "jti": "$jti:C1",
+            "exp": 1793923200
+          },
+          {
+            "jti": "$jti:D1",
+            "exp": 1795132800
+          }
+        ],
+        "warnings": [],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a",
+            "complete": true
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "complete": false,
+            "since": 1793627280
+          }
+        ],
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": "$default"
+      }
+    },
+    {
+      "id": "TV-VER-002",
+      "title": "A check-in with a field the client does not know is accepted as if it were not there",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-1303"
+      ],
+      "basis": "SB-1303: a receiver ignores a field it does not know in a message and acts on the rest; the check-in is TV-CI-001’s with one more claim, so the receipt is TV-CI-001’s (SB-0565).",
+      "context": "ci",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "future_field": {
+            "note": "a field a later minor adds"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-VER-003",
+      "title": "Client: an answer with a field the client does not know is accepted as if it were not there",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-1303"
+      ],
+      "basis": "SB-1303: a receiver ignores a field it does not know in a message and acts on the rest; the answer is TV-AQ-110’s without the replay entry, plus one more claim, and no check of SB-0690 to SB-0696 reads it: accepted, no anomaly.",
+      "context": "answer",
+      "request": {
+        "base": "q-xaaa"
+      },
+      "response": {
+        "base": "a-f1",
+        "set": {
+          "future_field": {
+            "note": "a field a later minor adds"
+          }
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "anomalies": []
+      }
+    },
+    {
+      "id": "TV-VER-004",
+      "title": "An authorization with a claim the schema does not name is rejected as unknown-claim, naming the claim and its sb_ver",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0342",
+        "SB-0653"
+      ],
+      "basis": "SB-1303: unknown fields are ignored except in the authorizations a message carries; SB-0342: the sub-reason unknown-claim, naming the claim and the authorization’s sb_ver; SB-0349: D1’s only parent is rejected, so D1 has no-valid-parent; SB-0653: no chain is valid, so a signed 403 credential-invalid, class Stop, at gate 7; relied_on left out (W2-ERR, SB-0907).",
+      "context": "aq",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:ver-c1-unknown-claim",
+            "$jws:D1"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:ver-c1-unknown-claim",
+            "reason": "unknown-claim",
+            "claim": "future_claim",
+            "sb_ver": {
+              "core": "0.0"
+            }
+          },
+          {
+            "index": 1,
+            "jti": "$jti:D1",
+            "reason": "no-valid-parent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-VER-005",
+      "title": "A query whose sb_ver is a string is refused at gate 2 as malformed, unsigned",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1310",
+        "SB-1311",
+        "SB-0622"
+      ],
+      "basis": "SB-1310: sb_ver is an object, never a string; SB-1311 and decision 0048, point 2: an sb_ver that fails its own schema makes the message malformed, and it is not read as a version, so not unsupported-version; SB-0622: 400, unsigned, class Fix, at gate 2.",
+      "context": "aq",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "sb_ver": "0.0"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-VER-006",
+      "title": "A check-out whose sb_ver is a string is refused at step 2 as malformed, unsigned",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-1310",
+        "SB-1311",
+        "SB-0553",
+        "SB-0578",
+        "SB-0562"
+      ],
+      "basis": "SB-0578: a check-out gets the format check but no version or policy check, so only the schema fails; SB-1310: a string is not the sb_ver object; SB-1311 and decision 0048, point 2: an sb_ver that fails its schema is malformed; SB-0553: 400 malformed; SB-0562: unsigned before the signature validates; step 2 of SB-0550’s figure.",
+      "context": "ci",
+      "request": {
+        "base": "ci-ois-x-out",
+        "set": {
+          "sb_ver": "0.0"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-VER-007",
+      "title": "A copy of a list whose sb_ver is a string is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-1310",
+        "SB-0535",
+        "SB-0528"
+      ],
+      "basis": "SB-1310: sb_ver is an object; the string fails both the list schema (SB-0535) and the version check (SB-0527), whose order is the implementation’s, so reason is left out; SB-0528: the copy held is kept.",
+      "context": "list",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "ver-revocations-32-sb-ver-string"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-VER-008",
+      "title": "A first copy of a list whose sb_ver is a string is discarded, and nothing is held",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-1310",
+        "SB-0535",
+        "SB-0528"
+      ],
+      "basis": "SB-1310: sb_ver is an object; the string fails both the list schema (SB-0535) and the version check (SB-0527), whose order is the implementation’s, so reason is left out; SB-0528: the copy is discarded, and with none held nothing is usable.",
+      "context": "list",
+      "request": {
+        "fixture": "ver-revocations-32-sb-ver-string"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-VER-009",
+      "title": "A compliance certificate whose sb_ver is a string does not count: the list that requires one refuses the check-in",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-1310",
+        "SB-0421",
+        "SB-0401",
+        "SB-0432"
+      ],
+      "basis": "SB-0421: a compliance certificate counts only when valid against its schema, and a string is not the sb_ver object (SB-1310); SB-0401: under required the check-in then has no valid certificate and the one list naming Client V (14) does not allow it; SB-0432: not every list blocks, so 403 ois-not-authorized, signed, class Stop, at step 6; TV-VER-010 is the control; relied_on left out (W2-ERR, SB-0907).",
+      "context": "ci",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "credentials": [
+            "$jws:ver-cc-sb-ver-string"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "ois-not-authorized",
+        "signed": true,
+        "class": "stop",
+        "step": 6
+      }
+    },
+    {
+      "id": "TV-VER-010",
+      "title": "Control: the same check-in with the unchanged compliance certificate is accepted, allowed by the list that requires one",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0401"
+      ],
+      "basis": "SB-0401: required is met by a certificate valid as SB-0420 to SB-0425 set out: CC1 is by Tester T, which State A’s statement 7 names, for OIS X, in date, not revoked (Tester T’s list is empty) and for core 0.0; list 14 is the only list naming Client V, so allowed_by names it.",
+      "context": "ci",
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 14
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-VER-011",
+      "title": "A query written under a profile the OIS does not know is refused at gate 2 with the versions it supports, unsigned",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1301",
+        "SB-0631"
+      ],
+      "basis": "SB-0631 and decision 0010: a request whose sb_ver names a profile the OIS does not support is not supported, 400 unsupported-version listing the versions it supports; SB-1301: V0 is core 0.0 with no profile; SB-0622: unsigned, class Fix.",
+      "context": "aq",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "sb_ver": {
+            "core": "0.0",
+            "profiles": {
+              "xa": "1.0"
+            }
+          }
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": false,
+        "class": "fix",
+        "gate": 2,
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-VER-012",
+      "title": "A check-in written under a profile the client does not know is refused at step 2 with the versions it supports, unsigned",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-1301",
+        "SB-0554",
+        "SB-0562"
+      ],
+      "basis": "SB-0554: a check-in whose sb_ver is a version the client does not know is 400 unsupported-version, unsigned, listing the versions it supports, here the manifest’s core without status as TV-CI-008 has it; SB-1301: V0 is core 0.0 with no profile; SB-0562: unsigned.",
+      "context": "ci",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "sb_ver": {
+            "core": "0.0",
+            "profiles": {
+              "xa": "1.0"
+            }
+          }
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": false,
+        "class": "fix",
+        "step": 2,
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-VER-013",
+      "title": "A list in core 0.1 is used by a receiver that supports 0.0",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0527"
+      ],
+      "basis": "SB-0527: a list whose core major version the receiver supports is used, and the major is 0 in both; SB-0525: 32 is higher than 31.",
+      "context": "list",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "ver-revocations-32-core-0-1"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 32
+        }
+      }
+    },
+    {
+      "id": "TV-VER-014",
+      "title": "A query in a newer minor of the core major the OIS supports is answered, its unknown field ignored",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1304",
+        "SB-1303",
+        "SB-0631"
+      ],
+      "basis": "SB-1304: a receiver supports every minor of a core major it supports; the OIS supports core 0.0 and the query is in 0.1, the same major; SB-0631: unsupported-version is for a core major it does not support, so the query is not refused; SB-1303: the field a later minor adds is ignored; the query is TV-AQ-001’s with sb_ver 0.1 and one more claim, so the outcome is TV-AQ-001’s.",
+      "context": "aq",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "future_field": {
+            "note": "a field a later minor adds"
+          },
+          "sb_ver": {
+            "core": "0.1"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1",
+              "$jti:D1"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ],
+        "accepted": [
+          {
+            "jti": "$jti:C1",
+            "exp": 1793923200
+          },
+          {
+            "jti": "$jti:D1",
+            "exp": 1795132800
+          }
+        ],
+        "warnings": [],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a",
+            "complete": true
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "complete": false,
+            "since": 1793627280
+          }
+        ],
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": "$default"
+      }
+    },
+    {
+      "id": "TV-VER-015",
+      "title": "A check-in in a newer minor of the core major the client supports is accepted, its unknown field ignored",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-1304",
+        "SB-1303",
+        "SB-0554"
+      ],
+      "basis": "SB-1304: a receiver supports every minor of a core major it supports; the client supports core 0.0 and the check-in is in 0.1, the same major; SB-0554: unsupported-version is for a core major the client does not support, so the check-in is not refused at step 2; SB-1303: the unknown field is ignored; the check-in is TV-CI-001’s with sb_ver 0.1 and one more claim, so the receipt is TV-CI-001’s (SB-0565).",
+      "context": "ci",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12"
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "future_field": {
+            "note": "a field a later minor adds"
+          },
+          "sb_ver": {
+            "core": "0.1"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "0.0",
+              "status": "preferred"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 12
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-VER-016",
+      "title": "A query in a core major the OIS does not support is refused unsupported-version at gate 2, though its other claims also fail the schema",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1311",
+        "SB-0631"
+      ],
+      "basis": "SB-1311 and decision 0048, point 2: the sb_ver is read before the rest of the claims; {core: 1.0} passes its own schema and names a major the OIS does not support, so the refusal is unsupported-version and not malformed, though the query claim is missing; SB-0631: 400, unsigned, listing the versions the OIS supports (SB-0622), class Fix, at gate 2.",
+      "context": "aq",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "sb_ver": {
+            "core": "1.0"
+          }
+        },
+        "delete": [
+          "query"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": false,
+        "class": "fix",
+        "gate": 2,
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-VER-017",
+      "title": "A check-in in a core major the client does not support is refused unsupported-version at step 2, though its other claims also fail the schema",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-1311",
+        "SB-0554",
+        "SB-0562"
+      ],
+      "basis": "SB-1311 and decision 0048, point 2: the sb_ver is read before the rest of the claims; {core: 1.0} passes its own schema and names a major the client does not support, so the refusal is unsupported-version and not malformed, though the contacts claim is missing; SB-0554: 400, unsigned, listing the versions the client supports, the manifest’s core without status as TV-CI-008 has it; SB-0562: unsigned.",
+      "context": "ci",
+      "request": {
+        "base": "ci-ois-x",
+        "set": {
+          "sb_ver": {
+            "core": "1.0"
+          }
+        },
+        "delete": [
+          "contacts"
+        ]
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": false,
+        "class": "fix",
+        "step": 2,
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-VER-018",
+      "title": "A check-in whose only version in common has its sunset exactly at the client’s clock is refused at step 7, signed, listing the manifest",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-1325",
+        "SB-1320"
+      ],
+      "basis": "SB-1325 and decision 0052, point 2: a manifest entry is past its sunset when its sunset time is at or before the client’s clock, and here it is the clock, $T; the check-in lists core 0.0 only, which is no longer usable, and sb_ver 0.0 is supported, so step 2 passes; the refusal is a signed 400 unsupported-version, class Fix, at the version check after the OIS policy (step 7), listing the manifest; SB-1320: the deprecated entry carries its sunset. TV-VER-019 is the control one second later; relied_on left out (W2-ERR). The client supports core 0 and core 1, so the version its manifest prefers, 1.0, is one it supports.",
+      "context": "ci",
+      "context_set": {
+        "manifest": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T"
+          }
+        ],
+        "supported_versions": [
+          {
+            "core": "0.0"
+          },
+          {
+            "core": "1.0"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "unsupported-version",
+        "signed": true,
+        "class": "fix",
+        "step": 7,
+        "versions": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-VER-019",
+      "title": "Control of TV-VER-018: the same check-in with the sunset one second after the clock is accepted",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-1325"
+      ],
+      "basis": "SB-1325: a sunset after the client’s clock is not past, so core 0.0 is still usable: the check-in is accepted, allowed by list 14, and the receipt carries the manifest with its sunset (SB-0565); only the second between the sunset and the clock differs from TV-VER-018. The client supports core 0 and core 1, so the version its manifest prefers, 1.0, is one it supports.",
+      "context": "ci",
+      "context_set": {
+        "manifest": [
+          {
+            "core": "1.0",
+            "status": "preferred"
+          },
+          {
+            "core": "0.0",
+            "status": "deprecated",
+            "sunset": "$T+1"
+          }
+        ],
+        "supported_versions": [
+          {
+            "core": "0.0"
+          },
+          {
+            "core": "1.0"
+          }
+        ]
+      },
+      "request": {
+        "base": "ci-ois-x"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "check_out": false,
+        "receipt": {
+          "lease_until": "$T+86400",
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ],
+          "versions": [
+            {
+              "core": "1.0",
+              "status": "preferred"
+            },
+            {
+              "core": "0.0",
+              "status": "deprecated",
+              "sunset": "$T+1"
+            }
+          ]
+        },
+        "allowed_by": [
+          {
+            "issuer": "urn:sb:test:authority-a",
+            "seq": 14
+          }
+        ],
+        "unauthorized": [],
+        "fault_reports": []
+      }
+    },
+    {
+      "id": "TV-VER-020",
+      "title": "A query whose sb_ver is an object with a core that is not a string is refused at gate 2 as malformed, unsigned",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-1311",
+        "SB-1310",
+        "SB-0622"
+      ],
+      "basis": "SB-1310: sb_ver is an object whose core is a version string; SB-1311 and decision 0048, point 2: an sb_ver that fails its own schema, here a core that is a number, is malformed and is not read as a version, so not unsupported-version; SB-0622: 400, unsigned, class Fix, at gate 2.",
+      "context": "aq",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "sb_ver": {
+            "core": 5
+          }
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    }
+  ]
+}

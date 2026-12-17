@@ -1,0 +1,98 @@
+{
+  "id": "TV-ENV-022",
+  "title": "A check-in whose iss is not a participant ID is refused at step 2, before step 3 names the certificate",
+  "role": "client",
+  "kind": "check-in",
+  "covers": [
+    "SB-0110",
+    "SB-0553",
+    "SB-0550",
+    "SB-0562"
+  ],
+  "basis": "SB-0110: a participant ID is lowercase; iss urn:sb:test:OIS-X is not one; SB-0553: the check-in schema refuses it, 400 malformed at step 2; SB-0550: the figure’s order, so step 2 comes before step 3, which would refuse it too since the certificate names urn:sb:test:ois-x (SB-0558); SB-0562: unsigned.",
+  "time": 1793628000,
+  "input": {
+    "method": "POST",
+    "path": "/statebridge/v0/check-ins",
+    "content_type": "application/jose",
+    "remote_address": "198.51.100.7",
+    "body": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWNoZWNrLWluK2p3dCIsIng1YyI6WyJNSUlDb3pDQ0FraWdBd0lCQWdJQ0FaRXdDZ1lJS29aSXpqMEVBd0l3VGpFTE1Ba0dBMVVFQmhNQ1dGZ3hHakFZQmdOVkJBb01FVk4wWVhSbElFSnlhV1JuWlNCVVJWTlVNU013SVFZRFZRUUREQnBVUlZOVUxVOU9URmtnVkhKcFlXd2dTWE56ZFdsdVp5QkRRVEFlRncweU5qRXdNREV3TURBd01EQmFGdzB5TmpFeU16QXdNREF3TURCYU1HQXhDekFKQmdOVkJBWVRBbGhZTVJvd0dBWURWUVFLREJGVGRHRjBaU0JDY21sa1oyVWdWRVZUVkRFWU1CWUdBMVVFQ3d3UFZFVlRWQzFQVGt4WklFOUpVeUJZTVJzd0dRWURWUVFEREJKdmFYTXRlQzVsZUdGdGNHeGxMblJsYzNRd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFTdzhHaWhQSzBGN3hIRzE0RjI4VThTcmpxeG1lVnM3b1lCSUxpNUV3a3laWHNxdUdybUhVVGlMZXd5akNBT2Vjd3Z0eDFQa3NCYm1KbjFndE1TajRuSW80SUJBakNCL3pBTUJnTlZIUk1CQWY4RUFqQUFNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFkZHJGQUVCTURBR0ExVWRFUVFwTUNlR0VYVnlianB6WWpwMFpYTjBPbTlwY3kxNGdoSnZhWE10ZUM1bGVHRnRjR3hsTG5SbGMzUXdId1lEVlIwZ0JCZ3dGakFKQmdjckd4QUJBUUFDTUFrR0J5c2JFQUVCQUFVd05RWURWUjBmQkM0d0xEQXFvQ2lnSm9Za2FIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2ZEhKcFlXd3RZMkV1WTNKc01CMEdBMVVkRGdRV0JCUkRWazlQTUZrVDZuakxoUEI2YWhQWlJtZjEyREFmQmdOVkhTTUVHREFXZ0JSU2phdGdMdnRaMUk2eVR2bHRNbDlZTk8wSmdUQUtCZ2dxaGtqT1BRUURBZ05KQURCR0FpRUFxQWt0U2ZzKzY1ZHlzYll0VFc3VlJuTHVEVlpuT2FpMGNGS2RTb0tDdk5JQ0lRQ0FBOUhoNVpLTVNuWTJJbm9CTTRoZDVubUxnMHhvdTE3RnVudFBMbUc1ZVE9PSIsIk1JSUNRRENDQWVhZ0F3SUJBZ0lCQkRBS0JnZ3Foa2pPUFFRREFqQlNNUXN3Q1FZRFZRUUdFd0pZV0RFYU1CZ0dBMVVFQ2d3UlUzUmhkR1VnUW5KcFpHZGxJRlJGVTFReEp6QWxCZ05WQkFNTUhsUkZVMVF0VDA1TVdTQlRkR0YwWlNCQ2NtbGtaMlVnVW05dmRDQkRRVEFlRncweU5qQXhNREV3TURBd01EQmFGdzB5T1RBeE1ERXdNREF3TURCYU1FNHhDekFKQmdOVkJBWVRBbGhZTVJvd0dBWURWUVFLREJGVGRHRjBaU0JDY21sa1oyVWdWRVZUVkRFak1DRUdBMVVFQXd3YVZFVlRWQzFQVGt4WklGUnlhV0ZzSUVsemMzVnBibWNnUTBFd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFSbGlZcUdUQkd5WXQrUlV2aCtUc2pvc0ZoL3UvYzVGSG1aZGt0cEViTDFxYnh2SDFrZmY2Z1pPQ29aWEFWWGUxVlpja1lFWHJRcm1oUDhJay8rVmkwc280R3dNSUd0TUJJR0ExVWRFd0VCL3dRSU1BWUJBZjhDQVFBd0RnWURWUjBQQVFIL0JBUURBZ0VHTUJFR0ExVWRJQVFLTUFnd0JnWUVWUjBnQURBZEJnTlZIUTRFRmdRVVVvMnJZQzc3V2RTT3NrNzViVEpmV0RUdENZRXdId1lEVlIwakJCZ3dGb0FVRTZueWRtbEhRWGpZcDgyRWpGRGFxL3o2K1JBd05BWURWUjBmQkMwd0t6QXBvQ2VnSllZamFIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2Y205dmRDMWpZUzVqY213d0NnWUlLb1pJemowRUF3SURTQUF3UlFJZ2VIMTNLU0FYMWk5VEZ6b2hKQmF6QVFDZ1Z0L2U5Zk1Dc0lDeTd5VzZzNVlDSVFDVFBOajRlangrNWU4WFdWM1NZd3FybEpSSCtCRUtQelpJOTlCc0NxZDg0dz09Il0sIng1dCNTMjU2IjoiT0JjSXpJZk5jREJkZ3lQaDVnd055dWR0NkxEMnU4RDNucm5vaFlrWWc0YyJ9.eyJpc3MiOiJ1cm46c2I6dGVzdDpPSVMtWCIsImF1ZCI6InVybjpzYjp0ZXN0OmNsaWVudC12IiwiaWF0IjoxNzkzNjI4MDAwLCJqdGkiOiJmNjE5NmZiYy05ZWU4LTQyNzktYjJiYy1hYTM3NGE3N2MwMTYiLCJzYl92ZXIiOnsiY29yZSI6IjAuMCJ9LCJsZWFzZV91bnRpbCI6MTc5MzcxNDQwMCwiZW5kcG9pbnRzIjpbImh0dHBzOi8vb2lzLXguZXhhbXBsZS50ZXN0IiwiaHR0cHM6Ly9vaXMteC1iYWNrdXAuZXhhbXBsZS50ZXN0Il0sInZlcnNpb25zIjpbeyJjb3JlIjoiMC4wIn1dLCJvcGVyYXRvcnMiOlt7ImlkIjoidXJuOnNiOnRlc3Q6b3BlcmF0b3ItYSJ9LHsiaWQiOiJ1cm46c2I6dGVzdDpvcGVyYXRvci1iIiwiZnJlc2huZXNzX3MiOjEyMH1dLCJjb250YWN0cyI6eyJvcGVyYXRpb25zIjoibWFpbHRvOm9wZXJhdGlvbnNAb2lzLXguZXhhbXBsZS50ZXN0Iiwic2VjdXJpdHkiOiJtYWlsdG86c2VjdXJpdHlAb2lzLXguZXhhbXBsZS50ZXN0In19.Na6Nieqnafv0lewhAFokyE0IzldxrV8p4rsNA13LjeVAqFRIg9wN60OxPcb3Jp2ZC7Rc4yXs5RPRo8sFDZFOwA"
+  },
+  "context": {
+    "client": "urn:sb:test:client-v",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-12.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "manifest": [
+      {
+        "core": "0.0",
+        "status": "preferred"
+      }
+    ],
+    "tester_lists": {},
+    "replay": [],
+    "last_check_in": {},
+    "check_ins_held": [],
+    "address_over_limit": false,
+    "remote_address": "198.51.100.7",
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "refused",
+    "status": 400,
+    "code": "malformed",
+    "signed": false,
+    "class": "fix",
+    "step": 2
+  }
+}

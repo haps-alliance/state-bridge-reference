@@ -1,0 +1,2845 @@
+{
+  "about": "TEST-ONLY. The lists suite’s cases: how each vector’s input is built, and the outcome the requirements of sections 2, 3, 5 and 10 expect of a new copy of a list or a boundary-map file. Hand-written from the requirements, never from the verifier’s output. make regen builds TV-LIST-nnn.json from each case; make vectors runs the verifier on every vector and compares.",
+  "suite": "list",
+  "prefix": "TV-LIST",
+  "contexts": {
+    "base": {
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "held_copies": []
+    }
+  },
+  "derived": {
+    "clients-13-by-b": {
+      "from": "authority-a-clients-13",
+      "signer": "authority-b"
+    },
+    "clients-13-by-forged": {
+      "from": "authority-a-clients-13",
+      "signer": "authority-a-forged"
+    },
+    "statement-7-with-b-ca": {
+      "from": "state-a-statement-7",
+      "set": {
+        "ca": [
+          "$subject:state-a-ca",
+          "$subject:state-b-ca"
+        ]
+      }
+    },
+    "entity-e-revocations-5-under-b": {
+      "from": "entity-e-revocations-4",
+      "set": {
+        "seq": 5
+      },
+      "signer": "entity-e-under-b"
+    },
+    "entity-e-revocations-5": {
+      "from": "entity-e-revocations-4",
+      "set": {
+        "seq": 5
+      }
+    },
+    "authority-b-clients-4-ca-b": {
+      "from": "authority-b-clients-4",
+      "set": {
+        "entities.0.ca": [
+          "$subject:state-b-ca"
+        ]
+      }
+    },
+    "tester-t-revocations-1": {
+      "signer": "tester-t",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 1,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "tester-t-revocations-1-under-a": {
+      "signer": "tester-t-under-a",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 1,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "revocations-32-tampered": {
+      "from": "authority-a-revocations-32",
+      "tamper": "flip-signature"
+    },
+    "revocations-32-core-1": {
+      "from": "authority-a-revocations-32",
+      "set": {
+        "sb_ver.core": "1.0"
+      }
+    },
+    "revocations-32-future": {
+      "from": "authority-a-revocations-32",
+      "set": {
+        "sb_ver": {
+          "core": "0.0",
+          "profiles": {
+            "xx-future": "1.0"
+          }
+        },
+        "future_field": {
+          "x": 1
+        }
+      }
+    },
+    "revocations-31-expired-key": {
+      "from": "authority-a-revocations-31",
+      "signer": "authority-a-expired",
+      "set": {
+        "iat": "$T-230000"
+      }
+    },
+    "revocations-31-compromised-key": {
+      "from": "authority-a-revocations-31",
+      "signer": "authority-a-compromised"
+    },
+    "revocations-31-revoked-key": {
+      "from": "authority-a-revocations-31",
+      "signer": "authority-a-revoked"
+    },
+    "revocations-31-exp-30": {
+      "from": "authority-a-revocations-31",
+      "set": {
+        "exp": "$T-30"
+      }
+    },
+    "revocations-31-exp-31": {
+      "from": "authority-a-revocations-31",
+      "set": {
+        "exp": "$T-31"
+      }
+    },
+    "revocations-32-wrong-typ": {
+      "from": "authority-a-revocations-32",
+      "typ": "sb-authorization+jwt"
+    },
+    "revocations-32-no-exp": {
+      "from": "authority-a-revocations-32",
+      "delete": [
+        "exp"
+      ]
+    },
+    "clients-13-no-contacts": {
+      "from": "authority-a-clients-13",
+      "delete": [
+        "clients.0.contacts"
+      ]
+    },
+    "statement-8-no-testers": {
+      "from": "state-a-statement-8",
+      "delete": [
+        "testers"
+      ]
+    },
+    "statement-8-no-sha256": {
+      "from": "state-a-statement-8",
+      "delete": [
+        "boundary_maps.0.sha256"
+      ]
+    },
+    "statement-8-by-b": {
+      "from": "state-a-statement-8",
+      "signer": "authority-b"
+    },
+    "clients-12-with-v-entity": {
+      "from": "authority-a-clients-12",
+      "set": {
+        "entities": [
+          {
+            "id": "urn:sb:test:entity-e",
+            "revocation_list": "https://entity-e.example.test/revocations.jws"
+          },
+          {
+            "id": "urn:sb:test:client-v",
+            "revocation_list": "https://client-v.example.test/revocations.jws"
+          }
+        ]
+      }
+    },
+    "client-v-revocations-1-hold": {
+      "signer": "client-v-hold",
+      "typ": "sb-list+jwt",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "list": "revocations",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "seq": 1,
+        "iat": "$T-3600",
+        "exp": "$T+86400",
+        "jtis": [],
+        "series": []
+      }
+    },
+    "entity-e-revocations-5-names-f": {
+      "from": "entity-e-revocations-4",
+      "set": {
+        "seq": 5,
+        "iss": "urn:sb:test:entity-f"
+      }
+    },
+    "state-b-statement-4-own-file": {
+      "from": "state-b-statement-4",
+      "set": {
+        "boundary_maps.0.sha256": "$sha256:boundary-map:bm-1-short"
+      }
+    },
+    "revocations-32-as-31": {
+      "from": "authority-a-revocations-32",
+      "set": {
+        "seq": 31
+      }
+    },
+    "revocations-32-as-30": {
+      "from": "authority-a-revocations-32",
+      "set": {
+        "seq": 30
+      }
+    },
+    "revocations-32-exp-31": {
+      "from": "authority-a-revocations-32",
+      "set": {
+        "exp": "$T-31"
+      }
+    },
+    "revocations-32-exp-30": {
+      "from": "authority-a-revocations-32",
+      "set": {
+        "exp": "$T-30"
+      }
+    },
+    "revocations-32-expired-key": {
+      "from": "authority-a-revocations-32",
+      "signer": "authority-a-expired",
+      "set": {
+        "iat": "$T-230000"
+      }
+    },
+    "revocations-32-compromised-key": {
+      "from": "authority-a-revocations-32",
+      "signer": "authority-a-compromised",
+      "set": {
+        "iat": "$T-25200"
+      }
+    },
+    "revocations-31-other-iat": {
+      "from": "authority-a-revocations-31",
+      "set": {
+        "iat": "$T-100"
+      }
+    },
+    "revocations-31-as-30": {
+      "from": "authority-a-revocations-31",
+      "set": {
+        "seq": 30
+      }
+    },
+    "revocations-31-superseded-key": {
+      "from": "authority-a-revocations-31",
+      "signer": "authority-a-superseded"
+    },
+    "revocations-31-retired-key": {
+      "from": "authority-a-revocations-31",
+      "signer": "authority-a-retired"
+    },
+    "revocations-31-unreasoned-key": {
+      "from": "authority-a-revocations-31",
+      "signer": "authority-a-unreasoned"
+    },
+    "revocations-31-superseded-dated-key": {
+      "from": "authority-a-revocations-31",
+      "signer": "authority-a-superseded-dated"
+    },
+    "state-a-statement-bm9": {
+      "from": "state-a-statement-7",
+      "set": {
+        "seq": 10,
+        "boundary_maps": [
+          {
+            "version": "bm-1",
+            "url": "https://maps.example.test/boundary-maps/bm-1.json",
+            "sha256": "$sha256:boundary-map:bm-1"
+          },
+          {
+            "version": "bm-9",
+            "url": "https://maps.example.test/boundary-maps/bm-9.json",
+            "sha256": "$sha256:boundary-map:bm-9-crossing"
+          }
+        ]
+      }
+    },
+    "state-a-statement-bm8": {
+      "from": "state-a-statement-7",
+      "set": {
+        "seq": 10,
+        "boundary_maps": [
+          {
+            "version": "bm-1",
+            "url": "https://maps.example.test/boundary-maps/bm-1.json",
+            "sha256": "$sha256:boundary-map:bm-1"
+          },
+          {
+            "version": "bm-8",
+            "url": "https://maps.example.test/boundary-maps/bm-8.json",
+            "sha256": "$sha256:boundary-map:bm-8-no-state"
+          }
+        ]
+      }
+    },
+    "clients-12-resigned": {
+      "from": "authority-a-clients-12",
+      "header": {
+        "x5c": [
+          "$cert:authority-a",
+          "$cert:state-a-ca",
+          "$cert:root-ca"
+        ],
+        "x5t#S256": "$x5t:authority-a"
+      }
+    },
+    "revocations-32-expired-revoked-key": {
+      "from": "authority-a-revocations-32",
+      "signer": "authority-a-expired-revoked",
+      "set": {
+        "iat": "$T-230000"
+      }
+    }
+  },
+  "boundary_maps": {
+    "bm-1-short": {
+      "version": "bm-1",
+      "regions": [
+        "XAAA",
+        "XAAB",
+        "XAAC"
+      ]
+    },
+    "bm-9-crossing": {
+      "file": {
+        "version": "bm-9",
+        "regions": [
+          {
+            "region": "XAAA",
+            "state": "xa",
+            "shape": [
+              {
+                "vertices": [
+                  {
+                    "lat": 0.0,
+                    "lng": 0.0
+                  },
+                  {
+                    "lat": 2.0,
+                    "lng": 2.0
+                  },
+                  {
+                    "lat": 0.0,
+                    "lng": 2.0
+                  },
+                  {
+                    "lat": 2.0,
+                    "lng": 0.0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "region": "XAAB",
+            "state": "xa",
+            "shape": [
+              {
+                "vertices": [
+                  {
+                    "lat": 0.0,
+                    "lng": 2.0
+                  },
+                  {
+                    "lat": 0.0,
+                    "lng": 4.0
+                  },
+                  {
+                    "lat": 2.0,
+                    "lng": 4.0
+                  },
+                  {
+                    "lat": 2.0,
+                    "lng": 2.0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "bm-8-no-state": {
+      "file": {
+        "version": "bm-8",
+        "regions": [
+          {
+            "region": "XAAA",
+            "shape": [
+              {
+                "vertices": [
+                  {
+                    "lat": 0.0,
+                    "lng": 0.0
+                  },
+                  {
+                    "lat": 0.0,
+                    "lng": 2.0
+                  },
+                  {
+                    "lat": 2.0,
+                    "lng": 2.0
+                  },
+                  {
+                    "lat": 2.0,
+                    "lng": 0.0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "TV-LIST-001",
+      "title": "State A’s data-client list, as fetched, is signed by Authority B: it fails the signer check, is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0522",
+        "SB-0254",
+        "SB-0528"
+      ],
+      "basis": "SB-0522: a data-client list counts only when signed by its authority, and the certificate is Authority B’s, with another ID; SB-0254: a signer that fails the certificate check discards the copy; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-clients-12",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "clients-13-by-b"
+      },
+      "fetched_from": "https://state-a.example.test/clients.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "data-clients"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "data-clients",
+          "seq": 12
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-002",
+      "title": "State A’s data-client list is signed with a certificate that names Authority A but runs through State B’s CA: the CAs that count are those configured for State A, so the copy is discarded",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0522",
+        "SB-0247",
+        "SB-0254",
+        "SB-0528"
+      ],
+      "basis": "SB-0247: an authority’s path must run through a CA configured for its state, and State A’s is State A’s CA; SB-0522: signed by that authority as its statement is; SB-0254 and SB-0528: discarded, the copy held kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-clients-12",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "clients-13-by-forged"
+      },
+      "fetched_from": "https://state-a.example.test/clients.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "data-clients"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "data-clients",
+          "seq": 12
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-003",
+      "title": "The same list, with a State A statement whose own list of CAs adds State B’s CA: the CAs that count are still those configured for State A, so the copy is discarded",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0522",
+        "SB-0247",
+        "SB-0254"
+      ],
+      "basis": "SB-0247: for an authority, the CAs configured for its state, not those its statement names; SB-0522 and SB-0254: so the signer fails and the copy is discarded; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "statement-7-with-b-ca"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-clients-12",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "clients-13-by-forged"
+      },
+      "fetched_from": "https://state-a.example.test/clients.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "data-clients"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "data-clients",
+          "seq": 12
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-004",
+      "title": "Entity E’s revocation list is signed through State B’s CA, which State A’s data-client list does not name for the entity: the copy is discarded",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0523",
+        "SB-0247",
+        "SB-0254"
+      ],
+      "basis": "SB-0523: an entity’s list counts only when signed through a CA the listing data-client list names for it, here State A’s CA by the list’s own; SB-0247: compared as parsed names; SB-0254 and SB-0528: discarded, the copy held kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:entity-e-revocations-4",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "entity-e-revocations-5-under-b"
+      },
+      "fetched_from": "https://entity-e.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:entity-e",
+        "list": "revocations",
+        "listed_by": "urn:sb:test:authority-a"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer",
+        "held": {
+          "issuer": "urn:sb:test:entity-e",
+          "list": "revocations",
+          "seq": 4
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-005",
+      "title": "Entity E’s revocation list, signed through the CA State A’s data-client list names, is used",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0523"
+      ],
+      "basis": "SB-0523: signed with a valid certificate carrying the entity’s ID, through a CA the listing names for it; nothing is held, so the sequence check has nothing to compare.",
+      "context": "base",
+      "context_set": {},
+      "request": {
+        "fixture": "entity-e-revocations-5"
+      },
+      "fetched_from": "https://entity-e.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:entity-e",
+        "list": "revocations",
+        "listed_by": "urn:sb:test:authority-a"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:entity-e",
+          "list": "revocations",
+          "seq": 5
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-006",
+      "title": "The same Entity E list, read in State B’s listing, which names State B’s CA for the entity: it is discarded, each listing being read in its own state’s terms",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0523",
+        "SB-0247"
+      ],
+      "basis": "SB-0523: the CA is the one the data-client list that gives the address names for the entity, and here that list is State B’s, naming State B’s CA; decision 0042: each listing in its own state’s terms; SB-0254: discarded, and nothing was held.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "authority-b-clients-4-ca-b"
+        ]
+      },
+      "request": {
+        "fixture": "entity-e-revocations-5"
+      },
+      "fetched_from": "https://entity-e.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:entity-e",
+        "list": "revocations",
+        "listed_by": "urn:sb:test:authority-b"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-007",
+      "title": "A tester’s revocation list is signed through State A’s CA, which the tester’s entry in the statement does not name: the data client discards it",
+      "role": "client",
+      "kind": "list",
+      "covers": [
+        "SB-0524",
+        "SB-0254"
+      ],
+      "basis": "SB-0524: a tester’s list counts only when signed by the tester through a CA its entry names, and the entry names the trial CA; SB-0254: discarded; nothing was held.",
+      "context": "base",
+      "context_set": {},
+      "request": {
+        "fixture": "tester-t-revocations-1-under-a"
+      },
+      "fetched_from": "https://tester-t.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "listed_by": "urn:sb:test:authority-a"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-008",
+      "title": "A tester’s revocation list, signed through the CA its entry in the statement names, is used by the data client",
+      "role": "client",
+      "kind": "list",
+      "covers": [
+        "SB-0524"
+      ],
+      "basis": "SB-0524: signed by the tester through a CA its tester entry names, the trial CA.",
+      "context": "base",
+      "context_set": {},
+      "request": {
+        "fixture": "tester-t-revocations-1"
+      },
+      "fetched_from": "https://tester-t.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:tester-t",
+        "list": "revocations",
+        "listed_by": "urn:sb:test:authority-a"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:tester-t",
+          "list": "revocations",
+          "seq": 1
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-009",
+      "title": "A new copy whose sequence number equals that of the copy held is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0525",
+        "SB-0528"
+      ],
+      "basis": "SB-0525: a new copy counts only when its seq is higher than the copy held’s, and 31 is not higher than 31; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "authority-a-revocations-31"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "sequence",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-010",
+      "title": "A new copy whose sequence number is lower than that of the copy held is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0525",
+        "SB-0528"
+      ],
+      "basis": "SB-0525: 31 is not higher than 32; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-32",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "authority-a-revocations-31"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "sequence",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 32
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-011",
+      "title": "A new copy with a higher sequence number but a bad signature is discarded, and the copy held is kept unchanged",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0522",
+        "SB-0528"
+      ],
+      "basis": "SB-0522: a revocation list counts only when signed by its authority, and the signature is wrong; SB-0528: a higher seq does not save a copy that fails a check, and the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-tampered"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-012",
+      "title": "A new copy with a higher sequence number, signed by its authority, replaces the copy held",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0525",
+        "SB-0522"
+      ],
+      "basis": "SB-0525: 32 is higher than 31 and the copy passes every other check, so it is used; SB-0522: signed by its authority.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "authority-a-revocations-32"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 32
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-013",
+      "title": "A list whose core major version is 1 is discarded by a receiver that supports 0, and the copy held is kept",
+      "role": "client",
+      "kind": "list",
+      "covers": [
+        "SB-0527",
+        "SB-0528"
+      ],
+      "basis": "SB-0527: a list whose core major version the receiver does not support is discarded, and the receiver supports core 0.0; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-core-1"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "version",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-014",
+      "title": "A list with a field and a profile the receiver does not know, of a core major version it supports, is used",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0527"
+      ],
+      "basis": "SB-0527: the fields and profiles the receiver does not know are ignored, and the core major version, 0, is supported; SB-0525: 32 is higher than 31.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-future"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 32
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-015",
+      "title": "The certificate that signed the copy held has expired: the copy counts as absent",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0532"
+      ],
+      "basis": "SB-0532: a copy counts as absent once its signer’s certificate has expired, unless its issuer has signed it again, and the key expired on 31 October; the fetch failed, so there is no new copy.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-expired-key",
+            "fetched_at": "$T-229000"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-expired",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-016",
+      "title": "The issuer has signed the list again with its current key: the new copy is used in place of the copy whose signer’s certificate expired",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0532",
+        "SB-0525"
+      ],
+      "basis": "SB-0532: a copy whose signer’s certificate expired counts as absent unless its issuer has signed it again; SB-0525: the new copy’s seq, 32, is higher than 31.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-expired-key",
+            "fetched_at": "$T-229000"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "authority-a-revocations-32"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 32
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-017",
+      "title": "The signer’s certificate is revoked for key compromise, and the copy held was fetched before the compromise date the CRL entry gives: it is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1022"
+      ],
+      "basis": "SB-0533 and SB-1022: a copy fetched before the invalidity date of the CRL entry, 08:00Z, is kept; it was fetched at 07:00Z, and the fetch now fails, so its own expiry decides (SB-0529).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-compromised-key",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "fetch-failed",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-018",
+      "title": "The same copy fetched after the compromise date, though before the CRL listed the certificate, is dropped at once",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1022"
+      ],
+      "basis": "SB-0533: a copy whose signer’s certificate is revoked is dropped unless fetched before the compromise date, 08:00Z; it was fetched at 09:00Z, before the CRL entry’s revocation time of 11:00Z, so the date decides.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-compromised-key",
+            "fetched_at": "$T-18000"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-019",
+      "title": "The signer’s certificate is revoked for key compromise and its CRL entry gives no compromise date: the copy held counts for nothing",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1023"
+      ],
+      "basis": "SB-1023, decision 0058: an entry with no invalidity date whose reason is key compromise keeps nothing, so everything the certificate signed counts for nothing, the copies held included, until signed again; CRL 119 gives serial 210 the reason key compromise and no date, so the fetch at 07:00Z, before the revocation time of 11:00Z, does not save the copy.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-revoked-key",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-020",
+      "title": "An entity’s revocation list signed with a certificate its CA has put on hold counts as signed with a revoked one and is discarded",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-1015",
+        "SB-0533"
+      ],
+      "basis": "SB-1015: a certificate on hold counts as revoked while its CRL lists it, and the CRL lists serial 211 with the reason certificate hold; SB-0523: the signer is otherwise valid, the entity’s ID and the listing’s CA, so the reason is the CRL status.",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "clients-12-with-v-entity"
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "fixture": "client-v-revocations-1-hold"
+      },
+      "fetched_from": "https://client-v.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:client-v",
+        "list": "revocations",
+        "listed_by": "urn:sb:test:authority-a"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-021",
+      "title": "A fetch fails and the copy held expired 30 s ago: within the leeway, so it is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0529",
+        "SB-0153"
+      ],
+      "basis": "SB-0529: the last good copy is kept when a fetch fails, until its own expiry; SB-0153: with 30 s of leeway, and the copy expired exactly 30 s ago.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-exp-30",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "fetch-failed",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-022",
+      "title": "A fetch fails and the copy held expired 31 s ago: past the leeway, so nothing usable is held",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0529",
+        "SB-0153"
+      ],
+      "basis": "SB-0529: the copy is kept until its own expiry; SB-0153: the leeway is 30 s, and 31 s is past it, so the copy counts as absent.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-exp-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "expired",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-023",
+      "title": "A fetch fails and the copy held has no expiry: it is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0529"
+      ],
+      "basis": "SB-0529: the last good copy is kept until its own expiry, if it has one, and a data-client list here has none.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-clients-12",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/clients.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "data-clients"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "fetch-failed",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "data-clients",
+          "seq": 12
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-024",
+      "title": "A list fetched from an http address is discarded, whatever it holds, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0520",
+        "SB-0528"
+      ],
+      "basis": "SB-0520: lists come only from addresses that meet the endpoint rule SB-0546, which asks for https; SB-0547 relaxes ports and address ranges under test anchors, never the scheme; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "authority-a-revocations-32"
+      },
+      "fetched_from": "http://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "address",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-025",
+      "title": "A list whose header has the typ of an authorization is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0535",
+        "SB-0500",
+        "SB-0528"
+      ],
+      "basis": "SB-0535 and SB-0500: a list is a compact JWS of typ sb-list+jwt; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-wrong-typ"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "form",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-026",
+      "title": "A revocation list without an expiry is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0505",
+        "SB-0500",
+        "SB-0535"
+      ],
+      "basis": "SB-0505: every revocation list has an expiry, and the list schema requires it; SB-0535: claims valid against the schema; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-no-exp"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "schema",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-027",
+      "title": "A data-client list whose first client has no contacts is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0503",
+        "SB-0535"
+      ],
+      "basis": "SB-0503: a list gives each client its contacts; the list schema requires them, and SB-0535 uses a list only when valid against it; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-clients-12",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "clients-13-no-contacts"
+      },
+      "fetched_from": "https://state-a.example.test/clients.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "data-clients"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "schema",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "data-clients",
+          "seq": 12
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-028",
+      "title": "An authority statement without its testers is discarded, and the statement held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0321",
+        "SB-0320",
+        "SB-0535"
+      ],
+      "basis": "SB-0321: a statement gives the testers its state recognizes, as the list schema requires of one; SB-0320 and SB-0535: claims valid against the schema; SB-0528: the statement held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:state-a-statement-7",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "statement-8-no-testers"
+      },
+      "fetched_from": "https://state-a.example.test/statement.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "authority-statement"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "schema",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "authority-statement",
+          "seq": 7
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-029",
+      "title": "An authority statement whose boundary-map pin has no SHA-256 is discarded, and the statement held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0506",
+        "SB-0535"
+      ],
+      "basis": "SB-0506: a statement pins each boundary-map file by version, address and SHA-256, and the schema requires all three; SB-0535: valid against the schema; SB-0528: the statement held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:state-a-statement-7",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "statement-8-no-sha256"
+      },
+      "fetched_from": "https://state-a.example.test/statement.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "authority-statement"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "schema",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "authority-statement",
+          "seq": 7
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-030",
+      "title": "A State A statement signed by Authority B is discarded, and the statement held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0320",
+        "SB-0521",
+        "SB-0254"
+      ],
+      "basis": "SB-0320: an authority signs its own statement, and the signer’s certificate carries Authority B’s ID; SB-0521: the signer must be the authority configured for the state; SB-0254 and SB-0528: discarded, the statement held kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:state-a-statement-7",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "statement-8-by-b"
+      },
+      "fetched_from": "https://state-a.example.test/statement.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "authority-statement"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "authority-statement",
+          "seq": 7
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-031",
+      "title": "A newer State A statement, signed by Authority A, replaces the statement held",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0521",
+        "SB-0525"
+      ],
+      "basis": "SB-0521: the configured authority, passing the certificate check; SB-0525: seq 8 is higher than 7.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:state-a-statement-7",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "state-a-statement-8"
+      },
+      "fetched_from": "https://state-a.example.test/statement.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "authority-statement"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "authority-statement",
+          "seq": 8
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-032",
+      "title": "A copy that names Entity F, fetched as Entity E’s revocation list, is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0528",
+        "SB-0254"
+      ],
+      "basis": "The copy names Entity F but was fetched as Entity E’s, so it fails two checks: SB-0535’s issuer check, and SB-0246’s certificate check, since its signing certificate carries Entity E’s ID, not its issuer’s. No requirement orders the two, so the reason is left open. Either way it is discarded and Entity E’s copy held is kept (SB-0254, SB-0528). A copy whose issuer differs from the issuer it was fetched as always fails one of the two with the other, so SB-0535’s issuer check is never the only one broken.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:entity-e-revocations-4",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "entity-e-revocations-5-names-f"
+      },
+      "fetched_from": "https://entity-e.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:entity-e",
+        "list": "revocations",
+        "listed_by": "urn:sb:test:authority-a"
+      },
+      "expected": {
+        "outcome": "kept",
+        "held": {
+          "issuer": "urn:sb:test:entity-e",
+          "list": "revocations",
+          "seq": 4
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-033",
+      "title": "A revocation list fetched as State A’s data-client list is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0535",
+        "SB-0528"
+      ],
+      "basis": "SB-0535: a list counts only for the kind it was fetched or loaded as, and this one is a revocation list; SB-0528: the copy held is kept.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-clients-12",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "authority-a-revocations-32"
+      },
+      "fetched_from": "https://state-a.example.test/clients.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "data-clients"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "kind",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "data-clients",
+          "seq": 12
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-034",
+      "title": "A boundary-map file whose SHA-256 matches the statement’s pin and the hash the receiver configured is used",
+      "role": "ois",
+      "kind": "boundary-map",
+      "covers": [
+        "SB-0526"
+      ],
+      "basis": "SB-0526: used for a statement’s pin only when its SHA-256 matches that pin; SB-0536: and the hash configured for the version, which is bm-1’s here.",
+      "context": "base",
+      "context_set": {},
+      "map": "bm-1",
+      "fetched_from": "https://maps.example.test/boundary-maps/bm-1.json",
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "version": "bm-1",
+          "sha256": "$sha256:boundary-map:bm-1"
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-035",
+      "title": "A boundary-map file with a region left out matches no pin and is discarded, with nothing kept",
+      "role": "client",
+      "kind": "boundary-map",
+      "covers": [
+        "SB-0526",
+        "SB-0528"
+      ],
+      "basis": "SB-0526: a changed file matches no pin; SB-0528: it is discarded and nothing is held, since the receiver held no file of the version (SB-0513).",
+      "context": "base",
+      "context_set": {},
+      "map": "bm-1-short",
+      "fetched_from": "https://maps.example.test/boundary-maps/bm-1.json",
+      "expected": {
+        "outcome": "absent",
+        "reason": "hash",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-036",
+      "title": "The common bm-1 file is used for State A’s pin whatever host it came from, though State B pins bm-1 at another hash",
+      "role": "ois",
+      "kind": "boundary-map",
+      "covers": [
+        "SB-0526",
+        "SB-0536"
+      ],
+      "basis": "SB-0526: used when its SHA-256 matches a pin, and State A’s pin of bm-1 is at that hash, the one configured; SB-0536: State B’s pin of bm-1 is at another hash, so it does not count, neither blocking the file nor served by it (decision 0044 point 4); the address is no test (decision 0034 point 2).",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-4"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ]
+      },
+      "map": "bm-1",
+      "fetched_from": "https://state-b.example.test/boundary-maps/bm-1.json",
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "version": "bm-1",
+          "sha256": "$sha256:boundary-map:bm-1"
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-037",
+      "title": "A file that matches only State B’s pin of bm-1, which is not at the hash the receiver configured for bm-1, is discarded",
+      "role": "client",
+      "kind": "boundary-map",
+      "covers": [
+        "SB-0526",
+        "SB-0536"
+      ],
+      "basis": "SB-0536: a pin counts only at the hash configured for its version, bm-1’s; State B’s derived pin of bm-1 is at this file’s hash, so it does not count. SB-0526: the one pin that counts, State A’s, is at bm-1’s hash, which the file does not match. Both give hash, so the file is discarded with nothing kept (SB-0528).",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-7"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-4-own-file"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ]
+      },
+      "map": "bm-1-short",
+      "fetched_from": "https://state-b.example.test/boundary-maps/bm-1.json",
+      "expected": {
+        "outcome": "absent",
+        "reason": "hash",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-038",
+      "title": "A new copy whose sequence number equals that of the copy held, which no longer counts, is discarded: the held copy’s signer expired",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0525",
+        "SB-0528"
+      ],
+      "basis": "SB-0525: a new copy is used only when its seq is higher than that of the copy held, whether or not that copy still counts; the copy held, seq 31, was signed with a certificate that expired on 31 October, so it counts as absent (SB-0532), and the new copy, signed again with the current key, has seq 31, not higher; it is discarded (SB-0528) and nothing counts.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-expired-key",
+            "fetched_at": "$T-229000"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-as-31"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-expired",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-039",
+      "title": "A new copy whose sequence number is lower than that of the copy held, which no longer counts, is discarded",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0525",
+        "SB-0528"
+      ],
+      "basis": "SB-0525: as for an equal seq: the copy held, seq 31, no longer counts because its signer expired (SB-0532), and the new copy, signed again with the current key, has seq 30, lower; it is discarded (SB-0528) and nothing counts.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-expired-key",
+            "fetched_at": "$T-229000"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-as-30"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-expired",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-040",
+      "title": "A new copy already 31 s past its expiry is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0528",
+        "SB-0531"
+      ],
+      "basis": "SB-0531 and SB-0528: a new copy already past its expiry, beyond the 30 s leeway (SB-0153), is discarded like one that fails any other check, and the copy held, seq 31, is kept; its seq 32 would otherwise have been higher.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-exp-31"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "expired",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-041",
+      "title": "A new copy 30 s past its expiry is used",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0531"
+      ],
+      "basis": "SB-0531: a copy counts as past its expiry only beyond the 30 s leeway (SB-0153); 30 s past is not, so the new copy, seq 32, is used in place of the copy held.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-exp-30"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 32
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-042",
+      "title": "Entity E’s revocation list fetched from an address its data-client list does not give is used, since it counts by its signature",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0523"
+      ],
+      "basis": "SB-0523: the list counts by its signer, a valid certificate carrying the entity’s ID through the CA State A’s data-client list names; the address that list gives for it, https://entity-e.example.test/revocations.jws, says where to look and confers no trust, so a copy fetched from another https host is used (SB-0520 asks only for https).",
+      "context": "base",
+      "context_set": {},
+      "request": {
+        "fixture": "entity-e-revocations-5"
+      },
+      "fetched_from": "https://mirror.example.test/entity-e/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:entity-e",
+        "list": "revocations",
+        "listed_by": "urn:sb:test:authority-a"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:entity-e",
+          "list": "revocations",
+          "seq": 5
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-043",
+      "title": "A new copy signed with a certificate that has expired is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0528",
+        "SB-0254"
+      ],
+      "basis": "SB-0528: a new copy whose signer’s certificate fails the check of section 2 for any reason, expiry included, is discarded and the copy held, seq 31, kept; its seq 32 is higher, which does not matter (decision 0050, point 7).",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-expired-key"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer-expired",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-044",
+      "title": "A new copy signed with a revoked certificate is discarded though its issued-at is before the compromise date, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0528",
+        "SB-0254"
+      ],
+      "basis": "SB-0528: a new copy whose signer’s certificate is revoked is discarded and the copy held, seq 31, kept; the exception for a compromise date is for a copy fetched before it and already held (SB-0533), and this copy is fetched now, so its own issued-at, 07:00Z, before the CRL entry’s invalidity date, 08:00Z, does not matter (decision 0050, point 7).",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ],
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-compromised-key"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer-revoked",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-045",
+      "title": "A new copy with the sequence number of the copy held and other content is discarded, and the receiver raises an alert",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0538",
+        "SB-0525"
+      ],
+      "basis": "SB-0538: two copies of one issuer and kind carry seq 31 and differ (the new copy’s issued-at is not the held copy’s): the receiver alerts, and keeps the copy it held; SB-0525: 31 is not higher than 31. The alert’s field names are the verifier’s: the format states the alert by its code, the issuer, the list kind and the sequence number.",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-31-other-iat"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "sequence",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        },
+        "alert": {
+          "code": "seq-conflict",
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-046",
+      "title": "A new copy with a lower sequence number than a copy the receiver holds from another address is discarded",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0525"
+      ],
+      "basis": "SB-0525: a receiver holds one copy of a list per issuer and kind, wherever it fetched or loaded it; the copy of seq 31 is among the lists it holds (loaded or fetched from some other address), the new copy, seq 30, is not higher and is discarded; it is a lower copy, not one that differs at the same seq, so no alert is owed (SB-0538).",
+      "context": "base",
+      "context_set": {
+        "lists": [
+          "authority-a-clients-12",
+          "authority-a-revocations-31"
+        ]
+      },
+      "request": {
+        "fixture": "revocations-31-as-30"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "sequence",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-047",
+      "title": "A new copy at the sequence number of a copy held whose signer is revoked is discarded: the held copy counts as absent, its seq is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-0525"
+      ],
+      "basis": "SB-0533: the copy held, seq 31, was signed with a certificate revoked since the CRL entry’s invalidity date and fetched after it, so it counts as absent; it keeps its seq, so a new copy, seq 31, signed again with the authority’s current key, is not higher and is discarded (SB-0525): nothing counts. TV-LIST-017 holds the same copy fetched before the date.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "lists": [
+          "authority-a-clients-12",
+          "revocations-31-compromised-key"
+        ]
+      },
+      "request": {
+        "fixture": "authority-a-revocations-31"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-048",
+      "title": "A new copy above the sequence number of a copy held whose signer is revoked is used",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-0525"
+      ],
+      "basis": "SB-0533: the copy held counts as absent and keeps its seq 31; a new copy, seq 32, signed by the authority’s current key, is higher (SB-0525) and passes every other check, so it is used.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "lists": [
+          "authority-a-clients-12",
+          "revocations-31-compromised-key"
+        ]
+      },
+      "request": {
+        "fixture": "authority-a-revocations-32"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 32
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-049",
+      "title": "The signer’s certificate is revoked as superseded, with no invalidity date, and the copy held was fetched before the revocation time: it is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1022"
+      ],
+      "basis": "SB-1022 and SB-0533, decision 0058: an entry with no invalidity date whose reason is superseded keeps the copies fetched before its revocation time, 11:00Z, as an invalidity date at that time would; CRL 119 gives serial 221 the reason superseded and no date, and the copy was fetched at 07:00Z; the fetch now fails, so its own expiry decides (SB-0529).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-superseded-key",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "fetch-failed",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-050",
+      "title": "The same copy fetched at 12:00, after the revocation time of the superseded certificate: it is dropped at once",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1022"
+      ],
+      "basis": "SB-0533 and SB-1022, decision 0058: the reason superseded keeps only what was fetched before the revocation time, 11:00Z; this copy was fetched at 12:00Z, after it, so it counts as absent.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-superseded-key",
+            "fetched_at": "$T-7200"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-051",
+      "title": "The same copy fetched at 11:00, exactly at the revocation time of the superseded certificate: it is dropped",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1022"
+      ],
+      "basis": "SB-0533 and SB-1022, decision 0058: what is kept was fetched before the revocation time, 11:00Z; a copy fetched at that very second was not fetched before it, so it counts as absent.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-superseded-key",
+            "fetched_at": "$T-10800"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-052",
+      "title": "The signer’s certificate is revoked with neither a reason nor an invalidity date, and the copy held was fetched before the revocation: it counts for nothing",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1023"
+      ],
+      "basis": "SB-1023, decision 0058: an entry with no invalidity date and no reason keeps nothing, so everything the certificate signed counts for nothing, the copies held included; CRL 119 gives serial 223 neither, so the fetch at 07:00Z, before the revocation time of 11:00Z, does not save the copy.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-unreasoned-key",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-053",
+      "title": "The signer’s certificate is revoked for cessation of operation, with no invalidity date, and the copy held was fetched before the revocation time: it is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1022"
+      ],
+      "basis": "SB-1022 and SB-0533, decision 0058: the reason cessation of operation keeps, as superseded does, the copies fetched before the revocation time, 11:00Z; CRL 119 gives serial 222 that reason and no date, and the copy was fetched at 07:00Z; the fetch now fails, so its own expiry decides (SB-0529).",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-retired-key",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "fetch-failed",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-054",
+      "title": "The signer’s certificate is revoked as superseded with an invalidity date, and the copy held was fetched after that date but before the revocation time: it is dropped",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1022"
+      ],
+      "basis": "SB-1022 and SB-0533, decision 0058: an entry that carries an invalidity date is read by that date, whatever its reason; CRL 119 gives serial 224 the reason superseded and the date 08:00Z, and the copy was fetched at 09:00Z, after the date though before the revocation time of 11:00Z, so it counts as absent.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-119",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:derived:revocations-31-superseded-dated-key",
+            "fetched_at": "$T-18000"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-055",
+      "title": "A boundary-map file with a shape whose edges cross is used, and the receiver raises an alert naming the region",
+      "role": "ois",
+      "kind": "boundary-map",
+      "covers": [
+        "SB-5506",
+        "SB-0526",
+        "SB-0662"
+      ],
+      "basis": "SB-0526: the file’s SHA-256 is State A’s pin of bm-9 and the hash the receiver configured, and it is valid against the boundary-map schema (which does not check the edges), so it is used; SB-5506: its shape for XAAA has crossing edges (the vertices run to the corners crosswise), so the receiver alerts its team, naming that region (XAAB is a square) and the version, and goes on using the file.",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-bm9"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "boundary_maps": {
+          "bm-1": "bm-1",
+          "bm-0": "bm-0",
+          "bm-9": "bm-9-crossing"
+        }
+      },
+      "map": "bm-9-crossing",
+      "fetched_from": "https://maps.example.test/boundary-maps/bm-9.json",
+      "expected": {
+        "outcome": "used",
+        "held": {
+          "version": "bm-9",
+          "sha256": "$sha256:boundary-map:bm-9-crossing"
+        },
+        "alert": {
+          "code": "shape-invalid",
+          "version": "bm-9",
+          "regions": [
+            "XAAA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-056",
+      "title": "A boundary-map file that matches its pin and fails the boundary-map schema is not used, and the receiver raises an alert",
+      "role": "client",
+      "kind": "boundary-map",
+      "covers": [
+        "SB-0526"
+      ],
+      "basis": "SB-0526: the file’s SHA-256 is State A’s pin of bm-8 and the hash the receiver configured, but the region XAAA has no `state`, so the file is not valid against the boundary-map schema: it is not used (nothing is held, since the receiver held no file of the version, SB-0513 and SB-0528), reason `schema`, and the receiver alerts its team, not-a-boundary-map, naming the version.",
+      "context": "base",
+      "context_set": {
+        "states": [
+          {
+            "code": "xa",
+            "authorities": [
+              "urn:sb:test:authority-a"
+            ],
+            "statements": [
+              "state-a-statement-bm8"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-a-ca"
+            ]
+          },
+          {
+            "code": "xb",
+            "authorities": [
+              "urn:sb:test:authority-b"
+            ],
+            "statements": [
+              "state-b-statement-3"
+            ],
+            "anchors": [
+              "root-ca"
+            ],
+            "cas": [
+              "$subject:state-b-ca"
+            ]
+          }
+        ],
+        "boundary_maps": {
+          "bm-1": "bm-1",
+          "bm-0": "bm-0",
+          "bm-8": "bm-8-no-state"
+        }
+      },
+      "map": "bm-8-no-state",
+      "fetched_from": "https://maps.example.test/boundary-maps/bm-8.json",
+      "expected": {
+        "outcome": "absent",
+        "reason": "schema",
+        "held": null,
+        "alert": {
+          "code": "not-a-boundary-map",
+          "version": "bm-8"
+        }
+      }
+    },
+    {
+      "id": "TV-LIST-057",
+      "title": "State A’s CA is revoked as superseded with no invalidity date, and the authority statement held was fetched before the revocation time: it is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1022",
+        "SB-0265"
+      ],
+      "basis": "SB-1022 and SB-0533, decision 0065 point 2: the exception covers any revoked certificate on the path, each read by its own CRL entry: the root’s CRL 5 revokes State A’s CA (serial 2) as superseded, with no invalidity date, at 11:00Z; the copy was fetched at 07:00Z, before it, and the fetch now fails, so it still counts (SB-0529). The list under test is the authority’s statement, so SB-0522 (no statement, no lists) plays no part.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca-5",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:list:state-a-statement-7",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/statement.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "authority-statement"
+      },
+      "expected": {
+        "outcome": "kept",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "authority-statement",
+          "seq": 7
+        },
+        "reason": "fetch-failed"
+      }
+    },
+    {
+      "id": "TV-LIST-058",
+      "title": "The same copy fetched after the revocation time of its signer’s CA is dropped at once",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0533",
+        "SB-1022"
+      ],
+      "basis": "SB-0533: the CA certificate on the copy’s path is revoked as superseded at 11:00Z and the copy was fetched at 12:00Z, after it, so it is absent at once (decision 0065 point 2): `signer-revoked`; nothing is held. The list under test is the authority’s statement, so SB-0522 (no statement, no lists) plays no part.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca-5",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:list:state-a-statement-7",
+            "fetched_at": "$T-7200"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/statement.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "authority-statement"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-059",
+      "title": "State A’s CA is revoked for CA compromise: the copy held, fetched before the revocation, is dropped",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-1023",
+        "SB-0533"
+      ],
+      "basis": "SB-1023 and SB-0533: the root’s CRL 4 revokes State A’s CA for CA compromise, with no invalidity date: everything signed under it is refused, the copies held included, though this one was fetched at 07:00Z, before the revocation: `signer-revoked`; nothing is held. The list under test is the authority’s statement, so SB-0522 (no statement, no lists) plays no part.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca-4",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:list:state-a-statement-7",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": null,
+      "fetched_from": "https://state-a.example.test/statement.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "authority-statement"
+      },
+      "expected": {
+        "outcome": "absent",
+        "reason": "signer-revoked",
+        "held": null
+      }
+    },
+    {
+      "id": "TV-LIST-060",
+      "title": "A new copy signed under a CA revoked as superseded is not taken: the exception is for what was held before",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0265",
+        "SB-0528",
+        "SB-1022"
+      ],
+      "basis": "SB-0265 and SB-0528: what is signed under a revoked CA is refused, the exception being only for the copies fetched before (SB-1022): the new copy, signed by Authority A under State A’s CA, which the root’s CRL 5 revokes as superseded, is not taken, `signer-revoked`; the copy held, fetched at 07:00Z, before the revocation time, still counts and is kept. The list under test is the authority’s statement, so SB-0522 (no statement, no lists) plays no part.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca-5",
+          "state-a-ca",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:list:state-a-statement-7",
+            "fetched_at": "$T-25200"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "state-a-statement-8"
+      },
+      "fetched_from": "https://state-a.example.test/statement.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "authority-statement"
+      },
+      "expected": {
+        "outcome": "kept",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "authority-statement",
+          "seq": 7
+        },
+        "reason": "signer-revoked"
+      }
+    },
+    {
+      "id": "TV-LIST-061",
+      "title": "The same claims signed again, with another x5c, are not a different copy: not taken, and no alert",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0538",
+        "SB-0525",
+        "SB-0135"
+      ],
+      "basis": "SB-0538: an alert is raised when two copies of one issuer and kind carry the same `seq` and differ in their claims, a copy signed again with the same claims not differing: the new copy has seq 12 and the claims of the copy held, but its `x5c` also carries the root (SB-0135 allows it), so its bytes differ; it is not taken, `sequence` (SB-0525: a seq no higher than the copy held), the copy held kept, and no alert (`\"alert\": null`).",
+      "context": "base",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-clients-12",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "clients-12-resigned"
+      },
+      "fetched_from": "https://state-a.example.test/clients.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "data-clients"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "sequence",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "data-clients",
+          "seq": 12
+        },
+        "alert": null
+      }
+    },
+    {
+      "id": "TV-LIST-062",
+      "title": "A new copy whose signer’s certificate is both expired and revoked is discarded as signer-revoked",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0528",
+        "SB-0533",
+        "SB-0532"
+      ],
+      "basis": "README, the reasons of a list outcome: when a signer fails in several ways, the reason is the first of signer-revoked, crl-stale, signer-expired and signer: the new copy is signed by a certificate of Authority A that expired on 31 October and is listed on the State A CA’s CRL 120 for key compromise: both; the new copy is not taken, `signer-revoked`, the copy held (seq 31, fetched at 13:00Z) kept.",
+      "context": "base",
+      "context_set": {
+        "crls": [
+          "root-ca",
+          "state-a-ca-120",
+          "state-b-ca",
+          "trial-ca"
+        ],
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-revocations-31",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "revocations-32-expired-revoked-key"
+      },
+      "fetched_from": "https://state-a.example.test/revocations.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "revocations"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "signer-revoked",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "revocations",
+          "seq": 31
+        }
+      }
+    }
+  ]
+}

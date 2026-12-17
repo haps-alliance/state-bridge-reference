@@ -1,0 +1,34 @@
+{
+  "iss": "urn:sb:test:authority-b",
+  "list": "authority-statement",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "seq": 4,
+  "iat": 1793581200,
+  "next_update": 1794182400,
+  "ca": [
+    "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+  ],
+  "purpose": "civil",
+  "regions": [
+    {
+      "region": "XBBA",
+      "basis": "ats"
+    },
+    {
+      "region": "XAAA",
+      "basis": "ats"
+    }
+  ],
+  "client_list": "https://state-b.example.test/clients.jws",
+  "revocation_list": "https://state-b.example.test/revocations.jws",
+  "testers": [],
+  "boundary_maps": [
+    {
+      "version": "bm-1",
+      "url": "https://state-b.example.test/boundary-maps/bm-1.json",
+      "sha256": "v-KwMV-ZZbvyx7_dKiiijLpP_8N0tNT0SRofOYzv2B4"
+    }
+  ]
+}

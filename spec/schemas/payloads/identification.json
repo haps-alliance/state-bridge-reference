@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Identification",
+  "description": "What is fixed for a flight: its operator and, for a flight or a cooperative zone of one flight, its aircraft (section 16, decisions 0014 and 0068). Whatever can change in flight rides with the position. The answer that carries it names the flight or the cooperative zone. A receiver ignores a field it does not know (SB-1303). The name det is reserved for a DRIP Entity Tag and is not sent in V0 (SB-1603).",
+  "type": "object",
+  "required": ["schema_version", "operator"],
+  "properties": {
+    "schema_version": {"$ref": "common.json#/$defs/schema_version"},
+    "operator": {
+      "type": "object",
+      "required": ["operator_id", "name", "state_of_operator", "contacts"],
+      "properties": {
+        "operator_id": {"$ref": "../common/participant-id.json"},
+        "name": {"$ref": "common.json#/$defs/text", "description": "The operator’s legal name."},
+        "state_of_operator": {"$ref": "common.json#/$defs/state_code", "description": "The State of the Operator: where the operator has its principal place of business."},
+        "contacts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {"$ref": "common.json#/$defs/contact"},
+          "contains": {"required": ["role"], "properties": {"role": {"const": "operations_24x7"}}},
+          "description": "At most 4 contacts (P-52), at least one of them the 24/7 operations contact (SB-1650)."
+        }
+      }
+    },
+    "aircraft": {
+      "type": "object",
+      "description": "Given for a flight, and for a cooperative zone of one flight (SB-0733). A serial number, a registration, or both (SB-1651).",
+      "properties": {
+        "serial_number": {"$ref": "common.json#/$defs/text", "description": "The serial number in the form of ANSI/CTA-2063-A where one is assigned, else the operator’s own airframe serial."},
+        "registration": {"$ref": "common.json#/$defs/text", "description": "The registration mark, where a state registers the craft."},
+        "description": {"$ref": "common.json#/$defs/text", "description": "The craft, for people to read. Nothing that changes in flight."},
+        "icao_address": {"type": "string", "pattern": "^[0-9A-F]{6}$", "description": "The ICAO 24-bit address, where a transponder is carried."}
+      },
+      "anyOf": [{"required": ["serial_number"]}, {"required": ["registration"]}]
+    },
+    "launch_state": {"$ref": "common.json#/$defs/state_code", "description": "The state the flight was launched from."},
+    "call_sign": {"type": "string", "minLength": 1, "maxLength": 16, "description": "The call sign, where one is assigned."},
+    "operator_reference": {"type": "string", "minLength": 1, "maxLength": 64, "description": "The operator’s own name or number for the mission, which people can say on the phone. Never the flight ID."}
+  }
+}

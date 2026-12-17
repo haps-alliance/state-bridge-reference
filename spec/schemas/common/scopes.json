@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scopes",
+  "description": "What an authorization grants: positions (positions and cooperative zones), identification, or both (design 3.8).",
+  "type": "array",
+  "minItems": 1,
+  "uniqueItems": true,
+  "items": {"enum": ["positions", "identification"]}
+}

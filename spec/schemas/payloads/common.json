@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Payload definitions",
+  "description": "Definitions the payloads share (section 16, decision 0068): the format version, a time, a state code and a contact. A receiver ignores a field it does not know in a payload (SB-1303), so no payload schema closes its objects.",
+  "$defs": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "The payload format version, major.minor: 0.4 in V0 (SB-1600). A minor adds optional fields and values only."
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "format": "date-time",
+      "description": "A time in RFC 3339, in UTC with the suffix Z, to the whole second (SB-1601)."
+    },
+    "state_code": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "A state, by its ISO 3166-1 alpha-2 code."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Text for people to read, of at most 200 characters (P-51)."
+    },
+    "contact": {
+      "type": "object",
+      "description": "A way to reach the operator: a role, with a phone number, an email address or both.",
+      "required": ["role"],
+      "properties": {
+        "role": {"type": "string", "minLength": 1, "maxLength": 64, "description": "operations_24x7 for a contact that answers at any hour, or other. A receiver reads a role it does not know as other."},
+        "phone": {"type": "string", "pattern": "^\\+[1-9][0-9]{6,14}$", "description": "A phone number in the form of ITU-T E.164."},
+        "email": {"type": "string", "pattern": "^[^@\\s]+@[^@\\s]+$", "maxLength": 254}
+      },
+      "anyOf": [{"required": ["phone"]}, {"required": ["email"]}]
+    }
+  }
+}

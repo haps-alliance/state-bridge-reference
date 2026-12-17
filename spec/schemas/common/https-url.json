@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HTTPS address",
+  "description": "An https address naming its host by name. Which hosts and ports are allowed is in the requirements (design 5.31).",
+  "type": "string",
+  "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[^\\s?#]*)?$",
+  "maxLength": 2048
+}

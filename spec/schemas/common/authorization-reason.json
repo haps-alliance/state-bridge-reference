@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authorization sub-reason",
+  "description": "Why one authorization of a request was rejected: the sub-reason of a credential-rejected warning or of a credential-invalid error (design 9.13; decisions 0006, 0027, 0028, 0042 and 0064). Checked by its form, since a later minor may add one, and a receiver that does not know it shows it as given and counts the authorization as rejected; the 17 sub-reasons of V0 are listed in section 9.",
+  "$ref": "code.json"
+}

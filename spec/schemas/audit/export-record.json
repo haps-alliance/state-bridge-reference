@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence export record",
+  "description": "One line of an evidence export, in JSON Lines (section 12; design 12.16). Both sides use the one format, so one tool reads either side's export. An export record comes first and names the export: who made it, the credentials it covers, by hash, and its time window (design 12.19). A message record holds a signed object as it was sent or received: a data client's requests and answers, both sides' check-ins, receipts and fault reports. A row record is an OIS's light log row for a request it authenticated (design 12.3). Times are RFC 3339 in UTC, from a synchronised clock, taken when the message was sent or received.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/export"
+    },
+    {
+      "$ref": "#/$defs/message"
+    },
+    {
+      "$ref": "#/$defs/row"
+    }
+  ],
+  "$defs": {
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "message": {
+      "type": "object",
+      "required": [
+        "kind",
+        "direction",
+        "time",
+        "jws"
+      ],
+      "properties": {
+        "kind": {
+          "const": "message"
+        },
+        "direction": {
+          "enum": [
+            "sent",
+            "received"
+          ]
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "jws": {
+          "$ref": "../common/compact-jws.json",
+          "description": "The compact JWS exactly as sent or received."
+        },
+        "verification": {
+          "type": "object",
+          "required": [
+            "result"
+          ],
+          "properties": {
+            "result": {
+              "enum": [
+                "valid",
+                "invalid"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "description": "For a message received: the result of the receiver's checks, and why it failed."
+        },
+        "relied_on": {
+          "$ref": "../common/relied-on.json"
+        },
+        "cycle_id": {
+          "$ref": "../common/uuid.json"
+        }
+      },
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "received"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verification"
+        ]
+      }
+    },
+    "row": {
+      "type": "object",
+      "required": [
+        "kind",
+        "time",
+        "typ",
+        "request",
+        "client",
+        "certificate",
+        "credentials",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "const": "row"
+        },
+        "time": {
+          "$ref": "#/$defs/time",
+          "description": "When the request was received."
+        },
+        "answered_at": {
+          "$ref": "#/$defs/time"
+        },
+        "typ": {
+          "enum": [
+            "sb-area-query+jwt",
+            "sb-id-query+jwt"
+          ]
+        },
+        "request": {
+          "$ref": "../messages/area-response.json#/properties/request"
+        },
+        "client": {
+          "$ref": "../common/participant-id.json"
+        },
+        "certificate": {
+          "$ref": "../common/sha256.json",
+          "description": "The client's signing certificate, by the SHA-256 of its DER encoding."
+        },
+        "entity": {
+          "$ref": "../common/participant-id.json",
+          "description": "The state entity the client acted for."
+        },
+        "credentials": {
+          "type": "array",
+          "items": {
+            "$ref": "../common/sha256.json"
+          },
+          "description": "The request's authorizations, each by the SHA-256 of its compact JWS."
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 599
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z]+(-[a-z]+)*$",
+          "description": "The problem code, for a refusal."
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "region": {
+                "$ref": "../payloads/region-ref.json"
+              }
+            }
+          }
+        },
+        "response": {
+          "$ref": "../common/sha256.json",
+          "description": "The signed answer or signed error, by the SHA-256 of its compact JWS; through it, the area applied."
+        },
+        "flights": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^urn:sb:([a-z]{2}|test):[a-z0-9-]{1,64}$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "The flights returned per operator."
+        },
+        "cycle_id": {
+          "$ref": "../common/uuid.json"
+        },
+        "area_applied": {
+          "type": "object",
+          "description": "The area applied, by reference: its named regions by name and its polygons each by the hash of the signed object that carries it and its position there (SB-1201).",
+          "properties": {
+            "regions": {
+              "type": "array",
+              "items": {
+                "$ref": "../payloads/region-ref.json"
+              }
+            },
+            "polygons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "object",
+                  "index"
+                ],
+                "properties": {
+                  "object": {
+                    "$ref": "../common/sha256.json",
+                    "description": "The SHA-256 of the compact JWS that carries the polygon: the request or an authorization."
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "The polygon's position in the list that holds it in that object, counted from 0."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              429,
+              503
+            ]
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "response",
+          "answered_at"
+        ]
+      }
+    },
+    "export": {
+      "type": "object",
+      "required": [
+        "kind",
+        "exporter",
+        "time",
+        "credentials",
+        "from",
+        "to"
+      ],
+      "properties": {
+        "kind": {
+          "const": "export"
+        },
+        "exporter": {
+          "$ref": "../common/participant-id.json"
+        },
+        "time": {
+          "$ref": "#/$defs/time",
+          "description": "When the export was made."
+        },
+        "credentials": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "../common/sha256.json"
+          },
+          "description": "The credentials the export covers, each by the SHA-256 of its compact JWS."
+        },
+        "from": {
+          "$ref": "#/$defs/time"
+        },
+        "to": {
+          "$ref": "#/$defs/time"
+        }
+      }
+    }
+  }
+}

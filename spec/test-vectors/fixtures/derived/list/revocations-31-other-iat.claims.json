@@ -1,0 +1,13 @@
+{
+  "iss": "urn:sb:test:authority-a",
+  "list": "revocations",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "seq": 31,
+  "iat": 1793627900,
+  "next_update": 1793664000,
+  "exp": 1794182400,
+  "jtis": [],
+  "series": []
+}

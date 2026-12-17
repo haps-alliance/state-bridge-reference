@@ -1,0 +1,19 @@
+{
+  "iss": "urn:sb:test:client-v",
+  "aud": "urn:sb:test:ois-x",
+  "iat": 1793626802,
+  "jti": "aefe5842-2c6a-47a3-ad10-aee642a5825b",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "message": {
+    "jti": "28cc4b19-bcc1-40ea-8c1f-ba6e29827ad1",
+    "sha256": "ClQe103qMHcgnVnizNPShJbKz_58aDAkeZl67S87cdA"
+  },
+  "code": "endpoints-changed",
+  "endpoints": [
+    "https://ois-x.example.test",
+    "https://ois-x-backup.example.test"
+  ],
+  "detail": "The check-in names https://ois-x-backup.example.test, which Client V has not seen from OIS X."
+}

@@ -1,0 +1,1630 @@
+{
+  "about": "TEST-ONLY. The envelope suite’s cases: how each vector’s input is built, and the outcome the requirements of section 1 (the signed envelope) expect, with the checks of sections 2, 5 and 6 that read it. Hand-written from the requirements, never from the verifier’s output. Each case’s basis names the requirement behind each expected value. make regen builds TV-ENV-nnn.json from each case; make vectors runs the verifier on every vector and compares.",
+  "suite": "env",
+  "prefix": "TV-ENV",
+  "contexts": {
+    "base": {
+      "ois": "urn:sb:test:ois-x",
+      "fleet": "base",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12",
+        "authority-a-revocations-31",
+        "entity-e-revocations-4",
+        "authority-b-clients-3",
+        "authority-b-revocations-9"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "receipts": {
+        "urn:sb:test:client-v": [
+          "urn:sb:test:operator-a",
+          "urn:sb:test:operator-b"
+        ]
+      },
+      "replay": [],
+      "last_accepted": {},
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7",
+      "receipt_times": {
+        "urn:sb:test:client-v": "$T-3600"
+      }
+    },
+    "answer": {
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12",
+        "authority-a-revocations-31",
+        "entity-e-revocations-4",
+        "authority-b-clients-3",
+        "authority-b-revocations-9"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "client": "urn:sb:test:client-v",
+      "check_in": {
+        "ois": "urn:sb:test:ois-x",
+        "endpoints": [
+          "https://ois-x.example.test"
+        ],
+        "operators": [
+          "urn:sb:test:operator-a",
+          "urn:sb:test:operator-b"
+        ]
+      }
+    },
+    "check-in": {
+      "client": "urn:sb:test:client-v",
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "manifest": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ],
+      "tester_lists": {},
+      "replay": [],
+      "last_check_in": {},
+      "check_ins_held": [],
+      "address_over_limit": false,
+      "remote_address": "198.51.100.7"
+    },
+    "list": {
+      "trust_anchors": [
+        "root-ca"
+      ],
+      "states": [
+        {
+          "code": "xa",
+          "authorities": [
+            "urn:sb:test:authority-a"
+          ],
+          "statements": [
+            "state-a-statement-7"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-a-ca"
+          ]
+        },
+        {
+          "code": "xb",
+          "authorities": [
+            "urn:sb:test:authority-b"
+          ],
+          "statements": [
+            "state-b-statement-3"
+          ],
+          "anchors": [
+            "root-ca"
+          ],
+          "cas": [
+            "$subject:state-b-ca"
+          ]
+        }
+      ],
+      "lists": [
+        "authority-a-clients-12"
+      ],
+      "crls": [
+        "root-ca",
+        "state-a-ca",
+        "state-b-ca",
+        "trial-ca"
+      ],
+      "boundary_maps": [
+        "bm-1",
+        "bm-0"
+      ],
+      "held_copies": []
+    }
+  },
+  "requests": {
+    "q-xaaa": {
+      "signer": "client-v",
+      "claims": {
+        "iss": "urn:sb:test:client-v",
+        "aud": "urn:sb:test:ois-x",
+        "iat": "$T",
+        "exp": "$T+30",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "authorizations": [
+          "$jws:C1",
+          "$jws:D1"
+        ],
+        "query": {
+          "areas": [
+            {
+              "region": "XAAA"
+            }
+          ],
+          "boundary_map": "bm-1",
+          "content": {
+            "positions": true,
+            "cooperative_zones": true
+          }
+        }
+      }
+    },
+    "env-ois-x": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T",
+        "jti": "$request_jti",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "lease_until": "$T+86400",
+        "endpoints": [
+          "https://ois-x.example.test",
+          "https://ois-x-backup.example.test"
+        ],
+        "versions": [
+          {
+            "core": "0.0"
+          }
+        ],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a"
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "freshness_s": 120
+          }
+        ],
+        "contacts": {
+          "operations": "mailto:operations@ois-x.example.test",
+          "security": "mailto:security@ois-x.example.test"
+        }
+      }
+    }
+  },
+  "responses": {
+    "a-f1": {
+      "signer": "ois-x",
+      "claims": {
+        "iss": "urn:sb:test:ois-x",
+        "aud": "urn:sb:test:client-v",
+        "iat": "$T+1",
+        "jti": "$uuid:a-f1",
+        "sb_ver": {
+          "core": "0.0"
+        },
+        "request": {
+          "jti": "$request_jti",
+          "sha256": "$sha256:request"
+        },
+        "boundary_map": "bm-1",
+        "relied_on": "$default",
+        "area_applied": {
+          "items": [
+            {
+              "index": 0,
+              "status": "kept"
+            }
+          ],
+          "chains": "$default"
+        },
+        "accepted": "$default",
+        "warnings": [],
+        "operators": "$default",
+        "truncated": false,
+        "next_poll_s": 10,
+        "flights": [
+          {
+            "credentials": [
+              "$jti:C1"
+            ],
+            "position": "$position:F1"
+          }
+        ],
+        "cooperative_zones": []
+      }
+    }
+  },
+  "derived": {
+    "env-clients-13-bad-id": {
+      "from": "authority-a-clients-13",
+      "set": {
+        "clients.0.id": "urn:sb:test:Client-V"
+      }
+    },
+    "env-clients-13-seq-twice": {
+      "from": "authority-a-clients-13",
+      "duplicate": {
+        "in": "claims",
+        "path": "seq",
+        "value": 14
+      }
+    },
+    "env-d1-sub-twice": {
+      "from": "D1",
+      "set": {
+        "sub": "urn:sb:test:client-w"
+      },
+      "duplicate": {
+        "in": "claims",
+        "path": "sub",
+        "value": "urn:sb:test:client-v"
+      }
+    }
+  },
+  "expected_defaults": {
+    "relied_on": {
+      "authority_statements": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 7
+        }
+      ],
+      "client_lists": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 12
+        }
+      ],
+      "revocation_lists": [
+        {
+          "issuer": "urn:sb:test:authority-a",
+          "seq": 31
+        },
+        {
+          "issuer": "urn:sb:test:entity-e",
+          "seq": 4
+        }
+      ],
+      "crls": [
+        {
+          "issuer": "$subject:root-ca",
+          "number": 3
+        },
+        {
+          "issuer": "$subject:state-a-ca",
+          "number": 118
+        }
+      ]
+    },
+    "operators": [
+      {
+        "id": "urn:sb:test:operator-a",
+        "complete": true
+      },
+      {
+        "id": "urn:sb:test:operator-b",
+        "complete": false,
+        "since": 1793627280
+      }
+    ],
+    "chains": [
+      {
+        "authorizations": [
+          "$jti:C1",
+          "$jti:D1"
+        ],
+        "regions": [
+          "XAAA",
+          "XAAB"
+        ],
+        "capped": [],
+        "boundary_map": "bm-1"
+      }
+    ],
+    "accepted": [
+      {
+        "jti": "$jti:C1",
+        "exp": 1793923200
+      },
+      {
+        "jti": "$jti:D1",
+        "exp": 1795132800
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "TV-ENV-001",
+      "title": "Client: an answer whose x5c also carries the root is accepted",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-0135",
+        "SB-0690"
+      ],
+      "basis": "SB-0135: a receiver accepts an x5c that also carries the root, building the path from the first certificate and stopping at its trust anchor; SB-0690: the signer’s certificate then passes section 2’s checks, so the answer is kept; x5t#S256 is generated, so it names the first certificate (SB-0137 holds).",
+      "context": "answer",
+      "request": {
+        "base": "q-xaaa"
+      },
+      "response": {
+        "base": "a-f1",
+        "header": {
+          "x5c": [
+            "$cert:ois-x",
+            "$cert:trial-ca",
+            "$cert:root-ca"
+          ]
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "anomalies": []
+      }
+    },
+    {
+      "id": "TV-ENV-002",
+      "title": "Client: an answer whose x5c also carries an unrelated certificate is accepted",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-0135",
+        "SB-0690"
+      ],
+      "basis": "SB-0135: a receiver accepts an x5c that carries extra certificates and builds the path from the first one; State B’s CA is not on OIS X’s path and is ignored; SB-0690: the answer is kept.",
+      "context": "answer",
+      "request": {
+        "base": "q-xaaa"
+      },
+      "response": {
+        "base": "a-f1",
+        "header": {
+          "x5c": [
+            "$cert:ois-x",
+            "$cert:trial-ca",
+            "$cert:state-b-ca"
+          ]
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "anomalies": []
+      }
+    },
+    {
+      "id": "TV-ENV-003",
+      "title": "Client: an answer whose x5c lists its CA first is discarded: its first certificate is not the signer’s",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-0134",
+        "SB-0690",
+        "SB-0697"
+      ],
+      "basis": "SB-0134: x5c holds the sender’s own certificate first; here the trial CA’s comes first, and x5t#S256 is set to its thumbprint so that SB-0137 holds and only the path is wrong; the signing key comes only from the first certificate (SB-0138’s reason; SB-0690), whose key did not sign the answer, and which fails SB-0246 too; every failure gives the same discard, signature-invalid (section 9’s table); SB-0690 and SB-0697: the answer is discarded with the fault report signature-invalid.",
+      "context": "answer",
+      "request": {
+        "base": "q-xaaa"
+      },
+      "response": {
+        "base": "a-f1",
+        "header": {
+          "x5c": [
+            "$cert:trial-ca",
+            "$cert:ois-x"
+          ],
+          "x5t#S256": "$x5t:trial-ca"
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": "signature-invalid"
+      }
+    },
+    {
+      "id": "TV-ENV-004",
+      "title": "Client: an answer whose x5t#S256 is the thumbprint of another certificate is discarded",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-0136",
+        "SB-0137",
+        "SB-0690",
+        "SB-0697"
+      ],
+      "basis": "SB-0137: x5t#S256 must be the thumbprint of the first certificate of x5c; here it is OIS Y’s, the third certificate; SB-0135: the extra certificate is accepted, so only SB-0137 fails; SB-0690 and SB-0697: discarded with signature-invalid (section 9’s table).",
+      "context": "answer",
+      "request": {
+        "base": "q-xaaa"
+      },
+      "response": {
+        "base": "a-f1",
+        "header": {
+          "x5c": [
+            "$cert:ois-x",
+            "$cert:trial-ca",
+            "$cert:ois-y"
+          ],
+          "x5t#S256": "$x5t:ois-y"
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": "signature-invalid"
+      }
+    },
+    {
+      "id": "TV-ENV-005",
+      "title": "Client: an answer signed with ES384 by OIS Y is accepted",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-0133",
+        "SB-0690"
+      ],
+      "basis": "SB-0132 and SB-0133: ES384 (ECDSA on P-384 with SHA-384) is on the allow-list, and OIS Y’s certificate holds a P-384 key, so the signature verifies; SB-0690: the answer is kept. OIS Y is the OIS the client checked in with.",
+      "context": "answer",
+      "context_set": {
+        "check_in": {
+          "ois": "urn:sb:test:ois-y",
+          "endpoints": [
+            "https://ois-y.example.test"
+          ],
+          "operators": [
+            "urn:sb:test:operator-a",
+            "urn:sb:test:operator-b"
+          ]
+        }
+      },
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "aud": "urn:sb:test:ois-y"
+        }
+      },
+      "response": {
+        "base": "a-f1",
+        "signer": "ois-y",
+        "set": {
+          "iss": "urn:sb:test:ois-y"
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-y.example.test"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "anomalies": []
+      }
+    },
+    {
+      "id": "TV-ENV-006",
+      "title": "A request whose alg is none is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0630",
+        "SB-0622",
+        "SB-0132"
+      ],
+      "basis": "SB-0630: an alg outside the allow-list of ES256 and ES384 is 400 malformed (SB-0132: a sender signs with one of the two); SB-0622: unsigned, at gate 2.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "alg": "none"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-007",
+      "title": "A request whose alg is ES512, off the allow-list, is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0630",
+        "SB-0622",
+        "SB-0132"
+      ],
+      "basis": "SB-0630: an alg outside the allow-list of ES256 and ES384 is 400 malformed (SB-0132: a sender signs with one of the two); SB-0622: unsigned, at gate 2.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "alg": "ES512"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-008",
+      "title": "A request signed with a P-256 key but naming ES384 passes gate 2 and fails the signature, at gate 5",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0132",
+        "SB-0642"
+      ],
+      "basis": "SB-0630: ES384 is on the allow-list, so gate 2 passes; the certificate is Client V’s and passes gate 4; SB-0642: the signature does not verify with the public key of the first certificate, since ES384 needs a P-384 key and Client V’s is P-256; 401 unauthenticated, unsigned (SB-0622), class stop.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "alg": "ES384"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 5
+      }
+    },
+    {
+      "id": "TV-ENV-009",
+      "title": "A request whose x5c also carries the root is accepted",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0135"
+      ],
+      "basis": "SB-0135: a receiver accepts an x5c that also carries the root, building the path from the first certificate and stopping at its trust anchor; the outcome is the base query’s (as TV-AQ-001).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "x5c": [
+            "$cert:client-v",
+            "$cert:state-a-ca",
+            "$cert:root-ca"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1",
+              "$jti:D1"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ],
+        "accepted": [
+          {
+            "jti": "$jti:C1",
+            "exp": 1793923200
+          },
+          {
+            "jti": "$jti:D1",
+            "exp": 1795132800
+          }
+        ],
+        "warnings": [],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a",
+            "complete": true
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "complete": false,
+            "since": 1793627280
+          }
+        ],
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": "$default"
+      }
+    },
+    {
+      "id": "TV-ENV-010",
+      "title": "A request whose x5c also carries an unrelated certificate is accepted",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0135"
+      ],
+      "basis": "SB-0135: a receiver accepts an x5c that carries extra certificates; State B’s CA is not on Client V’s path and is ignored; the outcome is the base query’s (as TV-AQ-001).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "x5c": [
+            "$cert:client-v",
+            "$cert:state-a-ca",
+            "$cert:state-b-ca"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "status": 200,
+        "boundary_map": "bm-1",
+        "items": [
+          {
+            "index": 0,
+            "status": "kept"
+          }
+        ],
+        "chains": [
+          {
+            "authorizations": [
+              "$jti:C1",
+              "$jti:D1"
+            ],
+            "regions": [
+              "XAAA",
+              "XAAB"
+            ],
+            "capped": [],
+            "boundary_map": "bm-1"
+          }
+        ],
+        "accepted": [
+          {
+            "jti": "$jti:C1",
+            "exp": 1793923200
+          },
+          {
+            "jti": "$jti:D1",
+            "exp": 1795132800
+          }
+        ],
+        "warnings": [],
+        "operators": [
+          {
+            "id": "urn:sb:test:operator-a",
+            "complete": true
+          },
+          {
+            "id": "urn:sb:test:operator-b",
+            "complete": false,
+            "since": 1793627280
+          }
+        ],
+        "truncated": false,
+        "flights": [
+          "$flight:F1"
+        ],
+        "flight_credentials": {
+          "$flight:F1": [
+            "$jti:C1"
+          ]
+        },
+        "cooperative_zones": [
+          {
+            "zone": "$area:CA1",
+            "extends_beyond": true
+          }
+        ],
+        "relied_on": "$default"
+      }
+    },
+    {
+      "id": "TV-ENV-011",
+      "title": "A request whose x5c lists State A’s CA first is unauthenticated, at gate 4, before the signature",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0134",
+        "SB-0135",
+        "SB-0641"
+      ],
+      "basis": "SB-0134: x5c holds the sender’s own certificate first; here State A’s CA comes first, and x5t#S256 is set to its thumbprint so that SB-0137 holds; SB-0244: a CA cannot sign messages, so the certificate check fails (SB-0246 fails too: a CA names no participant ID); SB-0641: 401 unauthenticated at gate 4, before the signature is verified, though Client V’s key did sign it; unsigned (SB-0622).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "x5c": [
+            "$cert:state-a-ca",
+            "$cert:client-v"
+          ],
+          "x5t#S256": "$x5t:state-a-ca"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-ENV-012",
+      "title": "A request whose x5t#S256 is the thumbprint of a later certificate is unauthenticated, at gate 4",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0136",
+        "SB-0137",
+        "SB-0641"
+      ],
+      "basis": "SB-0135: the extra certificate (Client V’s renewed one) is accepted in x5c, so the path is not what fails; SB-0137: x5t#S256 is not the thumbprint of the first certificate, so the certificate check fails; SB-0641: 401 unauthenticated at gate 4, unsigned (SB-0622). A receiver that picks the signer by x5t would fail at gate 5 instead, and one with no thumbprint check would accept; the gate tells them apart.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "x5c": [
+            "$cert:client-v",
+            "$cert:state-a-ca",
+            "$cert:client-v-renewed"
+          ],
+          "x5t#S256": "$x5t:client-v-renewed"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 401,
+        "code": "unauthenticated",
+        "signed": false,
+        "class": "stop",
+        "gate": 4
+      }
+    },
+    {
+      "id": "TV-ENV-013",
+      "title": "A request whose jti is in capitals is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0139",
+        "SB-0637"
+      ],
+      "basis": "SB-0637: claims not valid against the area-query schema are 400 malformed; the schema takes a UUID in canonical lowercase for jti (SB-0139), so this one fails it; SB-0622: unsigned, at gate 2.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "jti": "A1B2C3D4-0000-4000-8000-000000000001"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-014",
+      "title": "A request whose jti is not a UUID is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0139",
+        "SB-0637"
+      ],
+      "basis": "SB-0637: claims not valid against the area-query schema are 400 malformed; the schema takes a UUID in canonical lowercase for jti (SB-0139), so this one fails it; SB-0622: unsigned, at gate 2.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "jti": "not-a-uuid"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-015",
+      "title": "A request whose iat has a fraction of a second is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-0144",
+        "SB-0637"
+      ],
+      "basis": "SB-0144: an envelope time is a whole-second NumericDate; SB-0637: iat 1793627999.5 fails the area-query schema, so 400 malformed, unsigned (SB-0622), at gate 2; exp moves by the same half second (1793628029.5), so SB-0634 holds, and SB-0633 holds however it is read: iat is 0.5 s from the clock and exp is not past it.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "iat": 1793627999.5,
+          "exp": 1793628029.5
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-016",
+      "title": "A check-in whose header carries crit is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0138",
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0138: a header carrying crit, b64, jku, jwk or x5u is malformed, 400 by section 9’s table; SB-0550: step 2 of the figure (format); SB-0562: unsigned before the certificate validates.",
+      "context": "check-in",
+      "request": {
+        "base": "env-ois-x",
+        "header": {
+          "crit": [
+            "b64"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-ENV-017",
+      "title": "A check-in whose header carries b64 is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0138",
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0138: a header carrying crit, b64, jku, jwk or x5u is malformed, 400 by section 9’s table; SB-0550: step 2 of the figure (format); SB-0562: unsigned before the certificate validates. b64 is true, RFC 7797’s default, which leaves the payload base64url-encoded, so only SB-0138 is broken.",
+      "context": "check-in",
+      "request": {
+        "base": "env-ois-x",
+        "header": {
+          "b64": true
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-ENV-018",
+      "title": "A check-in whose header carries jku is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0138",
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0138: a header carrying crit, b64, jku, jwk or x5u is malformed, 400 by section 9’s table; SB-0550: step 2 of the figure (format); SB-0562: unsigned before the certificate validates.",
+      "context": "check-in",
+      "request": {
+        "base": "env-ois-x",
+        "header": {
+          "jku": "https://ois-x.example.test/keys.json"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-ENV-019",
+      "title": "A check-in whose header carries jwk is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0138",
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0138: a header carrying crit, b64, jku, jwk or x5u is malformed, 400 by section 9’s table; SB-0550: step 2 of the figure (format); SB-0562: unsigned before the certificate validates. The jwk is OIS X’s own public key, so the header is readable and only SB-0138 is broken.",
+      "context": "check-in",
+      "request": {
+        "base": "env-ois-x",
+        "header": {
+          "jwk": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "sPBooTytBe8RxteBdvFPEq46sZnlbO6GASC4uRMJMmU",
+            "y": "eyq4auYdROIt7DKMIA55zC-3HU-SwFuYmfWC0xKPicg"
+          }
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-ENV-020",
+      "title": "A check-in whose header carries x5u is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0138",
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0138: a header carrying crit, b64, jku, jwk or x5u is malformed, 400 by section 9’s table; SB-0550: step 2 of the figure (format); SB-0562: unsigned before the certificate validates.",
+      "context": "check-in",
+      "request": {
+        "base": "env-ois-x",
+        "header": {
+          "x5u": "https://ois-x.example.test/chain.pem"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-ENV-021",
+      "title": "A check-in whose iat has a fraction of a second is refused at step 2 as malformed",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0144",
+        "SB-0553",
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0144: an envelope time is a whole-second NumericDate; SB-0553: iat 1793627999.5 fails the check-in schema, 400 malformed at step 2; lease_until moves by the same half second (1793714399.5), so SB-0556 holds, and iat is 0.5 s from the clock, inside SB-0150’s 30 s; SB-0562: unsigned.",
+      "context": "check-in",
+      "request": {
+        "base": "env-ois-x",
+        "set": {
+          "iat": 1793627999.5,
+          "lease_until": 1793714399.5
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-ENV-022",
+      "title": "A check-in whose iss is not a participant ID is refused at step 2, before step 3 names the certificate",
+      "role": "client",
+      "kind": "check-in",
+      "covers": [
+        "SB-0110",
+        "SB-0553",
+        "SB-0550",
+        "SB-0562"
+      ],
+      "basis": "SB-0110: a participant ID is lowercase; iss urn:sb:test:OIS-X is not one; SB-0553: the check-in schema refuses it, 400 malformed at step 2; SB-0550: the figure’s order, so step 2 comes before step 3, which would refuse it too since the certificate names urn:sb:test:ois-x (SB-0558); SB-0562: unsigned.",
+      "context": "check-in",
+      "request": {
+        "base": "env-ois-x",
+        "set": {
+          "iss": "urn:sb:test:OIS-X"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "step": 2
+      }
+    },
+    {
+      "id": "TV-ENV-023",
+      "title": "A data-client list naming a client by an ID that is not a participant ID is discarded, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-0110",
+        "SB-0535"
+      ],
+      "basis": "SB-0110: the ID urn:sb:test:Client-V has capitals, so it is not a participant ID; SB-0535: a list is used only when valid against the list schema, which takes participant IDs; SB-0528: the copy held (seq 12) is kept.",
+      "context": "list",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-clients-12",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "env-clients-13-bad-id"
+      },
+      "fetched_from": "https://state-a.example.test/clients.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "data-clients"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "schema",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "data-clients",
+          "seq": 12
+        }
+      }
+    },
+    {
+      "id": "TV-ENV-024",
+      "title": "A request whose header has no x5c is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-5101",
+        "SB-5614",
+        "SB-0134"
+      ],
+      "basis": "SB-5101 and SB-5614: a header whose `x5c` is missing fails the header schema and is 400 malformed at gate 2, unsigned (SB-0622), before any certificate is looked at; decision 0048, point 1. The compact JWS is Client V’s request with `x5c` left out of its header, given whole because the generator can only set header members.",
+      "context": "base",
+      "request": {
+        "raw": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWFyZWEtcXVlcnkrand0IiwieDV0I1MyNTYiOiI5Y294SXJINXVpODU0NWttb0JKcGctLXdTYkh1M3FVaVhYTlQ5bkFmQS0wIn0.eyJpc3MiOiJ1cm46c2I6dGVzdDpjbGllbnQtdiIsImF1ZCI6InVybjpzYjp0ZXN0Om9pcy14IiwiaWF0IjoxNzkzNjI4MDAwLCJleHAiOjE3OTM2MjgwMzAsImp0aSI6IjNlNGVhZjMwLTNjMWItNGRhMS1hMjJjLTgwZDAxMGRjZjM5NCIsInNiX3ZlciI6eyJjb3JlIjoiMC4wIn0sImF1dGhvcml6YXRpb25zIjpbImV5SmhiR2NpT2lKRlV6STFOaUlzSW5SNWNDSTZJbk5pTFdGMWRHaHZjbWw2WVhScGIyNHJhbmQwSWl3aWVEVmpJanBiSWsxSlNVTjBSRU5EUVd4MVowRjNTVUpCWjBsRFFVMXJkME5uV1VsTGIxcEplbW93UlVGM1NYZFRla1ZNVFVGclIwRXhWVVZDYUUxRFYwVkZlRVpVUVZSQ1owNVdRa0Z2VFVSR1RqQlpXRkpzU1VWRloxWkZWbFJXUkVWc1RVTk5SMEV4VlVWQmQzZGpWa1ZXVkZaRE1WQlVhM2hhU1VaT01GbFlVbXhKUlVWblUxaE9lbVJYYkhWYWVVSkVVVlJCWlVaM01IbE9ha1YzVFVSRmQwMUVRWGROUkVKaFJuY3dlVTVxUlhsTmVrRjNUVVJCZDAxRVFtRk5SMk40UTNwQlNrSm5UbFpDUVZsVVFXeG9RazFTVlhkRmQxbEVWbEZSUzBSQmVGUmtSMFl3V2xOQ1FrbEdVa1pWTVZGNFNHcEJZMEpuVGxaQ1FYTk5SbFpTUmxVeFVYUlVNRFZOVjFOQ1FtUllVbTlpTTBwd1pFaHJaMUZVUldoTlFqaEhRVEZWUlVGM2QxbFpXRll3WVVjNWVXRllValZNVjBWMVdsaG9hR0pZUW5OYVV6VXdXbGhPTUUxR2EzZEZkMWxJUzI5YVNYcHFNRU5CVVZsSlMyOWFTWHBxTUVSQlVXTkVVV2RCUlVOVFJWTmxUa2hzV20xT2JURTNTVkJCTTBrdldYZG1jRXBYWkRKWWVHSlhlbFZJWXprM05FWk5iazQxZUZwQ2VFMWFlR1JzTDA1eVlsazRkVVpQVm5RclJVTm1lSHB5ZEdKcVZsTk9VVnBLTUhkelNXRmhUME5CVWtWM1oyZEZUazFCZDBkQk1WVmtSWGRGUWk5M1VVTk5RVUYzUkdkWlJGWlNNRkJCVVVndlFrRlJSRUZuWlVGTlFsVkhRVEZWWkVwUlVVOU5RWGRIUTJselIwRlJVVUl4TW5OVlFWRkZkMUJCV1VSV1VqQlNRa1JWZDAwMFdWaGtXRXAxVDI1T2FVOXVVbXhqTTFFMldWaFdNR0ZIT1hsaFdGSTFURmRIUTBkSFJqRmtSMmgyWTIxc01HVlRNV2hNYlZZMFdWY3hkMkpIVlhWa1IxWjZaRVJCWmtKblRsWklVMEZGUjBSQlYwMUJhMGRDZVhOaVJVRkZRa0ZCU1hkRFVWbElTM2h6VVVGUlJVRkNWRUV6UW1kT1ZraFNPRVZOUkVGMVRVTjVaMHR4UVc5b2FWcHZaRWhTZDA5cE9IWmpSM1J3VEcxV05GbFhNWGRpUjFWMVpFZFdlbVJET1hwa1IwWXdXbE14YUV4WFRtaE1iVTU1WWtSQlpFSm5UbFpJVVRSRlJtZFJWVUp3YkhoTlpGZ3JTMWhqZHpsa2R6Y3dPVTVuVUdKU2R6QkRZM2RJZDFsRVZsSXdha0pDWjNkR2IwRlZTMFZSVjJsRksxbFRZVEEyWlRBMlEwOVNlbE4yWVZjMWNuTlZkME5uV1VsTGIxcEplbW93UlVGM1NVUlNkMEYzVWtGSloxaHdZWGN2VFZSTlNUWlRURWQzZWpSa1FrWnBPRVV6ZDJ0UWJ5OTRaVTByZUdRNGFpOHdhVkl3UjJ0RFNVSTVUM3B4T1VwRFZVVlJkMmhEWmpWTmVtNUVaVEJtU0ZoMFEzUlFWMkpHVlVOc05UaE1VRzFETXpjaUxDSk5TVWxEVUVSRFEwRmxUMmRCZDBsQ1FXZEpRa0ZxUVV0Q1oyZHhhR3RxVDFCUlVVUkJha0pUVFZGemQwTlJXVVJXVVZGSFJYZEtXVmRFUldGTlFtZEhRVEZWUlVObmQxSlZNMUpvWkVkVloxRnVTbkJhUjJSc1NVWlNSbFV4VVhoS2VrRnNRbWRPVmtKQlRVMUliRkpHVlRGUmRGUXdOVTFYVTBKVVpFZEdNRnBUUWtOamJXeHJXakpWWjFWdE9YWmtRMEpFVVZSQlpVWjNNSGxPYWtGNFRVUkZkMDFFUVhkTlJFSmhSbmN3ZVU5VVFYaE5SRVYzVFVSQmQwMUVRbUZOUlhONFEzcEJTa0puVGxaQ1FWbFVRV3hvUWsxU1ZYZEZkMWxFVmxGUlMwUkJlRlJrUjBZd1dsTkNRa2xHVWtaVk1WRjRTbFJCYWtKblRsWkNRVTFOU0VaU1JsVXhVWFJVTURWTlYxTkNWR1JIUmpCYVUwSkNTVVZzZW1NelZuQmliV05uVVRCRmQxZFVRVlJDWjJOeGFHdHFUMUJSU1VKQ1oyZHhhR3RxVDFCUlRVSkNkMDVEUVVGVFZXZHhRbXhNVjBndlRFSllSbkYyVmxOa05HdzRTemR6WkhnMVlWRXpVbXBQWW05cFJ6VmxjRk5xT1M5c04wUlJielJCY2xrMVNWVkNhVkpHVGtkQmIyZE5MMVJ0SzJKamIxRkZVbkZ3YkRaT1pGbDBTVzgwUjNkTlNVZDBUVUpKUjBFeFZXUkZkMFZDTDNkUlNVMUJXVUpCWmpoRFFWRkJkMFJuV1VSV1VqQlFRVkZJTDBKQlVVUkJaMFZIVFVKRlIwRXhWV1JKUVZGTFRVRm5kMEpuV1VWV1VqQm5RVVJCWkVKblRsWklVVFJGUm1kUlZVdEZVVmRwUlN0WlUyRXdObVV3TmtOUFVucFRkbUZYTlhKelZYZElkMWxFVmxJd2FrSkNaM2RHYjBGVlJUWnVlV1J0YkVoUldHcFpjRGd5UldwR1JHRnhMM28ySzFKQmQwNUJXVVJXVWpCbVFrTXdkMHQ2UVhCdlEyVm5TbGxaYW1GSVVqQmpSRzkyVEROQ2NtRlROV3hsUjBaMFkwZDRiRXh1VW14ak0xRjJZMjA1ZG1SRE1XcFpVelZxWTIxM2QwTm5XVWxMYjFwSmVtb3dSVUYzU1VSU2QwRjNVa0ZKWjBOS2RFcERLM0Y2YlhZNVFWUmFZM1pZTW5aWFp6UjRNR0Z4WTFWRWEzVlJkRloyTjBkYWVteG1jVkZEU1VSSFVrcEJURWxqZG1OR2JtNURaa2x6WjIxdGRDODNZVFJJVFRKRlFTdFZXa0ZwUTI1aGVrTnZURmNpWFN3aWVEVjBJMU15TlRZaU9pSmZOM0J5WjNSdmNtZGlVM2d5VjJkMFVqWlJRVVJRYWpkM2FIWXljRXhrZDBSNmR6VmZhV1IxUkcxckluMC5leUpwYzNNaU9pSjFjbTQ2YzJJNmRHVnpkRHBoZFhSb2IzSnBkSGt0WVNJc0luTjFZaUk2SW5WeWJqcHpZanAwWlhOME9tVnVkR2wwZVMxbElpd2lhblJwSWpvaU9UazBaREJpWm1RdE5EQmlNeTAwTkRWaUxXSmhNRGt0TWpVME56YzBNR1E1TlRNMUlpd2ljMkpmZG1WeUlqcDdJbU52Y21VaU9pSXdMakFpZlN3aWMyVnlhV1Z6SWpvaU5qSTBZVEl5TmpjdE1XWTVNUzAwWmpFekxUbGxNMk10TnpVeU1qa3lNMkV5TW1abUlpd2ljSFZ5Y0c5elpTSTZJbk4wWVhSbExXSnlhV1JuWlNJc0ltbGhkQ0k2TVRjNU16TXhPRFF3TUN3aWJtSm1Jam94Tnprek16RTROREF3TENKbGVIQWlPakUzT1RNNU1qTXlNREFzSW1GcGNuTndZV05sSWpwN0ltSnZkVzVrWVhKNVgyMWhjQ0k2SW1KdExURWlMQ0p5WldkcGIyNXpJanBiSWxoQlFVRWlMQ0pZUVVGQ0lpd2lXRUZCUXlKZGZTd2ljMk52Y0dWeklqcGJJbkJ2YzJsMGFXOXVjeUlzSW1sa1pXNTBhV1pwWTJGMGFXOXVJbDBzSW1SbGJHVm5ZV0pzWlNJNmRISjFaU3dpY21WMFpXNTBhVzl1SWpvaWFIUjBjSE02THk5emRHRjBaUzFoTG1WNFlXMXdiR1V1ZEdWemRDOXlkV3hsY3k5eVpYUmxiblJwYjI0aUxDSjFjMlVpT2lKaGFYSWdkSEpoWm1acFl5QnpaWEoyYVdObGN5Sjkud0gtQ0p6dXU2aWxpM1o0R1BSNmVjZ2RVendadWZIYkxZaXg4cFR4RE1xYVpSMWREYzMyNkt1TTBfWk9FQW42SURCTFgzZEEwa3FZbVNsdWhoNnVJa1EiLCJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SW5OaUxXRjFkR2h2Y21sNllYUnBiMjRyYW5kMElpd2llRFZqSWpwYklrMUpTVU54UkVORFFXc3JaMEYzU1VKQlowbERRVTF2ZDBObldVbExiMXBKZW1vd1JVRjNTWGRUZWtWTVRVRnJSMEV4VlVWQ2FFMURWMFZGZUVaVVFWUkNaMDVXUWtGdlRVUkdUakJaV0ZKc1NVVkZaMVpGVmxSV1JFVnNUVU5OUjBFeFZVVkJkM2RqVmtWV1ZGWkRNVkJVYTNoYVNVWk9NRmxZVW14SlJVVm5VMWhPZW1SWGJIVmFlVUpFVVZSQlpVWjNNSGxPYWtWM1RVUkZkMDFFUVhkTlJFSmhSbmN3ZVU1cVJYbE5la0YzVFVSQmQwMUVRbUZOUjBWNFEzcEJTa0puVGxaQ1FWbFVRV3hvUWsxU1ZYZEZkMWxFVmxGUlMwUkJlRlJrUjBZd1dsTkNRa2xHVWtaVk1WRjRSM3BCV2tKblRsWkNRWE5OUld4U1JsVXhVWFJVTURWTlYxTkNSbUp1VW5Ca1NHdG5VbFJGWlUxQ2QwZEJNVlZGUVhkM1ZscFhOVEJoV0ZJMVRGZFZkVnBZYUdoaVdFSnpXbE0xTUZwWVRqQk5SbXQzUlhkWlNFdHZXa2w2YWpCRFFWRlpTVXR2V2tsNmFqQkVRVkZqUkZGblFVVjFjR3hST1dJclJWYzNPVVJhZFVZd1dGVjVZWHBJU0dKbmFYSk9RMVJNWjFkNE9HaEZWbkpWUldkRVQwUldNemh0TkUwMU1rTkhiQ3N2ZEVSNE0yTkRUSHBtUTFwR2VYcFRPVTQ1UjJreGFHRkRNWFZpWVU5RFFWRnpkMmRuUlVoTlFYZEhRVEZWWkVWM1JVSXZkMUZEVFVGQmQwUm5XVVJXVWpCUVFWRklMMEpCVVVSQloyVkJUVUpWUjBFeFZXUktVVkZQVFVGM1IwTnBjMGRCVVZGQ01USnpWVUZSUlhkT1oxbEVWbEl3VWtKRE9IZE1XVmxWWkZoS2RVOXVUbWxQYmxKc1l6TlJObHBYTlRCaFdGSTFURmRYUTBaWFZuVmtSMnd3WlZNeGJFeHRWalJaVnpGM1lrZFZkV1JIVm5wa1JFRm1RbWRPVmtoVFFVVkhSRUZYVFVGclIwSjVjMkpGUVVWQ1FVRkpkME5SV1VoTGVITlJRVkZGUVVKVVFUTkNaMDVXU0ZJNFJVMUVRWFZOUTNsblMzRkJiMmhwV205a1NGSjNUMms0ZG1OSGRIQk1iVlkwV1ZjeGQySkhWWFZrUjFaNlpFTTVlbVJIUmpCYVV6Rm9URmRPYUV4dFRubGlSRUZrUW1kT1ZraFJORVZHWjFGVlMzaFNhM05KYWxnNWEwTk1Ua3RFT0ZGd1NuVnhiVzQwUm5aamQwaDNXVVJXVWpCcVFrSm5kMFp2UVZWTFJWRlhhVVVyV1ZOaE1EWmxNRFpEVDFKNlUzWmhWelZ5YzFWM1EyZFpTVXR2V2tsNmFqQkZRWGRKUkZKM1FYZFNRVWxuWldsR1ptUkxiMEY0UTIxTWNUUmhSRk52UkhCVVZHRjFOSGRLVDJ4WlVXY3lUV1o0V0hsVE4wdHVWVU5KUW5GdFp6WmpkbHByU1hoc0x6aFFURWxSY3pKTVREUXpSaTl6VjB0VU5rODBOM0Y1TlhkcFIyZFpMeUlzSWsxSlNVTlFSRU5EUVdWUFowRjNTVUpCWjBsQ1FXcEJTMEpuWjNGb2EycFBVRkZSUkVGcVFsTk5VWE4zUTFGWlJGWlJVVWRGZDBwWlYwUkZZVTFDWjBkQk1WVkZRMmQzVWxVelVtaGtSMVZuVVc1S2NGcEhaR3hKUmxKR1ZURlJlRXA2UVd4Q1owNVdRa0ZOVFVoc1VrWlZNVkYwVkRBMVRWZFRRbFJrUjBZd1dsTkNRMk50Ykd0YU1sVm5WVzA1ZG1SRFFrUlJWRUZsUm5jd2VVNXFRWGhOUkVWM1RVUkJkMDFFUW1GR2R6QjVUMVJCZUUxRVJYZE5SRUYzVFVSQ1lVMUZjM2hEZWtGS1FtZE9Wa0pCV1ZSQmJHaENUVkpWZDBWM1dVUldVVkZMUkVGNFZHUkhSakJhVTBKQ1NVWlNSbFV4VVhoS1ZFRnFRbWRPVmtKQlRVMUlSbEpHVlRGUmRGUXdOVTFYVTBKVVpFZEdNRnBUUWtKSlJXeDZZek5XY0dKdFkyZFJNRVYzVjFSQlZFSm5ZM0ZvYTJwUFVGRkpRa0puWjNGb2EycFBVRkZOUWtKM1RrTkJRVk5WWjNGQ2JFeFhTQzlNUWxoR2NYWldVMlEwYkRoTE4zTmtlRFZoVVROU2FrOWliMmxITldWd1UybzVMMnczUkZGdk5FRnlXVFZKVlVKcFVrWk9SMEZ2WjAwdlZHMHJZbU52VVVWU2NYQnNOazVrV1hSSmJ6UkhkMDFKUjNSTlFrbEhRVEZWWkVWM1JVSXZkMUZKVFVGWlFrRm1PRU5CVVVGM1JHZFpSRlpTTUZCQlVVZ3ZRa0ZSUkVGblJVZE5Ra1ZIUVRGVlpFbEJVVXROUVdkM1FtZFpSVlpTTUdkQlJFRmtRbWRPVmtoUk5FVkdaMUZWUzBWUlYybEZLMWxUWVRBMlpUQTJRMDlTZWxOMllWYzFjbk5WZDBoM1dVUldVakJxUWtKbmQwWnZRVlZGTm01NVpHMXNTRkZZYWxsd09ESkZha1pFWVhFdmVqWXJVa0YzVGtGWlJGWlNNR1pDUXpCM1MzcEJjRzlEWldkS1dWbHFZVWhTTUdORWIzWk1NMEp5WVZNMWJHVkhSblJqUjNoc1RHNVNiR016VVhaamJUbDJaRU14YWxsVE5XcGpiWGQzUTJkWlNVdHZXa2w2YWpCRlFYZEpSRkozUVhkU1FVbG5RMHAwU2tNcmNYcHRkamxCVkZwamRsZ3lkbGRuTkhnd1lYRmpWVVJyZFZGMFZuWTNSMXA2YkdaeFVVTkpSRWRTU2tGTVNXTjJZMFp1YmtObVNYTm5iVzEwTHpkaE5FaE5Na1ZCSzFWYVFXbERibUY2UTI5TVZ5SmRMQ0o0TlhRalV6STFOaUk2SW1sSWFEUlBNVVE1TkRVeE0xOXdaMlJQVWpWdmRFVlhXVmhDZVZOb05HaHFkVEZzZUc5QlNYaGhjVGdpZlEuZXlKcGMzTWlPaUoxY200NmMySTZkR1Z6ZERwbGJuUnBkSGt0WlNJc0luTjFZaUk2SW5WeWJqcHpZanAwWlhOME9tTnNhV1Z1ZEMxMklpd2lhblJwSWpvaVlUQTFNalUwWmpndFkyWTFaUzAwTkdZeUxUa3dOVEF0TURjek9UWXhaV0V5WXprMElpd2ljMkpmZG1WeUlqcDdJbU52Y21VaU9pSXdMakFpZlN3aWMyVnlhV1Z6SWpvaU5ETTNOemRoT0RRdFpHWXpNQzAwTlRCakxUbGxaall0TWpGbE0yRmxZVGMzT0dJd0lpd2ljR0Z5Wlc1MElqb2lOakkwWVRJeU5qY3RNV1k1TVMwMFpqRXpMVGxsTTJNdE56VXlNamt5TTJFeU1tWm1JaXdpY0hWeWNHOXpaU0k2SW5OMFlYUmxMV0p5YVdSblpTSXNJbWxoZENJNk1UYzVNalUwTURnd01Dd2libUptSWpveE56a3lOVFF3T0RBd0xDSmxlSEFpT2pFM09UVXhNekk0TURBc0ltRnBjbk53WVdObElqcDdJbUp2ZFc1a1lYSjVYMjFoY0NJNkltSnRMVEVpTENKeVpXZHBiMjV6SWpwYklsaEJRVUVpTENKWVFVRkNJbDE5TENKelkyOXdaWE1pT2xzaWNHOXphWFJwYjI1eklsMTkuNVZKZDltcVdlVThqTXBTQV9wdFcxakFqWGNocGl3Z21qMjZ4bFYyWnN5TENlWUpOTnBPYlJZYWMyb2V1VV9xUkM2VEdIMGpsVjZFdDgzTEF3MkgtVEEiXSwicXVlcnkiOnsiYXJlYXMiOlt7InJlZ2lvbiI6IlhBQUEifV0sImJvdW5kYXJ5X21hcCI6ImJtLTEiLCJjb250ZW50Ijp7InBvc2l0aW9ucyI6dHJ1ZSwiY29vcGVyYXRpdmVfYXJlYXMiOnRydWV9fX0.Ox1TMSrPuAMcIbLiDgBffI59f1mTpRJ8snx-MsvLBVqM3p6-jZGlHvvFVTkCutt_Eh8OE4bIOVjBndqWEtFc5A"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-025",
+      "title": "A request whose x5c is not base64 is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-5101",
+        "SB-5614",
+        "SB-0134"
+      ],
+      "basis": "SB-5101 and SB-5614: a header whose `x5c` is not the standard base64 of a DER certificate (here a string with characters outside the alphabet) fails the header schema and is 400 malformed at gate 2, unsigned (SB-0622), before any certificate is looked at; decision 0048, point 1.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "x5c": [
+            "***not-base64***"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-026",
+      "title": "A request whose header has no x5t#S256 is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-5101",
+        "SB-5614",
+        "SB-0136"
+      ],
+      "basis": "SB-5101 and SB-5614: a header whose `x5t#S256` is missing fails the header schema and is 400 malformed at gate 2, unsigned (SB-0622), before any certificate is looked at; decision 0048, point 1. The compact JWS is Client V’s request with `x5t#S256` left out of its header, given whole because the generator can only set header members.",
+      "context": "base",
+      "request": {
+        "raw": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWFyZWEtcXVlcnkrand0IiwieDVjIjpbIk1JSUNxVENDQWsrZ0F3SUJBZ0lDQU1zd0NnWUlLb1pJemowRUF3SXdTekVMTUFrR0ExVUVCaE1DV0VFeEZUQVRCZ05WQkFvTURGTjBZWFJsSUVFZ1ZFVlRWREVsTUNNR0ExVUVBd3djVkVWVFZDMVBUa3haSUZOMFlYUmxJRUVnU1hOemRXbHVaeUJEUVRBZUZ3MHlOakV3TURFd01EQXdNREJhRncweU5qRXlNekF3TURBd01EQmFNR0V4Q3pBSkJnTlZCQVlUQWxoQk1SVXdFd1lEVlFRS0RBeFRkR0YwWlNCQklGUkZVMVF4R3pBWkJnTlZCQXNNRWxSRlUxUXRUMDVNV1NCRGJHbGxiblFnVmpFZU1Cd0dBMVVFQXd3VlkyeHBaVzUwTFhZdVpYaGhiWEJzWlM1MFpYTjBNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVDRmt5ZENVN2dRK2NiY2JOR1lZSFB1cm8wdk81MGpnZENHdERuRnh2VEIvcG41MVdrV2JHYkhrVlYwV2k3cXd5WGpXV25ialI2cWRGZVNxZEFya2NnNk9DQVFzd2dnRUhNQXdHQTFVZEV3RUIvd1FDTUFBd0RnWURWUjBQQVFIL0JBUURBZ2VBTUJVR0ExVWRKUVFPTUF3R0Npc0dBUVFCMTJzVUFRRXdOZ1lEVlIwUkJDOHdMWVlVZFhKdU9uTmlPblJsYzNRNlkyeHBaVzUwTFhhQ0ZXTnNhV1Z1ZEMxMkxtVjRZVzF3YkdVdWRHVnpkREFmQmdOVkhTQUVHREFXTUFrR0J5c2JFQUVCQUFJd0NRWUhLeHNRQVFFQUJUQTNCZ05WSFI4RU1EQXVNQ3lnS3FBb2hpWm9kSFJ3T2k4dmNHdHBMbVY0WVcxd2JHVXVkR1Z6ZEM5emRHRjBaUzFoTFdOaExtTnliREFkQmdOVkhRNEVGZ1FVM1p2dmQxSzFYS0hJeWZCWDZvL3RTZlNCTGNjd0h3WURWUjBqQkJnd0ZvQVVLRVFXaUUrWVNhMDZlMDZDT1J6U3ZhVzVyc1V3Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUloQUpxeXhtZlZhdmV6cXhqWFZYNnByOHVuRklqVlkxbjJ0azFwZDljYmxrQlVBaUIyekQvbFVFN2ZEelpHRzAxelM0TzFFZWNERjMxQ2U4V1ozZ0tQYTZSVm5RPT0iLCJNSUlDUERDQ0FlT2dBd0lCQWdJQkFqQUtCZ2dxaGtqT1BRUURBakJTTVFzd0NRWURWUVFHRXdKWVdERWFNQmdHQTFVRUNnd1JVM1JoZEdVZ1FuSnBaR2RsSUZSRlUxUXhKekFsQmdOVkJBTU1IbFJGVTFRdFQwNU1XU0JUZEdGMFpTQkNjbWxrWjJVZ1VtOXZkQ0JEUVRBZUZ3MHlOakF4TURFd01EQXdNREJhRncweU9UQXhNREV3TURBd01EQmFNRXN4Q3pBSkJnTlZCQVlUQWxoQk1SVXdFd1lEVlFRS0RBeFRkR0YwWlNCQklGUkZVMVF4SlRBakJnTlZCQU1NSEZSRlUxUXRUMDVNV1NCVGRHRjBaU0JCSUVsemMzVnBibWNnUTBFd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFTVWdxQmxMV0gvTEJYRnF2VlNkNGw4SzdzZHg1YVEzUmpPYm9pRzVlcFNqOS9sN0RRbzRBclk1SVVCaVJGTkdBb2dNL1RtK2Jjb1FFUnFwbDZOZFl0SW80R3dNSUd0TUJJR0ExVWRFd0VCL3dRSU1BWUJBZjhDQVFBd0RnWURWUjBQQVFIL0JBUURBZ0VHTUJFR0ExVWRJQVFLTUFnd0JnWUVWUjBnQURBZEJnTlZIUTRFRmdRVUtFUVdpRStZU2EwNmUwNkNPUnpTdmFXNXJzVXdId1lEVlIwakJCZ3dGb0FVRTZueWRtbEhRWGpZcDgyRWpGRGFxL3o2K1JBd05BWURWUjBmQkMwd0t6QXBvQ2VnSllZamFIUjBjRG92TDNCcmFTNWxlR0Z0Y0d4bExuUmxjM1F2Y205dmRDMWpZUzVqY213d0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ0NKdEpDK3F6bXY5QVRaY3ZYMnZXZzR4MGFxY1VEa3VRdFZ2N0daemxmcVFDSURHUkpBTEljdmNGbm5DZklzZ21tdC83YTRITTJFQStVWkFpQ25hekNvTFciXX0.eyJpc3MiOiJ1cm46c2I6dGVzdDpjbGllbnQtdiIsImF1ZCI6InVybjpzYjp0ZXN0Om9pcy14IiwiaWF0IjoxNzkzNjI4MDAwLCJleHAiOjE3OTM2MjgwMzAsImp0aSI6Ijk4M2RiNDIwLWY4NjEtNDE4NS1hNjc0LTQxMWQxZDg0NzhkZiIsInNiX3ZlciI6eyJjb3JlIjoiMC4wIn0sImF1dGhvcml6YXRpb25zIjpbImV5SmhiR2NpT2lKRlV6STFOaUlzSW5SNWNDSTZJbk5pTFdGMWRHaHZjbWw2WVhScGIyNHJhbmQwSWl3aWVEVmpJanBiSWsxSlNVTjBSRU5EUVd4MVowRjNTVUpCWjBsRFFVMXJkME5uV1VsTGIxcEplbW93UlVGM1NYZFRla1ZNVFVGclIwRXhWVVZDYUUxRFYwVkZlRVpVUVZSQ1owNVdRa0Z2VFVSR1RqQlpXRkpzU1VWRloxWkZWbFJXUkVWc1RVTk5SMEV4VlVWQmQzZGpWa1ZXVkZaRE1WQlVhM2hhU1VaT01GbFlVbXhKUlVWblUxaE9lbVJYYkhWYWVVSkVVVlJCWlVaM01IbE9ha1YzVFVSRmQwMUVRWGROUkVKaFJuY3dlVTVxUlhsTmVrRjNUVVJCZDAxRVFtRk5SMk40UTNwQlNrSm5UbFpDUVZsVVFXeG9RazFTVlhkRmQxbEVWbEZSUzBSQmVGUmtSMFl3V2xOQ1FrbEdVa1pWTVZGNFNHcEJZMEpuVGxaQ1FYTk5SbFpTUmxVeFVYUlVNRFZOVjFOQ1FtUllVbTlpTTBwd1pFaHJaMUZVUldoTlFqaEhRVEZWUlVGM2QxbFpXRll3WVVjNWVXRllValZNVjBWMVdsaG9hR0pZUW5OYVV6VXdXbGhPTUUxR2EzZEZkMWxJUzI5YVNYcHFNRU5CVVZsSlMyOWFTWHBxTUVSQlVXTkVVV2RCUlVOVFJWTmxUa2hzV20xT2JURTNTVkJCTTBrdldYZG1jRXBYWkRKWWVHSlhlbFZJWXprM05FWk5iazQxZUZwQ2VFMWFlR1JzTDA1eVlsazRkVVpQVm5RclJVTm1lSHB5ZEdKcVZsTk9VVnBLTUhkelNXRmhUME5CVWtWM1oyZEZUazFCZDBkQk1WVmtSWGRGUWk5M1VVTk5RVUYzUkdkWlJGWlNNRkJCVVVndlFrRlJSRUZuWlVGTlFsVkhRVEZWWkVwUlVVOU5RWGRIUTJselIwRlJVVUl4TW5OVlFWRkZkMUJCV1VSV1VqQlNRa1JWZDAwMFdWaGtXRXAxVDI1T2FVOXVVbXhqTTFFMldWaFdNR0ZIT1hsaFdGSTFURmRIUTBkSFJqRmtSMmgyWTIxc01HVlRNV2hNYlZZMFdWY3hkMkpIVlhWa1IxWjZaRVJCWmtKblRsWklVMEZGUjBSQlYwMUJhMGRDZVhOaVJVRkZRa0ZCU1hkRFVWbElTM2h6VVVGUlJVRkNWRUV6UW1kT1ZraFNPRVZOUkVGMVRVTjVaMHR4UVc5b2FWcHZaRWhTZDA5cE9IWmpSM1J3VEcxV05GbFhNWGRpUjFWMVpFZFdlbVJET1hwa1IwWXdXbE14YUV4WFRtaE1iVTU1WWtSQlpFSm5UbFpJVVRSRlJtZFJWVUp3YkhoTlpGZ3JTMWhqZHpsa2R6Y3dPVTVuVUdKU2R6QkRZM2RJZDFsRVZsSXdha0pDWjNkR2IwRlZTMFZSVjJsRksxbFRZVEEyWlRBMlEwOVNlbE4yWVZjMWNuTlZkME5uV1VsTGIxcEplbW93UlVGM1NVUlNkMEYzVWtGSloxaHdZWGN2VFZSTlNUWlRURWQzZWpSa1FrWnBPRVV6ZDJ0UWJ5OTRaVTByZUdRNGFpOHdhVkl3UjJ0RFNVSTVUM3B4T1VwRFZVVlJkMmhEWmpWTmVtNUVaVEJtU0ZoMFEzUlFWMkpHVlVOc05UaE1VRzFETXpjaUxDSk5TVWxEVUVSRFEwRmxUMmRCZDBsQ1FXZEpRa0ZxUVV0Q1oyZHhhR3RxVDFCUlVVUkJha0pUVFZGemQwTlJXVVJXVVZGSFJYZEtXVmRFUldGTlFtZEhRVEZWUlVObmQxSlZNMUpvWkVkVloxRnVTbkJhUjJSc1NVWlNSbFV4VVhoS2VrRnNRbWRPVmtKQlRVMUliRkpHVlRGUmRGUXdOVTFYVTBKVVpFZEdNRnBUUWtOamJXeHJXakpWWjFWdE9YWmtRMEpFVVZSQlpVWjNNSGxPYWtGNFRVUkZkMDFFUVhkTlJFSmhSbmN3ZVU5VVFYaE5SRVYzVFVSQmQwMUVRbUZOUlhONFEzcEJTa0puVGxaQ1FWbFVRV3hvUWsxU1ZYZEZkMWxFVmxGUlMwUkJlRlJrUjBZd1dsTkNRa2xHVWtaVk1WRjRTbFJCYWtKblRsWkNRVTFOU0VaU1JsVXhVWFJVTURWTlYxTkNWR1JIUmpCYVUwSkNTVVZzZW1NelZuQmliV05uVVRCRmQxZFVRVlJDWjJOeGFHdHFUMUJSU1VKQ1oyZHhhR3RxVDFCUlRVSkNkMDVEUVVGVFZXZHhRbXhNVjBndlRFSllSbkYyVmxOa05HdzRTemR6WkhnMVlWRXpVbXBQWW05cFJ6VmxjRk5xT1M5c04wUlJielJCY2xrMVNWVkNhVkpHVGtkQmIyZE5MMVJ0SzJKamIxRkZVbkZ3YkRaT1pGbDBTVzgwUjNkTlNVZDBUVUpKUjBFeFZXUkZkMFZDTDNkUlNVMUJXVUpCWmpoRFFWRkJkMFJuV1VSV1VqQlFRVkZJTDBKQlVVUkJaMFZIVFVKRlIwRXhWV1JKUVZGTFRVRm5kMEpuV1VWV1VqQm5RVVJCWkVKblRsWklVVFJGUm1kUlZVdEZVVmRwUlN0WlUyRXdObVV3TmtOUFVucFRkbUZYTlhKelZYZElkMWxFVmxJd2FrSkNaM2RHYjBGVlJUWnVlV1J0YkVoUldHcFpjRGd5UldwR1JHRnhMM28ySzFKQmQwNUJXVVJXVWpCbVFrTXdkMHQ2UVhCdlEyVm5TbGxaYW1GSVVqQmpSRzkyVEROQ2NtRlROV3hsUjBaMFkwZDRiRXh1VW14ak0xRjJZMjA1ZG1SRE1XcFpVelZxWTIxM2QwTm5XVWxMYjFwSmVtb3dSVUYzU1VSU2QwRjNVa0ZKWjBOS2RFcERLM0Y2YlhZNVFWUmFZM1pZTW5aWFp6UjRNR0Z4WTFWRWEzVlJkRloyTjBkYWVteG1jVkZEU1VSSFVrcEJURWxqZG1OR2JtNURaa2x6WjIxdGRDODNZVFJJVFRKRlFTdFZXa0ZwUTI1aGVrTnZURmNpWFN3aWVEVjBJMU15TlRZaU9pSmZOM0J5WjNSdmNtZGlVM2d5VjJkMFVqWlJRVVJRYWpkM2FIWXljRXhrZDBSNmR6VmZhV1IxUkcxckluMC5leUpwYzNNaU9pSjFjbTQ2YzJJNmRHVnpkRHBoZFhSb2IzSnBkSGt0WVNJc0luTjFZaUk2SW5WeWJqcHpZanAwWlhOME9tVnVkR2wwZVMxbElpd2lhblJwSWpvaU9UazBaREJpWm1RdE5EQmlNeTAwTkRWaUxXSmhNRGt0TWpVME56YzBNR1E1TlRNMUlpd2ljMkpmZG1WeUlqcDdJbU52Y21VaU9pSXdMakFpZlN3aWMyVnlhV1Z6SWpvaU5qSTBZVEl5TmpjdE1XWTVNUzAwWmpFekxUbGxNMk10TnpVeU1qa3lNMkV5TW1abUlpd2ljSFZ5Y0c5elpTSTZJbk4wWVhSbExXSnlhV1JuWlNJc0ltbGhkQ0k2TVRjNU16TXhPRFF3TUN3aWJtSm1Jam94Tnprek16RTROREF3TENKbGVIQWlPakUzT1RNNU1qTXlNREFzSW1GcGNuTndZV05sSWpwN0ltSnZkVzVrWVhKNVgyMWhjQ0k2SW1KdExURWlMQ0p5WldkcGIyNXpJanBiSWxoQlFVRWlMQ0pZUVVGQ0lpd2lXRUZCUXlKZGZTd2ljMk52Y0dWeklqcGJJbkJ2YzJsMGFXOXVjeUlzSW1sa1pXNTBhV1pwWTJGMGFXOXVJbDBzSW1SbGJHVm5ZV0pzWlNJNmRISjFaU3dpY21WMFpXNTBhVzl1SWpvaWFIUjBjSE02THk5emRHRjBaUzFoTG1WNFlXMXdiR1V1ZEdWemRDOXlkV3hsY3k5eVpYUmxiblJwYjI0aUxDSjFjMlVpT2lKaGFYSWdkSEpoWm1acFl5QnpaWEoyYVdObGN5Sjkud0gtQ0p6dXU2aWxpM1o0R1BSNmVjZ2RVendadWZIYkxZaXg4cFR4RE1xYVpSMWREYzMyNkt1TTBfWk9FQW42SURCTFgzZEEwa3FZbVNsdWhoNnVJa1EiLCJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SW5OaUxXRjFkR2h2Y21sNllYUnBiMjRyYW5kMElpd2llRFZqSWpwYklrMUpTVU54UkVORFFXc3JaMEYzU1VKQlowbERRVTF2ZDBObldVbExiMXBKZW1vd1JVRjNTWGRUZWtWTVRVRnJSMEV4VlVWQ2FFMURWMFZGZUVaVVFWUkNaMDVXUWtGdlRVUkdUakJaV0ZKc1NVVkZaMVpGVmxSV1JFVnNUVU5OUjBFeFZVVkJkM2RqVmtWV1ZGWkRNVkJVYTNoYVNVWk9NRmxZVW14SlJVVm5VMWhPZW1SWGJIVmFlVUpFVVZSQlpVWjNNSGxPYWtWM1RVUkZkMDFFUVhkTlJFSmhSbmN3ZVU1cVJYbE5la0YzVFVSQmQwMUVRbUZOUjBWNFEzcEJTa0puVGxaQ1FWbFVRV3hvUWsxU1ZYZEZkMWxFVmxGUlMwUkJlRlJrUjBZd1dsTkNRa2xHVWtaVk1WRjRSM3BCV2tKblRsWkNRWE5OUld4U1JsVXhVWFJVTURWTlYxTkNSbUp1VW5Ca1NHdG5VbFJGWlUxQ2QwZEJNVlZGUVhkM1ZscFhOVEJoV0ZJMVRGZFZkVnBZYUdoaVdFSnpXbE0xTUZwWVRqQk5SbXQzUlhkWlNFdHZXa2w2YWpCRFFWRlpTVXR2V2tsNmFqQkVRVkZqUkZGblFVVjFjR3hST1dJclJWYzNPVVJhZFVZd1dGVjVZWHBJU0dKbmFYSk9RMVJNWjFkNE9HaEZWbkpWUldkRVQwUldNemh0TkUwMU1rTkhiQ3N2ZEVSNE0yTkRUSHBtUTFwR2VYcFRPVTQ1UjJreGFHRkRNWFZpWVU5RFFWRnpkMmRuUlVoTlFYZEhRVEZWWkVWM1JVSXZkMUZEVFVGQmQwUm5XVVJXVWpCUVFWRklMMEpCVVVSQloyVkJUVUpWUjBFeFZXUktVVkZQVFVGM1IwTnBjMGRCVVZGQ01USnpWVUZSUlhkT1oxbEVWbEl3VWtKRE9IZE1XVmxWWkZoS2RVOXVUbWxQYmxKc1l6TlJObHBYTlRCaFdGSTFURmRYUTBaWFZuVmtSMnd3WlZNeGJFeHRWalJaVnpGM1lrZFZkV1JIVm5wa1JFRm1RbWRPVmtoVFFVVkhSRUZYVFVGclIwSjVjMkpGUVVWQ1FVRkpkME5SV1VoTGVITlJRVkZGUVVKVVFUTkNaMDVXU0ZJNFJVMUVRWFZOUTNsblMzRkJiMmhwV205a1NGSjNUMms0ZG1OSGRIQk1iVlkwV1ZjeGQySkhWWFZrUjFaNlpFTTVlbVJIUmpCYVV6Rm9URmRPYUV4dFRubGlSRUZrUW1kT1ZraFJORVZHWjFGVlMzaFNhM05KYWxnNWEwTk1Ua3RFT0ZGd1NuVnhiVzQwUm5aamQwaDNXVVJXVWpCcVFrSm5kMFp2UVZWTFJWRlhhVVVyV1ZOaE1EWmxNRFpEVDFKNlUzWmhWelZ5YzFWM1EyZFpTVXR2V2tsNmFqQkZRWGRKUkZKM1FYZFNRVWxuWldsR1ptUkxiMEY0UTIxTWNUUmhSRk52UkhCVVZHRjFOSGRLVDJ4WlVXY3lUV1o0V0hsVE4wdHVWVU5KUW5GdFp6WmpkbHByU1hoc0x6aFFURWxSY3pKTVREUXpSaTl6VjB0VU5rODBOM0Y1TlhkcFIyZFpMeUlzSWsxSlNVTlFSRU5EUVdWUFowRjNTVUpCWjBsQ1FXcEJTMEpuWjNGb2EycFBVRkZSUkVGcVFsTk5VWE4zUTFGWlJGWlJVVWRGZDBwWlYwUkZZVTFDWjBkQk1WVkZRMmQzVWxVelVtaGtSMVZuVVc1S2NGcEhaR3hKUmxKR1ZURlJlRXA2UVd4Q1owNVdRa0ZOVFVoc1VrWlZNVkYwVkRBMVRWZFRRbFJrUjBZd1dsTkNRMk50Ykd0YU1sVm5WVzA1ZG1SRFFrUlJWRUZsUm5jd2VVNXFRWGhOUkVWM1RVUkJkMDFFUW1GR2R6QjVUMVJCZUUxRVJYZE5SRUYzVFVSQ1lVMUZjM2hEZWtGS1FtZE9Wa0pCV1ZSQmJHaENUVkpWZDBWM1dVUldVVkZMUkVGNFZHUkhSakJhVTBKQ1NVWlNSbFV4VVhoS1ZFRnFRbWRPVmtKQlRVMUlSbEpHVlRGUmRGUXdOVTFYVTBKVVpFZEdNRnBUUWtKSlJXeDZZek5XY0dKdFkyZFJNRVYzVjFSQlZFSm5ZM0ZvYTJwUFVGRkpRa0puWjNGb2EycFBVRkZOUWtKM1RrTkJRVk5WWjNGQ2JFeFhTQzlNUWxoR2NYWldVMlEwYkRoTE4zTmtlRFZoVVROU2FrOWliMmxITldWd1UybzVMMnczUkZGdk5FRnlXVFZKVlVKcFVrWk9SMEZ2WjAwdlZHMHJZbU52VVVWU2NYQnNOazVrV1hSSmJ6UkhkMDFKUjNSTlFrbEhRVEZWWkVWM1JVSXZkMUZKVFVGWlFrRm1PRU5CVVVGM1JHZFpSRlpTTUZCQlVVZ3ZRa0ZSUkVGblJVZE5Ra1ZIUVRGVlpFbEJVVXROUVdkM1FtZFpSVlpTTUdkQlJFRmtRbWRPVmtoUk5FVkdaMUZWUzBWUlYybEZLMWxUWVRBMlpUQTJRMDlTZWxOMllWYzFjbk5WZDBoM1dVUldVakJxUWtKbmQwWnZRVlZGTm01NVpHMXNTRkZZYWxsd09ESkZha1pFWVhFdmVqWXJVa0YzVGtGWlJGWlNNR1pDUXpCM1MzcEJjRzlEWldkS1dWbHFZVWhTTUdORWIzWk1NMEp5WVZNMWJHVkhSblJqUjNoc1RHNVNiR016VVhaamJUbDJaRU14YWxsVE5XcGpiWGQzUTJkWlNVdHZXa2w2YWpCRlFYZEpSRkozUVhkU1FVbG5RMHAwU2tNcmNYcHRkamxCVkZwamRsZ3lkbGRuTkhnd1lYRmpWVVJyZFZGMFZuWTNSMXA2YkdaeFVVTkpSRWRTU2tGTVNXTjJZMFp1YmtObVNYTm5iVzEwTHpkaE5FaE5Na1ZCSzFWYVFXbERibUY2UTI5TVZ5SmRMQ0o0TlhRalV6STFOaUk2SW1sSWFEUlBNVVE1TkRVeE0xOXdaMlJQVWpWdmRFVlhXVmhDZVZOb05HaHFkVEZzZUc5QlNYaGhjVGdpZlEuZXlKcGMzTWlPaUoxY200NmMySTZkR1Z6ZERwbGJuUnBkSGt0WlNJc0luTjFZaUk2SW5WeWJqcHpZanAwWlhOME9tTnNhV1Z1ZEMxMklpd2lhblJwSWpvaVlUQTFNalUwWmpndFkyWTFaUzAwTkdZeUxUa3dOVEF0TURjek9UWXhaV0V5WXprMElpd2ljMkpmZG1WeUlqcDdJbU52Y21VaU9pSXdMakFpZlN3aWMyVnlhV1Z6SWpvaU5ETTNOemRoT0RRdFpHWXpNQzAwTlRCakxUbGxaall0TWpGbE0yRmxZVGMzT0dJd0lpd2ljR0Z5Wlc1MElqb2lOakkwWVRJeU5qY3RNV1k1TVMwMFpqRXpMVGxsTTJNdE56VXlNamt5TTJFeU1tWm1JaXdpY0hWeWNHOXpaU0k2SW5OMFlYUmxMV0p5YVdSblpTSXNJbWxoZENJNk1UYzVNalUwTURnd01Dd2libUptSWpveE56a3lOVFF3T0RBd0xDSmxlSEFpT2pFM09UVXhNekk0TURBc0ltRnBjbk53WVdObElqcDdJbUp2ZFc1a1lYSjVYMjFoY0NJNkltSnRMVEVpTENKeVpXZHBiMjV6SWpwYklsaEJRVUVpTENKWVFVRkNJbDE5TENKelkyOXdaWE1pT2xzaWNHOXphWFJwYjI1eklsMTkuNVZKZDltcVdlVThqTXBTQV9wdFcxakFqWGNocGl3Z21qMjZ4bFYyWnN5TENlWUpOTnBPYlJZYWMyb2V1VV9xUkM2VEdIMGpsVjZFdDgzTEF3MkgtVEEiXSwicXVlcnkiOnsiYXJlYXMiOlt7InJlZ2lvbiI6IlhBQUEifV0sImJvdW5kYXJ5X21hcCI6ImJtLTEiLCJjb250ZW50Ijp7InBvc2l0aW9ucyI6dHJ1ZSwiY29vcGVyYXRpdmVfYXJlYXMiOnRydWV9fX0.W7guFF2liP93fLL1AYRmXi_QVC1aUhxuNaeilesAwEi_YEXwHnGET42qaKkntiJ_TEzgiXjGaYNFceWllPtNAg"
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-027",
+      "title": "A request whose x5t#S256 is not a thumbprint is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-5101",
+        "SB-5614",
+        "SB-0136"
+      ],
+      "basis": "SB-5101 and SB-5614: a header whose `x5t#S256` is not an unpadded base64url SHA-256 (here a short string) fails the header schema and is 400 malformed at gate 2, unsigned (SB-0622), before any certificate is looked at; decision 0048, point 1. A thumbprint that is well formed but not the first certificate’s is TV-ENV-012: 401 at gate 4.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "header": {
+          "x5t#S256": "not-a-thumbprint"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-028",
+      "title": "Client: an answer whose x5t#S256 is not a thumbprint is discarded as malformed, not as a bad signature",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-5615",
+        "SB-0697",
+        "SB-0930"
+      ],
+      "basis": "SB-5615: a header that fails its schema, a certificate member badly encoded included, makes the answer not the message expected: discarded with the fault report malformed (section 9’s table); a thumbprint that is well formed but does not match is TV-ENV-004, signature-invalid.",
+      "context": "answer",
+      "request": {
+        "base": "q-xaaa"
+      },
+      "response": {
+        "base": "a-f1",
+        "header": {
+          "x5t#S256": "not-a-thumbprint"
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": "malformed"
+      }
+    },
+    {
+      "id": "TV-ENV-029",
+      "title": "A request whose claims carry `aud` twice, the OIS’s own ID first, is malformed, at gate 2, whichever value is read",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-5102",
+        "SB-0628",
+        "SB-0622"
+      ],
+      "basis": "SB-5102: one JSON object of the claims that holds a member name twice is refused as malformed rather than read with one of its two values, though the first is the OIS’s own ID and the signature is valid over those bytes; SB-0628 and SB-0622: 400 malformed at gate 2, unsigned, class Fix (section 9’s table).",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "duplicate": {
+          "in": "claims",
+          "path": "aud",
+          "value": "urn:sb:test:ois-y"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-030",
+      "title": "A request whose header carries `alg` twice, ES256 both times, is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-5102",
+        "SB-0628",
+        "SB-0622"
+      ],
+      "basis": "SB-5102: a header that holds a member name twice is refused, though the two values are equal and the signature is valid over those bytes; SB-0628 and SB-0622: 400 malformed at gate 2, unsigned, class Fix.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "duplicate": {
+          "in": "header",
+          "path": "alg",
+          "value": "ES256"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-031",
+      "title": "A request whose `query` object carries `boundary_map` twice is malformed, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-5102",
+        "SB-0628",
+        "SB-0622"
+      ],
+      "basis": "SB-5102: the rule holds at any depth, so an object one level down (`query`) that holds a member name twice is refused as malformed, though bm-1 and bm-0 are both versions the OIS configured; SB-0628 and SB-0622: 400 malformed at gate 2, unsigned, class Fix.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "duplicate": {
+          "in": "claims",
+          "path": "query.boundary_map",
+          "value": "bm-0"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    },
+    {
+      "id": "TV-ENV-032",
+      "title": "A request whose delegation carries `sub` twice, Client V’s ID second, is refused credential-invalid, the delegation malformed, at gate 7",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-5102",
+        "SB-0341",
+        "SB-0653"
+      ],
+      "basis": "SB-0341 with SB-5102: an authorization whose claims hold a member name twice is not accepted and gets the sub-reason `malformed`, whichever value is read: the delegation names Client W first and Client V, the request’s signer, second, and the signature is valid over those bytes, so reading the last value would make a valid chain C1, D1; the request itself is well formed, so it passes gate 2; SB-0653: no valid chain is left (C1 alone is a credential to Entity E, not to Client V), so a signed 403 credential-invalid at gate 7, class Stop (section 9’s table). `rejected`: SB-5102 reads nothing from the delegation, its `jti` included, so its entry holds its index (1) and the sub-reason `malformed` and no `jti`; C1 passes its own checks and is in no valid chain that ends at Client V (its subject is Entity E), so SB-0351 gives it `wrong-subject`, named by its `jti`.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "authorizations": [
+            "$jws:C1",
+            "$jws:env-d1-sub-twice"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 403,
+        "code": "credential-invalid",
+        "signed": true,
+        "class": "stop",
+        "gate": 7,
+        "rejected": [
+          {
+            "index": 0,
+            "jti": "$jti:C1",
+            "reason": "wrong-subject"
+          },
+          {
+            "index": 1,
+            "reason": "malformed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TV-ENV-033",
+      "title": "Client: an answer whose claims carry `iss` twice is discarded, and nothing is read from it, its `jti` included: no fault report",
+      "role": "client",
+      "kind": "area-answer",
+      "covers": [
+        "SB-5102",
+        "SB-5615",
+        "SB-0697"
+      ],
+      "basis": "SB-5102: claims that hold a member name twice are refused as the message is read, and nothing is read from it, its `jti` included, though the signature is valid over those bytes; SB-5615: it is not the message expected, so it is discarded; SB-0697: a report names the answer by its `jti`, which cannot be read, so there is nothing to name and the client only logs the rejection (SB-0933): `\"fault_report\": null`.",
+      "context": "answer",
+      "request": {
+        "base": "q-xaaa"
+      },
+      "response": {
+        "base": "a-f1",
+        "duplicate": {
+          "in": "claims",
+          "path": "iss",
+          "value": "urn:sb:test:ois-y"
+        }
+      },
+      "client_context": {
+        "answered_from": "https://ois-x.example.test"
+      },
+      "expected": {
+        "outcome": "discarded",
+        "fault_report": null
+      }
+    },
+    {
+      "id": "TV-ENV-034",
+      "title": "A new copy of a data-client list whose claims carry `seq` twice is not taken, and the copy held is kept",
+      "role": "ois",
+      "kind": "list",
+      "covers": [
+        "SB-5102",
+        "SB-0535",
+        "SB-0528"
+      ],
+      "basis": "SB-0535 with SB-5102: a list is used only as a compact JWS that is not refused for a member name twice: `seq` is 13 and then 14, both above the 12 held, and the signature is valid over those bytes; the copy is not taken, reason `form` (README, the reasons of a list outcome); SB-0528: the copy held (seq 12) is kept.",
+      "context": "list",
+      "context_set": {
+        "held_copies": [
+          {
+            "list": "$path:list:authority-a-clients-12",
+            "fetched_at": "$T-3600"
+          }
+        ]
+      },
+      "request": {
+        "fixture": "env-clients-13-seq-twice"
+      },
+      "fetched_from": "https://state-a.example.test/clients.jws",
+      "as": {
+        "issuer": "urn:sb:test:authority-a",
+        "list": "data-clients"
+      },
+      "expected": {
+        "outcome": "kept",
+        "reason": "form",
+        "held": {
+          "issuer": "urn:sb:test:authority-a",
+          "list": "data-clients",
+          "seq": 12
+        }
+      }
+    },
+    {
+      "id": "TV-ENV-035",
+      "title": "A request whose claims carry a member twice and whose `sb_ver` names an unsupported core major is malformed, not unsupported-version, at gate 2",
+      "role": "ois",
+      "kind": "area-query",
+      "covers": [
+        "SB-5102",
+        "SB-0624",
+        "SB-0622"
+      ],
+      "basis": "SB-5102: a signed object that holds a member name twice is refused as malformed as it is read, before any other check of its content, that of its `sb_ver` included, and nothing is read from it; here `aud` is twice and `sb_ver` names core 1.0, which OIS X does not support, and is well formed; SB-0622: 400 malformed at gate 2, unsigned, class Fix, not the unsupported-version of SB-0624’s second check.",
+      "context": "base",
+      "request": {
+        "base": "q-xaaa",
+        "set": {
+          "sb_ver": {
+            "core": "1.0"
+          }
+        },
+        "duplicate": {
+          "in": "claims",
+          "path": "aud",
+          "value": "urn:sb:test:ois-y"
+        }
+      },
+      "expected": {
+        "outcome": "refused",
+        "status": 400,
+        "code": "malformed",
+        "signed": false,
+        "class": "fix",
+        "gate": 2
+      }
+    }
+  ]
+}

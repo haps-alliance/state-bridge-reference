@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contacts",
+  "description": "A participant's 24/7 operations contact and its security contact: each a mailto, tel or https address.",
+  "type": "object",
+  "required": ["operations", "security"],
+  "properties": {
+    "operations": {"$ref": "#/$defs/contact"},
+    "security": {"$ref": "#/$defs/contact"}
+  },
+  "$defs": {
+    "contact": {"type": "string", "pattern": "^(mailto:|tel:|https://)\\S+$", "maxLength": 512}
+  }
+}

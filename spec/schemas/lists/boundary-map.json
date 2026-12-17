@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Boundary-map file",
+  "description": "The common reference file of regions, unsigned, pinned by version and SHA-256 in each authority statement that uses it, and by each receiver (design 5.9; decisions 0006, 0028, 0044). For each region, its own shape, with no buffer (decision 0056), as one or more Geometry polygons, and the state that ICAO's regional air navigation plans assign it to. Region codes are unique within a file.",
+  "type": "object",
+  "required": [
+    "version",
+    "regions"
+  ],
+  "properties": {
+    "version": {
+      "$ref": "../common/boundary-map-version.json"
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "region",
+          "state",
+          "shape"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "region": {
+            "$ref": "../payloads/region-ref.json"
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$",
+            "description": "The code of the state that ICAO's regional air navigation plans assign the region to: its ISO 3166-1 alpha-2 code, or in a trial the code the trial gives the mock state (decision 0044)."
+          },
+          "shape": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "../payloads/geometry.json#/$defs/polygon"
+            }
+          }
+        }
+      }
+    }
+  }
+}

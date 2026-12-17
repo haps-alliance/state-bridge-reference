@@ -1,0 +1,24 @@
+{
+  "iss": "urn:sb:test:authority-a",
+  "sub": "urn:sb:test:entity-e",
+  "jti": "98bff993-bdcd-40cd-b279-bca5d3580117",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "series": "08c488bd-2621-4fa1-9765-1efdb0ce527d",
+  "purpose": "state-bridge",
+  "iat": 1793318400,
+  "nbf": 1793318400,
+  "exp": 1793923200,
+  "airspace": {
+    "regions": [
+      "XAAA",
+      "XAAB"
+    ]
+  },
+  "scopes": [
+    "positions"
+  ],
+  "delegable": false,
+  "retention": "https://state-a.example.test/rules/retention"
+}

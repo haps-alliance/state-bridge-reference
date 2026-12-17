@@ -1,0 +1,15 @@
+{
+  "iss": "urn:sb:test:client-v",
+  "aud": "urn:sb:test:ois-x",
+  "iat": 1793628002,
+  "jti": "ec2fd4be-7987-423d-820b-f88db590d618",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "message": {
+    "jti": "5b500fe5-64a7-4573-8ff7-9a08c840067f",
+    "sha256": "TK-1nPIvbixCuqs5Z3UnmMOtQYCFCwmz6ejyS0mG1hk"
+  },
+  "code": "content-invalid",
+  "detail": "One flight lies 0.37 NM outside the area applied, beyond the 0.25 NM tolerance; it was dropped as an anomaly."
+}

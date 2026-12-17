@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Position",
+  "description": "The latest known state of one airborne flight, however old (section 16, decision 0068). Units are SI: metres, metres per second, degrees clockwise from true north. A receiver ignores a field it does not know (SB-1303). The name source_signature is reserved for a position signed at its source and is not sent in V0 (SB-1603).",
+  "type": "object",
+  "required": ["schema_version", "flight_id", "operator_id", "simulated", "timestamp", "freshness_s", "operational_status", "position", "track", "ground_speed", "vertical_speed"],
+  "properties": {
+    "schema_version": {"$ref": "common.json#/$defs/schema_version"},
+    "flight_id": {"$ref": "../common/uuid.json"},
+    "operator_id": {"$ref": "../common/participant-id.json"},
+    "simulated": {"type": "boolean", "description": "True when no craft is flying this flight: a flight made up for a demonstration, an exercise or a test (SB-1630). Fixed for the flight’s life."},
+    "timestamp": {"$ref": "common.json#/$defs/time", "description": "When the position given was true: the time it was measured or, for an extrapolated position, the time it is estimated for (SB-1610)."},
+    "freshness_s": {"type": "integer", "minimum": 1, "description": "The platform’s expected minimum freshness, in seconds: its longest normal reporting interval, set by its operator."},
+    "operational_status": {"type": "string", "minLength": 1, "maxLength": 64, "description": "nominal, off_nominal or emergency in V0 (SB-1615). A receiver reads a value it does not know as off_nominal (SB-1616), so the schema does not close the list."},
+    "status_remark": {"$ref": "common.json#/$defs/text", "description": "What is not nominal, for people to read. Never sent with the status nominal (SB-1617)."},
+    "position": {
+      "type": "object",
+      "required": ["lat", "lng", "alt", "pressure_altitude", "accuracy_h_m", "accuracy_v_m", "extrapolated"],
+      "properties": {
+        "lat": {"type": "number", "minimum": -90, "maximum": 90, "description": "Degrees, WGS-84."},
+        "lng": {"type": "number", "minimum": -180, "maximum": 180, "description": "Degrees, WGS-84."},
+        "alt": {"type": "number", "description": "Geometric altitude: metres above the WGS-84 ellipsoid."},
+        "pressure_altitude": {"type": "number", "description": "Barometric altitude: pressure altitude in metres, on the standard pressure of 1013.25 hPa."},
+        "accuracy_h_m": {"type": "number", "minimum": 0, "description": "The radius, in metres, of the circle around the point that holds the true position with 95 % probability."},
+        "accuracy_v_m": {"type": "number", "minimum": 0, "description": "The metres either side of alt that hold the true geometric altitude with 95 % probability."},
+        "pressure_altitude_accuracy_m": {"type": "number", "minimum": 0, "description": "The metres either side of pressure_altitude that hold the true pressure altitude with 95 % probability."},
+        "extrapolated": {"type": "boolean", "description": "True when the position is projected forward from an older fix (SB-0677)."}
+      }
+    },
+    "last_fix": {
+      "type": "object",
+      "description": "The last measured fix behind an extrapolated position. Present exactly when the position is extrapolated (SB-1611). For information: the area tests run on position.",
+      "required": ["time", "lat", "lng", "alt", "pressure_altitude"],
+      "properties": {
+        "time": {"$ref": "common.json#/$defs/time", "description": "When the fix was measured: the flight’s measured time (SB-1612)."},
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lng": {"type": "number", "minimum": -180, "maximum": 180},
+        "alt": {"type": "number"},
+        "pressure_altitude": {"type": "number"},
+        "accuracy_h_m": {"type": "number", "minimum": 0},
+        "accuracy_v_m": {"type": "number", "minimum": 0}
+      }
+    },
+    "track": {"type": "number", "minimum": 0, "exclusiveMaximum": 360, "description": "Direction of travel over the ground, in degrees clockwise from true north."},
+    "heading": {"type": "number", "minimum": 0, "exclusiveMaximum": 360, "description": "Where the craft points, in degrees clockwise from true north. Optional: for a craft whose heading can differ from its track (SB-1619)."},
+    "ground_speed": {"type": "number", "minimum": 0, "description": "Speed over the ground, in metres per second."},
+    "speed_accuracy_mps": {"type": "number", "minimum": 0, "description": "The radius, in metres per second, around the horizontal velocity that holds the true one with 95 % probability."},
+    "vertical_speed": {"type": "number", "description": "Metres per second, positive up."},
+    "vertical_speed_accuracy_mps": {"type": "number", "minimum": 0, "description": "The metres per second either side of vertical_speed that hold the true one with 95 % probability."},
+    "squawk": {"type": "string", "pattern": "^[0-7]{4}$", "description": "The current transponder code, four octal digits, where a transponder is carried."}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"position": {"properties": {"extrapolated": {"const": true}}, "required": ["extrapolated"]}}, "required": ["position"]},
+      "then": {"required": ["last_fix"]},
+      "else": {"not": {"required": ["last_fix"]}}
+    },
+    {
+      "if": {"properties": {"operational_status": {"const": "nominal"}}, "required": ["operational_status"]},
+      "then": {"not": {"required": ["status_remark"]}}
+    }
+  ]
+}

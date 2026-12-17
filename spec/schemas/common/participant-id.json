@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Participant ID",
+  "description": "urn:sb:<assigner>:<name>. The assigner is the lowercase ISO 3166-1 alpha-2 code of the onboarding state, or test in trials; the name is 1 to 64 lowercase letters, digits and hyphens (design 1.29 to 1.32, 6.20; decision 0003).",
+  "type": "string",
+  "pattern": "^urn:sb:([a-z]{2}|test):[a-z0-9-]{1,64}$"
+}

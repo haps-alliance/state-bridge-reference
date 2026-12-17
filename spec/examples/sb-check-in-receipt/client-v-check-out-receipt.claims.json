@@ -1,0 +1,20 @@
+{
+  "iss": "urn:sb:test:client-v",
+  "aud": "urn:sb:test:ois-x",
+  "iat": 1793730001,
+  "jti": "7b85ef6b-d247-4564-950c-a6443d9b3360",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "request": {
+    "jti": "705d7d4c-e56c-4942-9d4a-e1111ec84b8b",
+    "sha256": "P287U2N44CgYYUpPWBunANZN8KaDavg03XoVqPKt3oc"
+  },
+  "lease_until": 1793730001,
+  "versions": [
+    {
+      "core": "0.0",
+      "status": "preferred"
+    }
+  ]
+}

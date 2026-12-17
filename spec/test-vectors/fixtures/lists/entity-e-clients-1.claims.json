@@ -1,0 +1,34 @@
+{
+  "iss": "urn:sb:test:entity-e",
+  "list": "entity-clients",
+  "sb_ver": {
+    "core": "0.0"
+  },
+  "seq": 1,
+  "iat": 1793502000,
+  "ca": [
+    "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+  ],
+  "clients": [
+    {
+      "id": "urn:sb:test:client-v",
+      "serves": [
+        "urn:sb:test:entity-e"
+      ],
+      "regions": [
+        "XBBA"
+      ],
+      "check_in": "https://client-v.example.test/statebridge/v0/check-ins",
+      "versions": [
+        {
+          "core": "0.0",
+          "status": "preferred"
+        }
+      ],
+      "contacts": {
+        "operations": "mailto:operations@client-v.example.test",
+        "security": "mailto:security@client-v.example.test"
+      }
+    }
+  ]
+}

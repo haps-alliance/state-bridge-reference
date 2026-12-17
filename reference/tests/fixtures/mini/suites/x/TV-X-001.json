@@ -1,0 +1,21 @@
+{
+  "id": "TV-X-001",
+  "title": "mini",
+  "role": "ois",
+  "kind": "area-query",
+  "covers": [],
+  "time": 1000,
+  "input": {},
+  "context": {
+    "time": 1000,
+    "trust_anchors": [],
+    "states": [],
+    "lists": [],
+    "crls": [],
+    "boundary_maps": {},
+    "supported_versions": []
+  },
+  "expected": {
+    "result": "1"
+  }
+}

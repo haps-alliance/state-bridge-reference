@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+
+# The specification's text, fetched by `make spec-text` from state-bridge-spec at this
+# release's tag. It is under the specification's licence and is never committed here.
+/.spec/
+/spec/[0-9][0-9]-*.md
+/spec/glossary.md
+/spec/traceability/

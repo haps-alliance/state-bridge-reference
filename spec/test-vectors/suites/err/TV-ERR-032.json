@@ -1,0 +1,96 @@
+{
+  "id": "TV-ERR-032",
+  "title": "A data client accepts a fault report from an OIS whose certificate is below the minimum level of its list: a fault report is held to the anchors alone",
+  "role": "client",
+  "kind": "fault-report",
+  "covers": [
+    "SB-0934",
+    "SB-0245"
+  ],
+  "basis": "SB-0934: a data client holds an OIS’s certificate to the anchors of the OIS’s state alone, at no minimum level, and SB-0245: no level is applied to a fault report an OIS sends; the client’s list names it at MediumDevice and the report is signed with `ois-x-low`, LowDevice: it passes gates 1 to 5 and is accepted, 202, with its receipt bound to it (SB-0936). The client holds OIS X’s check-in, from which it takes a fault report (SB-0941).",
+  "time": 1793628000,
+  "input": {
+    "method": "POST",
+    "path": "/statebridge/v0/fault-reports",
+    "content_type": "application/jose",
+    "remote_address": "203.0.113.9",
+    "body": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWZhdWx0LXJlcG9ydCtqd3QiLCJ4NWMiOlsiTUlJQ3JUQ0NBbFNnQXdJQkFnSUNBWk13Q2dZSUtvWkl6ajBFQXdJd1RqRUxNQWtHQTFVRUJoTUNXRmd4R2pBWUJnTlZCQW9NRVZOMFlYUmxJRUp5YVdSblpTQlVSVk5VTVNNd0lRWURWUVFEREJwVVJWTlVMVTlPVEZrZ1ZISnBZV3dnU1hOemRXbHVaeUJEUVRBZUZ3MHlOakV3TURFd01EQXdNREJhRncweU5qRXlNekF3TURBd01EQmFNSGd4Q3pBSkJnTlZCQVlUQWxoWU1Sb3dHQVlEVlFRS0RCRlRkR0YwWlNCQ2NtbGtaMlVnVkVWVFZERXNNQ29HQTFVRUN3d2pWRVZUVkMxUFRreFpJRTlKVXlCWUlHRjBJSFJvWlNCc2IzZGxjM1FnYkdWMlpXd3hIekFkQmdOVkJBTU1GbTlwY3kxNExXeHZkeTVsZUdGdGNHeGxMblJsYzNRd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFUUlBqVDYraitPUHlIMFppK3R5WGx6Rm13ZmYreHg4RGlwMWxzMlMwV0RDTUNKZnlhSHFmVUlrS1FSRFNkZ095QVJzY2NzWFlNQzUvNjFseGVBa3M3c280SDNNSUgwTUF3R0ExVWRFd0VCL3dRQ01BQXdEZ1lEVlIwUEFRSC9CQVFEQWdlQU1CVUdBMVVkSlFRT01Bd0dDaXNHQVFRQjEyc1VBUUV3TUFZRFZSMFJCQ2t3SjRZUmRYSnVPbk5pT25SbGMzUTZiMmx6TFhpQ0VtOXBjeTE0TG1WNFlXMXdiR1V1ZEdWemREQVVCZ05WSFNBRURUQUxNQWtHQnlzYkVBRUJBQUl3TlFZRFZSMGZCQzR3TERBcW9DaWdKb1lrYUhSMGNEb3ZMM0JyYVM1bGVHRnRjR3hsTG5SbGMzUXZkSEpwWVd3dFkyRXVZM0pzTUIwR0ExVWREZ1FXQkJTRHVtd0htWTMwdm0rZ01NdTQzdzhZUGFZK2R6QWZCZ05WSFNNRUdEQVdnQlJTamF0Z0x2dFoxSTZ5VHZsdE1sOVlOTzBKZ1RBS0JnZ3Foa2pPUFFRREFnTkhBREJFQWlCYlVPVHZDakFZcVR2V0Nlbm5UamlURXV6dEw3SFZsUmg4SzB6U0U5OEtYQUlnWGNZRHZrMlgzZHMwOVZ6TjV1amllYmd0eWxTTHB2NDBRYUU5TC9uRVVibz0iLCJNSUlDUURDQ0FlYWdBd0lCQWdJQkJEQUtCZ2dxaGtqT1BRUURBakJTTVFzd0NRWURWUVFHRXdKWVdERWFNQmdHQTFVRUNnd1JVM1JoZEdVZ1FuSnBaR2RsSUZSRlUxUXhKekFsQmdOVkJBTU1IbFJGVTFRdFQwNU1XU0JUZEdGMFpTQkNjbWxrWjJVZ1VtOXZkQ0JEUVRBZUZ3MHlOakF4TURFd01EQXdNREJhRncweU9UQXhNREV3TURBd01EQmFNRTR4Q3pBSkJnTlZCQVlUQWxoWU1Sb3dHQVlEVlFRS0RCRlRkR0YwWlNCQ2NtbGtaMlVnVkVWVFZERWpNQ0VHQTFVRUF3d2FWRVZUVkMxUFRreFpJRlJ5YVdGc0lFbHpjM1ZwYm1jZ1EwRXdXVEFUQmdjcWhrak9QUUlCQmdncWhrak9QUU1CQndOQ0FBUmxpWXFHVEJHeVl0K1JVdmgrVHNqb3NGaC91L2M1RkhtWmRrdHBFYkwxcWJ4dkgxa2ZmNmdaT0NvWlhBVlhlMVZaY2tZRVhyUXJtaFA4SWsvK1ZpMHNvNEd3TUlHdE1CSUdBMVVkRXdFQi93UUlNQVlCQWY4Q0FRQXdEZ1lEVlIwUEFRSC9CQVFEQWdFR01CRUdBMVVkSUFRS01BZ3dCZ1lFVlIwZ0FEQWRCZ05WSFE0RUZnUVVVbzJyWUM3N1dkU09zazc1YlRKZldEVHRDWUV3SHdZRFZSMGpCQmd3Rm9BVUU2bnlkbWxIUVhqWXA4MkVqRkRhcS96NitSQXdOQVlEVlIwZkJDMHdLekFwb0NlZ0pZWWphSFIwY0RvdkwzQnJhUzVsZUdGdGNHeGxMblJsYzNRdmNtOXZkQzFqWVM1amNtd3dDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWdlSDEzS1NBWDFpOVRGem9oSkJhekFRQ2dWdC9lOWZNQ3NJQ3k3eVc2czVZQ0lRQ1RQTmo0ZWp4KzVlOFhXVjNTWXdxcmxKUkgrQkVLUHpaSTk5QnNDcWQ4NHc9PSJdLCJ4NXQjUzI1NiI6IjV4RUhOTmJ1RzBlMnR2SE41bVZ4NFRNcThIZWg4Njk1QWZYSkk2UFc3cVkifQ.eyJpc3MiOiJ1cm46c2I6dGVzdDpvaXMteCIsImF1ZCI6InVybjpzYjp0ZXN0OmNsaWVudC12IiwiaWF0IjoxNzkzNjI4MDAwLCJqdGkiOiI3MzcyYTI3NC05MTQwLTRhZmUtYjFhNS1iNmQyNjQwOTg2NzIiLCJzYl92ZXIiOnsiY29yZSI6IjAuMCJ9LCJtZXNzYWdlIjp7Imp0aSI6IjViNTAwZmU1LTY0YTctNDU3My04ZmY3LTlhMDhjODQwMDY3ZiIsInNoYTI1NiI6ImRua0lhR1JfTVFHOWxBUzNHNXRCN3hBeWxBMnFOam9CR2tkaGh6dXhKOVkifSwiY29kZSI6InNpZ25hdHVyZS1pbnZhbGlkIiwiZGV0YWlsIjoiVGhlIHJlY2VpcHTigJlzIHNpZ25hdHVyZSBkb2VzIG5vdCB2ZXJpZnkuIn0.j24-Ic8UousYAe4iEXg5SypxqcDLvQpdQPLhcSFhy8ah8puPoawEo24iT_plXMSanrStFPCcO8zDjMctEdtRTQ"
+  },
+  "context": {
+    "client": "urn:sb:test:client-v",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-13.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "replay": [],
+    "last_fault_report": {},
+    "address_over_limit": false,
+    "remote_address": "203.0.113.9",
+    "check_ins_held": [
+      {
+        "ois": "urn:sb:test:ois-x",
+        "endpoints": [
+          "https://ois-x.example.test"
+        ]
+      }
+    ],
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "accepted",
+    "status": 202,
+    "receipt": {
+      "iss": "urn:sb:test:client-v",
+      "aud": "urn:sb:test:ois-x",
+      "request": {
+        "jti": "7372a274-9140-4afe-b1a5-b6d264098672",
+        "sha256": "AWqez7OJAEWskyauzmk1xO6uFVmRy9dGZxP2D2Y-33Q"
+      }
+    }
+  }
+}

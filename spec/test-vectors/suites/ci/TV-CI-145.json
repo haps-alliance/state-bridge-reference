@@ -1,0 +1,107 @@
+{
+  "id": "TV-CI-145",
+  "title": "A check-in is written only in a version the OIS names among those it supports",
+  "role": "ois",
+  "kind": "check-in-plan",
+  "covers": [
+    "SB-1321",
+    "SB-1310"
+  ],
+  "basis": "SB-1321 with SB-1310: the client’s manifest lists core 0.0 then core 0.1, both preferred, and OIS X names core 0.0 alone among the versions it supports: it writes the check-in in a version it names, core 0.0, not in core 0.1.",
+  "time": 1793628000,
+  "input": {},
+  "context": {
+    "ois": "urn:sb:test:ois-x",
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/derived/ci/ci-a-versions.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "fleet": "fixtures/derived/ci/ci-fleet-one.fleet.json",
+    "checked_in": [],
+    "compliance": [
+      "fixtures/compliance/CC1.jws"
+    ],
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "plan",
+    "check_ins": [
+      {
+        "client": "urn:sb:test:client-v",
+        "addresses": [
+          "https://client-v.example.test/statebridge/v0/check-ins"
+        ],
+        "operators": [
+          "urn:sb:test:operator-a"
+        ],
+        "compliance": false,
+        "version": {
+          "core": "0.0"
+        }
+      },
+      {
+        "client": "urn:sb:test:client-w",
+        "addresses": [
+          "https://client-w.example.test/statebridge/v0/check-ins"
+        ],
+        "operators": [
+          "urn:sb:test:operator-a"
+        ],
+        "compliance": false,
+        "version": {
+          "core": "0.0"
+        }
+      }
+    ],
+    "check_outs": []
+  }
+}

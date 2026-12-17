@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Geometry",
+  "description": "The shapes the protocol and the payloads share: a polygon, an altitude, vertical limits and a volume (section 16, decision 0068). Names follow the ASTM UTM API where it has one. The protocol fixes the edge model (design 6.53): WGS-84 vertices joined by great-circle arcs on the sphere, the winding read as the one giving the smaller area, no crossing edges, no repeated vertex, the last vertex not equal to the first. Those rules are checked by the requirements, not by this schema. An altitude is in metres: barometric is the pressure altitude on the standard pressure of 1013.25 hPa, geometric the height above the WGS-84 ellipsoid.",
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": ["lat", "lng"],
+      "properties": {
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lng": {"type": "number", "minimum": -180, "maximum": 180}
+      }
+    },
+    "polygon": {
+      "type": "object",
+      "required": ["vertices"],
+      "properties": {
+        "vertices": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/point"}}
+      }
+    },
+    "altitude": {
+      "type": "object",
+      "required": ["value", "reference", "units"],
+      "properties": {
+        "value": {"type": "number"},
+        "reference": {"enum": ["barometric", "geometric"]},
+        "units": {"const": "M"}
+      }
+    },
+    "vertical_limits": {
+      "type": "object",
+      "required": ["lower", "upper"],
+      "properties": {
+        "lower": {"$ref": "#/$defs/altitude"},
+        "upper": {"$ref": "#/$defs/altitude"}
+      }
+    },
+    "volume": {
+      "type": "object",
+      "required": ["outline_polygon", "altitude_lower", "altitude_upper", "time_start", "time_end"],
+      "properties": {
+        "outline_polygon": {"$ref": "#/$defs/polygon"},
+        "altitude_lower": {"$ref": "#/$defs/altitude"},
+        "altitude_upper": {"$ref": "#/$defs/altitude"},
+        "time_start": {"$ref": "common.json#/$defs/time"},
+        "time_end": {"$ref": "common.json#/$defs/time"}
+      }
+    }
+  }
+}

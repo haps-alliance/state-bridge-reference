@@ -1,0 +1,92 @@
+{
+  "id": "TV-LIST-001",
+  "title": "State A’s data-client list, as fetched, is signed by Authority B: it fails the signer check, is discarded, and the copy held is kept",
+  "role": "ois",
+  "kind": "list",
+  "covers": [
+    "SB-0522",
+    "SB-0254",
+    "SB-0528"
+  ],
+  "basis": "SB-0522: a data-client list counts only when signed by its authority, and the certificate is Authority B’s, with another ID; SB-0254: a signer that fails the certificate check discards the copy; SB-0528: the copy held is kept.",
+  "time": 1793628000,
+  "input": {
+    "fetched_from": "https://state-a.example.test/clients.jws",
+    "as": {
+      "issuer": "urn:sb:test:authority-a",
+      "list": "data-clients"
+    },
+    "body": "eyJhbGciOiJFUzI1NiIsInR5cCI6InNiLWxpc3Qrand0IiwieDVjIjpbIk1JSUN0akNDQWx1Z0F3SUJBZ0lDQVMwd0NnWUlLb1pJemowRUF3SXdTekVMTUFrR0ExVUVCaE1DV0VJeEZUQVRCZ05WQkFvTURGTjBZWFJsSUVJZ1ZFVlRWREVsTUNNR0ExVUVBd3djVkVWVFZDMVBUa3haSUZOMFlYUmxJRUlnU1hOemRXbHVaeUJEUVRBZUZ3MHlOakV3TURFd01EQXdNREJhRncweU5qRXlNekF3TURBd01EQmFNR2N4Q3pBSkJnTlZCQVlUQWxoQ01SVXdFd1lEVlFRS0RBeFRkR0YwWlNCQ0lGUkZVMVF4SGpBY0JnTlZCQXNNRlZSRlUxUXRUMDVNV1NCQmRYUm9iM0pwZEhrZ1FqRWhNQjhHQTFVRUF3d1lZWFYwYUc5eWFYUjVMV0l1WlhoaGJYQnNaUzUwWlhOME1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRWhwMXgyKzdIQjBhUUFDUDNxQ2IycjcwcGw3c0ViWHM4WnFDOTIvY2J4TkpKd2wwWXB2VExyTkRHbVREOVRxOUMyeTBVM0lPUnNUeHZxd2E4cGhrNG5xT0NBUkV3Z2dFTk1Bd0dBMVVkRXdFQi93UUNNQUF3RGdZRFZSMFBBUUgvQkFRREFnZUFNQlVHQTFVZEpRUU9NQXdHQ2lzR0FRUUIxMnNVQVFFd1BBWURWUjBSQkRVd000WVhkWEp1T25OaU9uUmxjM1E2WVhWMGFHOXlhWFI1TFdLQ0dHRjFkR2h2Y21sMGVTMWlMbVY0WVcxd2JHVXVkR1Z6ZERBZkJnTlZIU0FFR0RBV01Ba0dCeXNiRUFFQkFBSXdDUVlIS3hzUUFRRUFCVEEzQmdOVkhSOEVNREF1TUN5Z0txQW9oaVpvZEhSd09pOHZjR3RwTG1WNFlXMXdiR1V1ZEdWemRDOXpkR0YwWlMxaUxXTmhMbU55YkRBZEJnTlZIUTRFRmdRVWhldmJrcUVEbGlnd3h5dWVGSEtidE1Idk83RXdId1lEVlIwakJCZ3dGb0FVWE4yNGJZS1IxRXVEY1JWcERvTHVMOHU2L0k4d0NnWUlLb1pJemowRUF3SURTUUF3UmdJaEFPNG1kUTVydzgvTmFDQURPUmUxQkQvZjJQeE9jc1VHbVhJMFgyR0ZHcW9nQWlFQTVKVGxVeHNocDBPQ1Rtd3hYMjdjaHY3SG5wZ1BLNS9OcjlqempoM3Bab009IiwiTUlJQ1BUQ0NBZU9nQXdJQkFnSUJBekFLQmdncWhrak9QUVFEQWpCU01Rc3dDUVlEVlFRR0V3SllXREVhTUJnR0ExVUVDZ3dSVTNSaGRHVWdRbkpwWkdkbElGUkZVMVF4SnpBbEJnTlZCQU1NSGxSRlUxUXRUMDVNV1NCVGRHRjBaU0JDY21sa1oyVWdVbTl2ZENCRFFUQWVGdzB5TmpBeE1ERXdNREF3TURCYUZ3MHlPVEF4TURFd01EQXdNREJhTUVzeEN6QUpCZ05WQkFZVEFsaENNUlV3RXdZRFZRUUtEQXhUZEdGMFpTQkNJRlJGVTFReEpUQWpCZ05WQkFNTUhGUkZVMVF0VDA1TVdTQlRkR0YwWlNCQ0lFbHpjM1ZwYm1jZ1EwRXdXVEFUQmdjcWhrak9QUUlCQmdncWhrak9QUU1CQndOQ0FBVDhlZW1jVzFMeFFlenl0MDM5Nngva2Fjbm5FT1I3ak11SmNzbU5YZ1Q2UmwrWW81TlZJbnMvTGJ3cFdCckJnaTFuRE5tUndZbERpeW1CV3BmWFFOYXZvNEd3TUlHdE1CSUdBMVVkRXdFQi93UUlNQVlCQWY4Q0FRQXdEZ1lEVlIwUEFRSC9CQVFEQWdFR01CRUdBMVVkSUFRS01BZ3dCZ1lFVlIwZ0FEQWRCZ05WSFE0RUZnUVVYTjI0YllLUjFFdURjUlZwRG9MdUw4dTYvSTh3SHdZRFZSMGpCQmd3Rm9BVUU2bnlkbWxIUVhqWXA4MkVqRkRhcS96NitSQXdOQVlEVlIwZkJDMHdLekFwb0NlZ0pZWWphSFIwY0RvdkwzQnJhUzVsZUdGdGNHeGxMblJsYzNRdmNtOXZkQzFqWVM1amNtd3dDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWhBTzNiQWhUSGg1bVJrZ2djWmY5SDdhQk5KcjlpOTR3empkZDhETDV2K2NUcUFpQWV4K1laM0NwUFp6bDN1bHFvdEdqc3RudktmYm91dG5CbWdJaEN1aWcrTHc9PSJdLCJ4NXQjUzI1NiI6Im9md25McERDS3ZXR0xqOHh3TVR0cXdLb1JMbldjdHRjM3QwVXFYUGRTR28ifQ.eyJpc3MiOiJ1cm46c2I6dGVzdDphdXRob3JpdHktYSIsImxpc3QiOiJkYXRhLWNsaWVudHMiLCJzYl92ZXIiOnsiY29yZSI6IjAuMCJ9LCJzZXEiOjEzLCJpYXQiOjE3OTM1ODEyMDAsIm5leHRfdXBkYXRlIjoxNzk0MDk2MDAwLCJjYSI6WyJDTj1URVNULU9OTFkgU3RhdGUgQSBJc3N1aW5nIENBLE89U3RhdGUgQSBURVNULEM9WEEiXSwibWluX2xldmVsIjoiTWVkaXVtRGV2aWNlIiwib2lzX3BvbGljeSI6eyJjb21wbGlhbmNlIjoibm9uZSIsImJsb2NrZWQiOltdfSwiZW50aXRpZXMiOlt7ImlkIjoidXJuOnNiOnRlc3Q6ZW50aXR5LWUiLCJyZXZvY2F0aW9uX2xpc3QiOiJodHRwczovL2VudGl0eS1lLmV4YW1wbGUudGVzdC9yZXZvY2F0aW9ucy5qd3MifV0sImNsaWVudHMiOlt7ImlkIjoidXJuOnNiOnRlc3Q6Y2xpZW50LXYiLCJzZXJ2ZXMiOlsidXJuOnNiOnRlc3Q6ZW50aXR5LWUiXSwicmVnaW9ucyI6WyJYQUFBIiwiWEFBQiIsIlhBQUMiXSwiY2hlY2tfaW4iOiJodHRwczovL2NsaWVudC12LmV4YW1wbGUudGVzdC9zdGF0ZWJyaWRnZS92MC9jaGVjay1pbnMiLCJ2ZXJzaW9ucyI6W3siY29yZSI6IjAuMCIsInN0YXR1cyI6InByZWZlcnJlZCJ9XSwiY29udGFjdHMiOnsib3BlcmF0aW9ucyI6Im1haWx0bzpvcGVyYXRpb25zQGNsaWVudC12LmV4YW1wbGUudGVzdCIsInNlY3VyaXR5IjoibWFpbHRvOnNlY3VyaXR5QGNsaWVudC12LmV4YW1wbGUudGVzdCJ9fSx7ImlkIjoidXJuOnNiOnRlc3Q6Y2xpZW50LXciLCJzZXJ2ZXMiOlsidXJuOnNiOnRlc3Q6ZW50aXR5LWUiXSwicmVnaW9ucyI6WyJYQUFBIl0sImNoZWNrX2luIjoiaHR0cHM6Ly9jbGllbnQtdy5leGFtcGxlLnRlc3Qvc3RhdGVicmlkZ2UvdjAvY2hlY2staW5zIiwidmVyc2lvbnMiOlt7ImNvcmUiOiIwLjAiLCJzdGF0dXMiOiJwcmVmZXJyZWQifV0sImNvbnRhY3RzIjp7Im9wZXJhdGlvbnMiOiJtYWlsdG86b3BlcmF0aW9uc0BjbGllbnQtdy5leGFtcGxlLnRlc3QiLCJzZWN1cml0eSI6Im1haWx0bzpzZWN1cml0eUBjbGllbnQtdy5leGFtcGxlLnRlc3QifX1dfQ.4T81cszDiGTeEVXcfvetXJYw3ZPLAvqY6Jl0XOtWsK6lkL-TXtIcQ260XWvlIqAPm43nishfGzWVhGNN0VrPrA"
+  },
+  "context": {
+    "trust_anchors": [
+      "pki/TEST-ONLY-root-ca.cert.pem"
+    ],
+    "states": [
+      {
+        "code": "xa",
+        "authorities": [
+          "urn:sb:test:authority-a"
+        ],
+        "statements": [
+          "fixtures/lists/state-a-statement-7.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State A Issuing CA,O=State A TEST,C=XA"
+        ]
+      },
+      {
+        "code": "xb",
+        "authorities": [
+          "urn:sb:test:authority-b"
+        ],
+        "statements": [
+          "fixtures/lists/state-b-statement-3.jws"
+        ],
+        "anchors": [
+          "pki/TEST-ONLY-root-ca.cert.pem"
+        ],
+        "cas": [
+          "CN=TEST-ONLY State B Issuing CA,O=State B TEST,C=XB"
+        ]
+      }
+    ],
+    "lists": [
+      "fixtures/lists/authority-a-clients-12.jws"
+    ],
+    "crls": [
+      "pki/TEST-ONLY-root-ca.crl.pem",
+      "pki/TEST-ONLY-state-a-ca.crl.pem",
+      "pki/TEST-ONLY-state-b-ca.crl.pem",
+      "pki/TEST-ONLY-trial-ca.crl.pem"
+    ],
+    "boundary_maps": {
+      "bm-1": "fixtures/boundary-maps/bm-1.json",
+      "bm-0": "fixtures/boundary-maps/bm-0.json"
+    },
+    "held_copies": [
+      {
+        "list": "fixtures/lists/authority-a-clients-12.jws",
+        "fetched_at": 1793624400
+      }
+    ],
+    "time": 1793628000,
+    "supported_versions": [
+      {
+        "core": "0.0"
+      }
+    ]
+  },
+  "expected": {
+    "outcome": "kept",
+    "reason": "signer",
+    "held": {
+      "issuer": "urn:sb:test:authority-a",
+      "list": "data-clients",
+      "seq": 12
+    }
+  }
+}

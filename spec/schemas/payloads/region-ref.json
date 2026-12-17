@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RegionRef",
+  "description": "A region of the common boundary-map file (section 16, decision 0068). In V0 a region is a flight information region named by its four-letter ICAO location indicator. The boundary-map version is carried once by the object that holds the reference. Test data uses codes starting with X, which ICAO assigns to no region.",
+  "type": "string",
+  "pattern": "^[A-Z]{4}$"
+}

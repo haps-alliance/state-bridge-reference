@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Code form",
+  "description": "The form of an error code, a warning, a sub-reason of an authorization and a fault-report code: lower-case words joined by hyphens. The schemas check a code by this form alone, since a new code comes with a minor version and a receiver acts on a code it does not know (design 13.7; decision 0064); the codes of each version are listed in section 9. problem_type is the form of the type of a problem: urn:sb:problem: and a code.",
+  "type": "string",
+  "pattern": "^[a-z]+(-[a-z]+)*$",
+  "$defs": {
+    "problem_type": {
+      "type": "string",
+      "pattern": "^urn:sb:problem:[a-z]+(-[a-z]+)*$"
+    }
+  }
+}
